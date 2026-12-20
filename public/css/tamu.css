@@ -1,0 +1,334 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f8f5fc;
+    color: #51465e;
+    font-family: Arial, sans-serif;
+}
+
+.navbar-tamu {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 7%;
+    background: #fff;
+    box-shadow: 0 3px 15px rgba(80, 60, 100, 0.07);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar-brand {
+    font-size: 25px;
+    font-weight: bold;
+    color: #9162a5;
+}
+
+.navbar-menu {
+    display: flex;
+    gap: 30px;
+}
+
+.navbar-menu a {
+    color: #65576e;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.navbar-menu a:hover {
+    color: #a16db5;
+}
+
+.navbar-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.navbar-actions a,
+.hero-actions a,
+.cta-tamu a {
+    text-decoration: none;
+    padding: 11px 20px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.btn-login-tamu {
+    color: #9565a8;
+    border: 1px solid #cba9d7;
+}
+
+.btn-daftar-tamu,
+.btn-pilih-kursus,
+.cta-tamu a {
+    background: #b982c9;
+    color: #fff;
+}
+
+.hero-tamu {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 90px 10%;
+    background: linear-gradient(120deg, #ead8f0, #dceef1);
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.hero-label,
+.section-heading span {
+    color: #9565a8;
+    font-weight: bold;
+}
+
+.hero-content h1 {
+    font-size: 45px;
+    line-height: 1.25;
+    margin: 18px 0;
+    color: #51465e;
+}
+
+.hero-content h1 span {
+    color: #9565a8;
+}
+
+.hero-content p,
+.section-heading p {
+    line-height: 1.8;
+    color: #74677d;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 14px;
+    margin-top: 28px;
+}
+
+.btn-kursus-tamu {
+    background: #a977bc;
+    color: #fff;
+}
+
+.btn-login-outline {
+    border: 1px solid #a977bc;
+    color: #9565a8;
+}
+
+.hero-decoration {
+    width: 300px;
+    height: 300px;
+    border-radius: 40px;
+    background: rgba(255, 255, 255, 0.7);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow: 0 12px 30px rgba(90, 70, 110, 0.1);
+}
+
+.hero-icon {
+    font-size: 110px;
+}
+
+.hero-small-icon {
+    position: absolute;
+    top: 25px;
+    right: 35px;
+    font-size: 35px;
+}
+
+.hero-caption {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    text-align: center;
+}
+
+.hero-caption strong {
+    color: #9565a8;
+    font-size: 20px;
+}
+
+.hero-caption span {
+    color: #74677d;
+    font-size: 13px;
+}
+
+.tentang-tamu,
+.kursus-tamu {
+    padding: 75px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 40px;
+}
+
+.section-heading h2 {
+    margin: 12px 0;
+    color: #51465e;
+    font-size: 30px;
+}
+
+.fitur-tamu,
+.kursus-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.fitur-card,
+.kursus-card {
+    background: #fff;
+    padding: 28px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(80, 60, 100, 0.07);
+}
+
+.fitur-card > div,
+.kursus-icon {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.fitur-card h3,
+.kursus-card h3 {
+    margin-bottom: 12px;
+    color: #765786;
+}
+
+.fitur-card p,
+.kursus-card p {
+    color: #74677d;
+    line-height: 1.7;
+}
+
+.kursus-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.kursus-harga {
+    color: #9565a8;
+    font-size: 19px;
+    font-weight: bold;
+    margin-top: auto;
+}
+
+.btn-pilih-kursus {
+    text-align: center;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 9px;
+    margin-top: 8px;
+}
+
+.kursus-kosong {
+    grid-column: 1 / -1;
+    text-align: center;
+    background: #fff;
+    padding: 40px;
+    border-radius: 16px;
+}
+
+.kursus-kosong div {
+    font-size: 45px;
+}
+
+.kursus-kosong h3 {
+    margin: 12px 0;
+}
+
+.cta-tamu {
+    text-align: center;
+    padding: 65px 20px;
+    background: linear-gradient(120deg, #ead8f0, #dceef1);
+}
+
+.cta-tamu h2 {
+    margin-bottom: 12px;
+}
+
+.cta-tamu p {
+    margin-bottom: 25px;
+}
+
+.footer-tamu {
+    text-align: center;
+    padding: 35px 20px;
+    background: #fff;
+    color: #74677d;
+    line-height: 1.8;
+}
+
+.footer-tamu h3 {
+    color: #9565a8;
+}
+
+.footer-tamu span {
+    font-size: 13px;
+}
+
+@media (max-width: 900px) {
+    .hero-tamu {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .fitur-tamu,
+    .kursus-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .navbar-tamu {
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar-tamu {
+        justify-content: center;
+    }
+
+    .navbar-menu {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .hero-content h1 {
+        font-size: 32px;
+    }
+
+    .hero-decoration {
+        width: 240px;
+        height: 240px;
+    }
+
+    .fitur-tamu,
+    .kursus-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+    }
+}
