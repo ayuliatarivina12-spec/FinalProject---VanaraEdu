@@ -1,0 +1,21 @@
+
+# Konfigurasi dan rahasia
+.env
+.env.*
+config/Database.php
+
+# File upload pengguna
+uploads/*
+!uploads/.gitkeep
+
+# File pengujian dan pembuatan akun sementara
+test_koneksi.php
+test_user.php
+buat_admin.php
+buat_siswa.php
+buat_tutor.php
+buat_orangtua.php
+
+# File sistem
+.DS_Store
+Thumbs.db

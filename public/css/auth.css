@@ -1,0 +1,243 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f8f5fc;
+    color: #454052;
+}
+
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 35px;
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 1100px;
+    min-height: 650px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #fff;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 12px 45px rgba(100, 75, 120, 0.12);
+}
+
+.auth-brand {
+    background: linear-gradient(145deg, #ead5f2, #d9f1ef);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 45px;
+    text-align: center;
+}
+
+.auth-logo {
+    width: 180px;
+    height: 180px;
+    object-fit: contain;
+    margin-bottom: 25px;
+}
+
+.auth-brand h1 {
+    font-size: 32px;
+    color: #725184;
+    margin-bottom: 12px;
+}
+
+.auth-brand p {
+    max-width: 350px;
+    line-height: 1.7;
+    color: #665b70;
+}
+
+.auth-form-area {
+    padding: 55px 65px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.auth-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.auth-heading h2 {
+    font-size: 30px;
+    color: #79568f;
+    margin-bottom: 10px;
+}
+
+.auth-heading p {
+    color: #88818f;
+    font-size: 14px;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.auth-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.auth-field label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #554b60;
+}
+
+.auth-field input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #ded6e6;
+    border-radius: 12px;
+    outline: none;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.auth-field input:focus {
+    border-color: #bd91d2;
+    box-shadow: 0 0 0 3px rgba(189, 145, 210, 0.15);
+}
+
+.auth-button {
+    border: none;
+    border-radius: 12px;
+    padding: 15px;
+    background: #b987d0;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+    margin-top: 5px;
+}
+
+.auth-button:hover {
+    background: #9869b2;
+}
+
+.auth-footer {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 14px;
+    color: #777080;
+}
+
+.auth-footer a {
+    color: #9b69b5;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-footer a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 800px) {
+    .auth-container {
+        grid-template-columns: 1fr;
+        max-width: 500px;
+    }
+
+    .auth-brand {
+        padding: 30px 20px;
+    }
+
+    .auth-logo {
+        width: 110px;
+        height: 110px;
+        margin-bottom: 12px;
+    }
+
+    .auth-brand h1 {
+        font-size: 25px;
+    }
+
+    .auth-form-area {
+        padding: 35px 25px;
+    }
+}
+
+@media (max-width: 480px) {
+    .auth-page {
+        padding: 15px;
+    }
+
+    .auth-form-area {
+        padding: 30px 20px;
+    }
+
+    .auth-heading h2 {
+        font-size: 25px;
+    }
+}
+.auth-field textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #ded6e6;
+    border-radius: 12px;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+    resize: vertical;
+}
+
+.auth-field textarea:focus {
+    border-color: #bd91d2;
+    box-shadow: 0 0 0 3px rgba(189, 145, 210, 0.15);
+}
+
+.auth-message {
+    padding: 12px 15px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+    font-size: 14px;
+}
+
+.auth-message.success {
+    background: #e3f7ec;
+    color: #237447;
+}
+
+.auth-message.error {
+    background: #fdeaea;
+    color: #a52e2e;
+}
+
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-wrapper input {
+    padding-right: 75px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 14px;
+    border: none;
+    background: transparent;
+    color: #9869b2;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}

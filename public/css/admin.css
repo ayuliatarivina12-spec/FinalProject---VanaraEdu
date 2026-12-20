@@ -1,0 +1,520 @@
+
+/* HALAMAN KELOLA JADWAL ADMIN */
+
+.jadwal-page {
+    width: 100%;
+}
+
+.jadwal-page .content-box {
+    background: #fff;
+    padding: 24px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.jadwal-page .content-box h3 {
+    margin-bottom: 22px;
+    color: #263445;
+    font-size: 19px;
+}
+
+.jadwal-page .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.jadwal-page .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.jadwal-page .form-group label {
+    color: #39495a;
+    font-weight: 600;
+}
+
+.jadwal-page .form-group input,
+.jadwal-page .form-group select {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #dce2e8;
+    border-radius: 7px;
+    background: #fff;
+    font-size: 14px;
+}
+
+.jadwal-page .form-group input:focus,
+.jadwal-page .form-group select:focus {
+    outline: none;
+    border-color: #4385d8;
+}
+
+.jadwal-page .form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.jadwal-page .btn-primary,
+.jadwal-page .btn-secondary,
+.jadwal-page .btn-edit,
+.jadwal-page .btn-delete {
+    display: inline-block;
+    padding: 9px 15px;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.jadwal-page .btn-primary {
+    background: #3478c8;
+    color: #fff;
+}
+
+.jadwal-page .btn-secondary {
+    background: #e7ebef;
+    color: #344054;
+}
+
+.jadwal-page .btn-edit {
+    background: #e7f1ff;
+    color: #2465ad;
+}
+
+.jadwal-page .btn-delete {
+    background: #ffe8e8;
+    color: #c0392b;
+}
+
+.jadwal-page .table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.jadwal-page .data-table {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+}
+
+.jadwal-page .data-table th,
+.jadwal-page .data-table td {
+    padding: 13px 12px;
+    border-bottom: 1px solid #edf0f2;
+    text-align: left;
+    font-size: 13px;
+}
+
+.jadwal-page .data-table th {
+    background: #f5f7fa;
+    color: #344054;
+}
+
+.jadwal-page .status-jadwal {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 20px;
+    background: #e8f2ff;
+    color: #2465ad;
+    font-size: 12px;
+}
+
+.jadwal-page .action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.jadwal-page .action-buttons form {
+    margin: 0;
+}
+
+.jadwal-page .empty-data {
+    padding: 25px !important;
+    color: #888;
+    text-align: center !important;
+}
+
+.jadwal-page .alert {
+    padding: 12px 15px;
+    margin-bottom: 18px;
+    border-radius: 7px;
+    background: #e8f2ff;
+    color: #245b91;
+}
+
+@media (max-width: 768px) {
+    .jadwal-page .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .jadwal-page .content-box {
+        padding: 16px;
+    }
+
+    .jadwal-page .form-actions {
+        flex-wrap: wrap;
+    }
+}
+
+.form-kelas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin: 20px 0 35px;
+}
+
+.form-group-kelas {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group-kelas label {
+    font-weight: 600;
+    color: #26334d;
+}
+
+.form-group-kelas input,
+.form-group-kelas select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #dce2ec;
+    border-radius: 8px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.form-group-kelas input:focus,
+.form-group-kelas select:focus {
+    outline: none;
+    border-color: #4169e1;
+}
+
+.form-kelas .form-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 10px;
+}
+
+.alert-kelas {
+    padding: 13px 16px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.alert-kelas.success {
+    background: #e6f7ed;
+    color: #176b3a;
+}
+
+.alert-kelas.error {
+    background: #fdeaea;
+    color: #a52a2a;
+}
+
+.aksi-kelas {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.aksi-kelas form {
+    margin: 0;
+}
+
+.btn-edit-kelas,
+.btn-delete-kelas {
+    display: inline-block;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 12px;
+    text-decoration: none;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.btn-edit-kelas {
+    background: #e7efff;
+    color: #2454b8;
+}
+
+.btn-delete-kelas {
+    background: #fdeaea;
+    color: #b42323;
+}
+
+@media (max-width: 700px) {
+    .form-kelas {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* HALAMAN KELOLA PENGGUNA */
+
+.kelola-pengguna-page {
+    min-height: 100vh;
+    padding: 30px;
+    box-sizing: border-box;
+    background: #f8f5fc;
+}
+
+.kelola-pengguna-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.kelola-pengguna-header h2 {
+    color: #795488;
+    margin-bottom: 7px;
+}
+
+.kelola-pengguna-header p {
+    color: #83758e;
+    font-size: 14px;
+}
+
+.btn-kembali-pengguna {
+    display: inline-block;
+    padding: 10px 17px;
+    background: #e8d8f0;
+    color: #795488;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-kembali-pengguna:hover {
+    background: #d9c3e6;
+}
+
+.pengguna-box {
+    background: #ffffff;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 13px;
+    box-shadow: 0 3px 12px rgba(90, 65, 110, 0.06);
+}
+
+.pengguna-box h3 {
+    color: #795488;
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.pengguna-box h4 {
+    color: #795488;
+    font-size: 15px;
+    margin-bottom: 18px;
+}
+
+.pengguna-box > p {
+    color: #83758e;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.form-pengguna {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.form-grid-pengguna {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.form-group-pengguna {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.form-group-pengguna label {
+    color: #65576e;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-group-pengguna input,
+.form-group-pengguna select,
+.form-group-pengguna textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #ded3e8;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #51465e;
+    font-family: inherit;
+    font-size: 14px;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.form-group-pengguna input:focus,
+.form-group-pengguna select:focus,
+.form-group-pengguna textarea:focus {
+    border-color: #b982c9;
+    box-shadow: 0 0 0 3px rgba(185, 130, 201, 0.15);
+}
+
+.form-group-pengguna textarea {
+    resize: vertical;
+}
+
+.garis-pengguna {
+    width: 100%;
+    height: 1px;
+    background: #eee7f2;
+    margin: 8px 0;
+}
+
+.profil-pengguna {
+    width: 100%;
+}
+
+.pesan-bantuan {
+    color: #a33c55;
+    font-size: 12px;
+}
+
+.btn-simpan-pengguna {
+    align-self: flex-start;
+    padding: 11px 22px;
+    border: none;
+    border-radius: 9px;
+    background: #b982c9;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-simpan-pengguna:hover {
+    background: #a66eb8;
+}
+
+.pesan-pengguna {
+    padding: 13px 16px;
+    margin-bottom: 20px;
+    border-radius: 9px;
+    font-size: 14px;
+}
+
+.pesan-pengguna.success {
+    background: #e6f5ec;
+    color: #28734a;
+}
+
+.pesan-pengguna.danger {
+    background: #fbe9ed;
+    color: #a33c55;
+}
+
+.tabel-pengguna-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.tabel-pengguna {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.tabel-pengguna th,
+.tabel-pengguna td {
+    padding: 13px 14px;
+    border-bottom: 1px solid #eee7f2;
+    text-align: left;
+    font-size: 13px;
+}
+
+.tabel-pengguna th {
+    background: #f0e5f5;
+    color: #795488;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.tabel-pengguna td {
+    color: #62566c;
+}
+
+.tabel-pengguna tbody tr:hover {
+    background: #faf7fc;
+}
+
+.role-pengguna {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #eee5f7;
+    color: #79549a;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-pengguna {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-pengguna.aktif {
+    background: #e2f3e9;
+    color: #28734a;
+}
+
+.status-pengguna.nonaktif {
+    background: #fbe9ed;
+    color: #a33c55;
+}
+
+.data-kosong {
+    padding: 25px !important;
+    text-align: center !important;
+    color: #8a7b94 !important;
+}
+
+@media (max-width: 768px) {
+    .kelola-pengguna-page {
+        padding: 18px;
+    }
+
+    .kelola-pengguna-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .form-grid-pengguna {
+        grid-template-columns: 1fr;
+    }
+
+    .pengguna-box {
+        padding: 18px;
+    }
+
+    .btn-simpan-pengguna {
+        width: 100%;
+    }
+}
