@@ -1,0 +1,445 @@
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.form-group label,
+.form-materi label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #65576e;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select,
+.form-control,
+.form-materi input,
+.form-materi select,
+.form-materi textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #ded3e8;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #51465e;
+    font-family: inherit;
+    font-size: 14px;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus,
+.form-control:focus,
+.form-materi input:focus,
+.form-materi select:focus,
+.form-materi textarea:focus {
+    border-color: #b982c9;
+    box-shadow: 0 0 0 3px rgba(185, 130, 201, 0.15);
+}
+
+.form-group input[readonly] {
+    background: #f5f0f8;
+    color: #8a7b94;
+    cursor: not-allowed;
+}
+
+.form-materi textarea {
+    resize: vertical;
+}
+
+.form-materi small {
+    color: #8a7b94;
+    font-size: 12px;
+}
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+
+.form-actions button {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.form-section {
+    margin-bottom: 30px;
+}
+
+.form-section h3 {
+    margin-bottom: 20px;
+    color: #795488;
+}
+
+.form-materi {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+/* JUDUL HALAMAN */
+
+.tutor-page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+
+.tutor-page-heading h2,
+.tutor-page-heading h3 {
+    color: #795488;
+    margin-bottom: 7px;
+}
+
+.tutor-page-heading p {
+    color: #83758e;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.materi-page {
+    margin-bottom: 25px;
+}
+
+/* INFORMASI JADWAL */
+
+.schedule-info {
+    margin: 25px 0;
+    padding: 18px;
+    background: #f5eff8;
+    border: 1px solid #eadcf0;
+    border-radius: 12px;
+}
+
+.schedule-info h3 {
+    color: #795488;
+    margin-bottom: 10px;
+}
+
+.schedule-info p {
+    line-height: 1.8;
+    color: #62566c;
+}
+
+.schedule-total {
+    background: #f0e5f5;
+    color: #795488;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* TABEL */
+
+.tutor-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 10px;
+}
+
+.tutor-table {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+    background: #ffffff;
+    margin-top: 15px;
+}
+
+.tutor-table th,
+.tutor-table td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #eee7f2;
+    font-size: 14px;
+}
+
+.tutor-table th {
+    background: #f0e5f5;
+    color: #795488;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.tutor-table td {
+    color: #62566c;
+}
+
+.tutor-table tbody tr:hover {
+    background: #faf7fc;
+}
+
+.empty-data {
+    text-align: center;
+    padding: 30px;
+    color: #8a7b94;
+    background: #faf7fc;
+    border-radius: 10px;
+}
+
+/* STATUS */
+
+.status-badge,
+.status-absensi {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status-terjadwal {
+    background: #eee5f7;
+    color: #79549a;
+}
+
+.status-selesai,
+.status-badge.aktif,
+.status-absensi.status-hadir {
+    background: #e2f3e9;
+    color: #28734a;
+}
+
+.status-dibatalkan,
+.status-badge.nonaktif,
+.status-absensi.status-alfa {
+    background: #fbe9ed;
+    color: #a33c55;
+}
+
+.status-absensi.status-izin {
+    background: #fff1d9;
+    color: #9a681d;
+}
+
+.status-absensi.status-sakit {
+    background: #e5efff;
+    color: #42699e;
+}
+
+/* TOMBOL */
+
+.btn-pilih,
+.btn-simpan {
+    display: inline-block;
+    background: #b982c9;
+    color: #ffffff;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 9px;
+    cursor: pointer;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-pilih:hover,
+.btn-simpan:hover {
+    background: #a66eb8;
+}
+
+.btn-edit {
+    display: inline-block;
+    background: #e8d8f0;
+    color: #795488;
+    padding: 7px 12px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.btn-edit:hover {
+    background: #d9c3e6;
+}
+
+.btn-secondary {
+    display: inline-block;
+    padding: 11px 18px;
+    background: #eee6f3;
+    color: #725783;
+    text-decoration: none;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-secondary:hover {
+    background: #e1d3eb;
+}
+
+/* NOTIFIKASI */
+
+.alert,
+.alert-success,
+.alert-error,
+.alert-materi {
+    padding: 13px 16px;
+    margin-bottom: 20px;
+    border-radius: 9px;
+    font-size: 14px;
+}
+
+.alert.success,
+.alert-success,
+.alert-materi.success {
+    background: #e6f5ec;
+    color: #28734a;
+}
+
+.alert.error,
+.alert-error,
+.alert-materi.danger {
+    background: #fbe9ed;
+    color: #a33c55;
+}
+
+/* BAGIAN MATERI */
+
+.bagian-jenis {
+    display: none;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+    .main-content .card-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tutor-page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .tutor-page-heading h2 {
+        font-size: 19px;
+    }
+
+    .tutor-table {
+        min-width: 650px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .form-actions button,
+    .form-actions a,
+    .btn-simpan,
+    .btn-secondary {
+        text-align: center;
+    }
+
+    .main-content .content-box {
+        padding: 18px;
+    }
+}
+.btn-kembali {
+    display: inline-block;
+    width: auto;
+    padding: 9px 22px;
+    margin-top: 6px;
+    background: #b982c9;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.btn-kembali:hover {
+    background: #a66bb8;
+}
+
+/* TOMBOL AKSI MATERI */
+
+
+/* TOMBOL AKSI MATERI */
+
+.tabel-materi {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tabel-materi th:last-child,
+.tabel-materi td:last-child {
+    text-align: right;
+    min-width: 150px;
+}
+
+.aksi-materi {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.aksi-materi form {
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+}
+
+.aksi-materi .btn-edit,
+.aksi-materi .btn-hapus-materi {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 34px;
+    padding: 0;
+    box-sizing: border-box;
+    border: none;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    line-height: 1;
+    background: #e8d8f0;
+    color: #795488;
+}
+
+.aksi-materi .btn-edit:hover,
+.aksi-materi .btn-hapus-materi:hover {
+    background: #d9c3e6;
+}
