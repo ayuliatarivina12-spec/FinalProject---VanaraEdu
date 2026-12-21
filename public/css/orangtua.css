@@ -1,0 +1,1095 @@
+
+.perkembangan-box {
+    margin-bottom: 25px;
+}
+
+.perkembangan-box .card-container {
+    margin-top: 20px;
+    margin-bottom: 25px;
+}
+
+.perkembangan-box .dashboard-card h2 {
+    color: #9873b5;
+    margin: 12px 0;
+}
+
+.perkembangan-box .data-table {
+    margin-top: 15px;
+}
+
+.status-absensi {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-hadir {
+    background: #e3f5e9;
+    color: #39865a;
+}
+
+.status-izin {
+    background: #fff2d8;
+    color: #a87929;
+}
+
+.status-sakit {
+    background: #e4efff;
+    color: #527bb5;
+}
+
+.status-alfa {
+    background: #fde5e8;
+    color: #b85b70;
+}
+
+@media (max-width: 768px) {
+    .perkembangan-box .card-container {
+        grid-template-columns: 1fr;
+    }
+}
+.dashboard-card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 5px 18px rgba(152, 115, 181, 0.10);
+    border: 1px solid #f0e8f5;
+    transition: all 0.3s ease;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 22px rgba(152, 115, 181, 0.18);
+}
+
+.dashboard-card a,
+.dashboard-card button {
+    border-radius: 25px;
+}
+
+.dashboard-card h2 {
+    color: #9873b5;
+}
+.card-container .dashboard-card a {
+    display: inline-block;
+    padding: 11px 22px;
+    margin-top: 15px;
+    background: linear-gradient(135deg, #b982c9, #9b83c9);
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 4px 10px rgba(152, 115, 181, 0.18);
+    transition: all 0.3s ease;
+}
+
+.card-container .dashboard-card a:hover {
+    background: linear-gradient(135deg, #a66fba, #886bb9);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(152, 115, 181, 0.25);
+}
+
+.card-container .dashboard-card .card-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f1e5f7;
+    border-radius: 50%;
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+/* PROFIL ANAK */
+
+.content-box.profil-anak-page {
+    background: #ffffff;
+    padding: 28px;
+    border-radius: 20px;
+    border: 1px solid #f0e8f5;
+    box-shadow: 0 5px 18px rgba(152, 115, 181, 0.10);
+    margin-top: 25px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.profil-anak-page h3 {
+    color: #795b91;
+    font-size: 20px;
+    margin: 0 0 22px;
+}
+
+.profil-anak-page .table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 14px;
+}
+
+.profil-anak-page .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+}
+
+.profil-anak-page .data-table thead {
+    background: #f1e5f7;
+}
+
+.profil-anak-page .data-table th {
+    padding: 16px;
+    color: #795b91;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.profil-anak-page .data-table td {
+    padding: 16px;
+    color: #62566d;
+    font-size: 13px;
+    border-bottom: 1px solid #f0eaf4;
+}
+
+.profil-anak-page .data-table tbody tr:hover {
+    background: #faf6fc;
+}
+
+.profil-anak-page .empty-data {
+    padding: 25px;
+    text-align: center;
+    background: #f8f3fb;
+    color: #856b98;
+    border: 1px dashed #d9c5e5;
+    border-radius: 18px;
+}
+
+@media (max-width: 768px) {
+    .content-box.profil-anak-page {
+        padding: 18px;
+    }
+}
+
+/* HALAMAN PERKEMBANGAN ANAK */
+
+.perkembangan-page .perkembangan-box {
+    background: #ffffff;
+    padding: 28px;
+    margin-top: 25px;
+    margin-bottom: 25px;
+    border-radius: 22px;
+    border: 1px solid #f0e8f5;
+    box-shadow: 0 5px 18px rgba(152, 115, 181, 0.10);
+}
+
+.perkembangan-page .perkembangan-box > h3 {
+    color: #795b91;
+    font-size: 20px;
+    margin-bottom: 22px;
+}
+
+.perkembangan-page .card-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    margin-bottom: 28px;
+}
+
+.perkembangan-page .dashboard-card {
+    background: linear-gradient(145deg, #ffffff, #faf5fd);
+    border: 1px solid #eee2f4;
+    border-radius: 22px;
+    padding: 24px;
+    box-shadow: 0 5px 15px rgba(152, 115, 181, 0.09);
+    transition: 0.3s ease;
+}
+
+.perkembangan-page .dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 9px 20px rgba(152, 115, 181, 0.16);
+}
+
+.perkembangan-page .dashboard-card h3 {
+    color: #806592;
+    font-size: 15px;
+    margin-bottom: 14px;
+}
+
+.perkembangan-page .dashboard-card h2 {
+    color: #9873b5;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.perkembangan-page .dashboard-card p {
+    color: #92849c;
+    font-size: 13px;
+}
+
+.perkembangan-page .table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 15px;
+}
+
+.perkembangan-page .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+}
+
+.perkembangan-page .data-table thead {
+    background: #f1e5f7;
+}
+
+.perkembangan-page .data-table th {
+    padding: 15px;
+    text-align: left;
+    color: #795b91;
+    font-size: 13px;
+}
+
+.perkembangan-page .data-table td {
+    padding: 15px;
+    color: #62566d;
+    font-size: 13px;
+    border-bottom: 1px solid #f0eaf4;
+}
+
+.perkembangan-page .data-table tbody tr:hover {
+    background: #faf6fc;
+}
+
+.perkembangan-page .empty-data {
+    padding: 25px;
+    text-align: center;
+    color: #856b98;
+    background: #f8f3fb;
+    border: 1px dashed #d9c5e5;
+    border-radius: 20px;
+}
+
+@media (max-width: 900px) {
+    .perkembangan-page .card-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .perkembangan-page .perkembangan-box {
+        padding: 18px;
+    }
+
+    .perkembangan-page .card-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* REKAP KEHADIRAN */
+
+.perkembangan-page .rekap-title {
+    color: #795b91;
+    font-size: 17px;
+    margin-bottom: 18px;
+}
+
+.perkembangan-page .card-icon {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f1e5f7;
+    border-radius: 50%;
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.perkembangan-page .dashboard-card {
+    border-radius: 22px;
+    background: #ffffff;
+    border: 1px solid #f0e8f5;
+    box-shadow: 0 5px 18px rgba(152, 115, 181, 0.10);
+    padding: 25px;
+    transition: 0.3s ease;
+}
+
+.perkembangan-page .dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 22px rgba(152, 115, 181, 0.18);
+}
+
+.perkembangan-page .dashboard-card h2 {
+    color: #9873b5;
+    font-size: 27px;
+}
+
+.perkembangan-page .dashboard-card h3 {
+    color: #795b91;
+}
+
+.perkembangan-page .perkembangan-box {
+    border-radius: 22px;
+    margin-top: 25px;
+    padding: 28px;
+}
+
+.perkembangan-page .data-table thead {
+    background: #f1e5f7;
+}
+
+.perkembangan-page .empty-data {
+    border-radius: 20px;
+    padding: 25px;
+    background: #f8f3fb;
+    color: #856b98;
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .perkembangan-page .card-container {
+        grid-template-columns: 1fr;
+    }
+
+    .perkembangan-page .perkembangan-box {
+        padding: 18px;
+    }
+}
+
+.nilai-orangtua-page .welcome {
+    margin-bottom: 25px;
+}
+
+.nilai-summary {
+    margin-bottom: 25px;
+}
+
+.nilai-summary .dashboard-card {
+    text-align: center;
+}
+
+.nilai-summary .dashboard-card h2 {
+    color: #9873b5;
+    font-size: 30px;
+    margin: 12px 0;
+}
+
+.nilai-summary .card-icon {
+    width: 55px;
+    height: 55px;
+    margin: 0 auto 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 18px;
+    background: #f0e5f6;
+    font-size: 25px;
+}
+
+.nilai-content-box {
+    margin-bottom: 25px;
+}
+
+.nilai-section-header {
+    margin-bottom: 20px;
+}
+
+.nilai-section-header h3 {
+    color: #665477;
+    margin-bottom: 7px;
+}
+
+.nilai-section-header p {
+    color: #91849b;
+    font-size: 13px;
+}
+
+.nilai-badge {
+    display: inline-block;
+    min-width: 45px;
+    padding: 6px 12px;
+    text-align: center;
+    border-radius: 20px;
+    background: #f0e5f6;
+    color: #805b9a;
+    font-weight: 700;
+}
+
+.nilai-empty {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.nilai-empty-icon {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.nilai-empty h3 {
+    color: #765c89;
+    margin-bottom: 8px;
+}
+
+.nilai-empty p {
+    color: #91849b;
+    font-size: 14px;
+    line-height: 1.7;
+    max-width: 450px;
+    margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+    .nilai-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .nilai-content-box {
+        overflow-x: auto;
+    }
+}
+
+.jadwal-orangtua-page .welcome {
+    margin-bottom: 25px;
+}
+
+.jadwal-summary {
+    margin-bottom: 25px;
+}
+
+.jadwal-summary .dashboard-card {
+    text-align: center;
+}
+
+.jadwal-summary .dashboard-card h2 {
+    color: #9873b5;
+    font-size: 30px;
+    margin: 12px 0;
+}
+
+.jadwal-summary .card-icon {
+    width: 55px;
+    height: 55px;
+    margin: 0 auto 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 18px;
+    background: #f0e5f6;
+    font-size: 25px;
+}
+
+.jadwal-content-box {
+    margin-bottom: 25px;
+}
+
+.jadwal-section-header {
+    margin-bottom: 20px;
+}
+
+.jadwal-section-header h3 {
+    color: #665477;
+    margin-bottom: 7px;
+}
+
+.jadwal-section-header p {
+    color: #91849b;
+    font-size: 13px;
+}
+
+.jadwal-status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: #f0e5f6;
+    color: #805b9a;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.jadwal-empty {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.jadwal-empty-icon {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.jadwal-empty h3 {
+    color: #765c89;
+    margin-bottom: 8px;
+}
+
+.jadwal-empty p {
+    color: #91849b;
+    font-size: 14px;
+    line-height: 1.7;
+    max-width: 450px;
+    margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+    .jadwal-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .jadwal-content-box {
+        overflow-x: auto;
+    }
+}
+
+.materi-orangtua-page .welcome {
+    margin-bottom: 25px;
+}
+
+.materi-summary {
+    margin-bottom: 25px;
+}
+
+.materi-summary .dashboard-card {
+    text-align: center;
+}
+
+.materi-summary .dashboard-card h2 {
+    color: #9873b5;
+    font-size: 30px;
+    margin: 12px 0;
+}
+
+.materi-summary .card-icon {
+    width: 55px;
+    height: 55px;
+    margin: 0 auto 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 18px;
+    background: #f0e5f6;
+    font-size: 25px;
+}
+
+.materi-content-box {
+    margin-bottom: 25px;
+}
+
+.materi-section-header {
+    margin-bottom: 20px;
+}
+
+.materi-section-header h3 {
+    color: #665477;
+    margin-bottom: 7px;
+}
+
+.materi-section-header p {
+    color: #91849b;
+    font-size: 13px;
+}
+
+.materi-card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 20px;
+}
+
+.materi-orangtua-card {
+    background: #ffffff;
+    border: 1px solid #eee5f3;
+    border-radius: 20px;
+    padding: 22px;
+    box-shadow: 0 5px 18px rgba(105, 78, 125, 0.07);
+    transition: 0.3s;
+}
+
+.materi-orangtua-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 9px 22px rgba(105, 78, 125, 0.12);
+}
+
+.materi-card-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f0e5f6;
+    border-radius: 15px;
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.materi-orangtua-card h3 {
+    color: #765c89;
+    font-size: 18px;
+    margin-bottom: 18px;
+}
+
+.materi-info {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.materi-info p {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 13px;
+    color: #82758d;
+}
+
+.materi-info strong,
+.materi-deskripsi strong,
+.materi-isi strong {
+    color: #665477;
+}
+
+.materi-jenis {
+    display: inline-block;
+    width: fit-content;
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: #f0e5f6;
+    color: #805b9a;
+    font-weight: 600;
+}
+
+.materi-deskripsi,
+.materi-isi {
+    margin-top: 18px;
+    padding: 14px;
+    border-radius: 13px;
+    background: #faf7fc;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #82758d;
+    overflow-wrap: anywhere;
+}
+
+.materi-deskripsi p,
+.materi-isi p {
+    margin-top: 8px;
+}
+
+.materi-action {
+    margin-top: 18px;
+}
+
+.materi-action a {
+    display: inline-block;
+    padding: 10px 17px;
+    border-radius: 25px;
+    background: #b982c9;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.materi-action a:hover {
+    background: #9868ad;
+}
+
+.materi-action p {
+    color: #91849b;
+    font-size: 13px;
+}
+
+.materi-empty {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.materi-empty-icon {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.materi-empty h3 {
+    color: #765c89;
+    margin-bottom: 8px;
+}
+
+.materi-empty p {
+    color: #91849b;
+    font-size: 14px;
+    line-height: 1.7;
+    max-width: 450px;
+    margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+    .materi-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .materi-card-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+.pembayaran-orangtua-page .welcome {
+    margin-bottom: 25px;
+}
+
+.pembayaran-summary {
+    margin-bottom: 25px;
+}
+
+.pembayaran-summary .dashboard-card {
+    text-align: center;
+}
+
+.pembayaran-summary .dashboard-card h2 {
+    color: #9873b5;
+    font-size: 28px;
+    margin: 12px 0;
+}
+
+.pembayaran-summary .card-icon {
+    width: 55px;
+    height: 55px;
+    margin: 0 auto 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 18px;
+    background: #f0e5f6;
+    font-size: 25px;
+}
+
+.pembayaran-summary .pembayaran-nominal {
+    font-size: 21px;
+}
+
+.pembayaran-content-box {
+    margin-bottom: 25px;
+}
+
+.pembayaran-section-header {
+    margin-bottom: 20px;
+}
+
+.pembayaran-section-header h3 {
+    color: #665477;
+    margin-bottom: 7px;
+}
+
+.pembayaran-section-header p {
+    color: #91849b;
+    font-size: 13px;
+}
+
+.pembayaran-status {
+    display: inline-block;
+    padding: 6px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-lunas {
+    background: #e3f5e9;
+    color: #39865a;
+}
+
+.status-pending {
+    background: #fff2d8;
+    color: #a87929;
+}
+
+.status-gagal {
+    background: #fde5e8;
+    color: #b85b70;
+}
+
+.status-lainnya {
+    background: #f0e5f6;
+    color: #805b9a;
+}
+
+.pembayaran-empty {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.pembayaran-empty-icon {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.pembayaran-empty h3 {
+    color: #765c89;
+    margin-bottom: 8px;
+}
+
+.pembayaran-empty p {
+    color: #91849b;
+    font-size: 14px;
+    line-height: 1.7;
+    max-width: 450px;
+    margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+    .pembayaran-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .pembayaran-content-box {
+        overflow-x: auto;
+    }
+}
+
+.absensi-orangtua-page .welcome {
+    margin-bottom: 25px;
+}
+
+.absensi-summary {
+    margin-bottom: 25px;
+}
+
+.absensi-summary .dashboard-card {
+    text-align: center;
+}
+
+.absensi-summary .dashboard-card h2 {
+    color: #9873b5;
+    font-size: 30px;
+    margin: 12px 0;
+}
+
+.absensi-summary .card-icon {
+    width: 55px;
+    height: 55px;
+    margin: 0 auto 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 18px;
+    background: #f0e5f6;
+    font-size: 25px;
+}
+
+.absensi-content-box {
+    margin-bottom: 25px;
+}
+
+.absensi-section-header {
+    margin-bottom: 20px;
+}
+
+.absensi-section-header h3 {
+    color: #665477;
+    margin-bottom: 7px;
+}
+
+.absensi-section-header p {
+    color: #91849b;
+    font-size: 13px;
+}
+
+.absensi-summary .status-absensi {
+    display: inline-block;
+    padding: 6px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.absensi-summary .status-hadir,
+.status-absensi.status-hadir {
+    background: #e3f5e9;
+    color: #39865a;
+}
+
+.status-absensi.status-izin {
+    background: #fff2d8;
+    color: #a87929;
+}
+
+.status-absensi.status-sakit {
+    background: #e4efff;
+    color: #527bb5;
+}
+
+.status-absensi.status-alfa {
+    background: #fde5e8;
+    color: #b85b70;
+}
+
+.status-absensi.status-lainnya {
+    background: #f0e5f6;
+    color: #805b9a;
+}
+
+.absensi-empty {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.absensi-empty-icon {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.absensi-empty h3 {
+    color: #765c89;
+    margin-bottom: 8px;
+}
+
+.absensi-empty p {
+    color: #91849b;
+    font-size: 14px;
+    line-height: 1.7;
+    max-width: 450px;
+    margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+    .absensi-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .absensi-content-box {
+        overflow-x: auto;
+    }
+}
+
+/* Perbaikan halaman Profil Orang Tua */
+
+.profil-orangtua-page .profil-orangtua-box {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 22px;
+    box-shadow: 0 8px 25px rgba(91, 65, 110, 0.07);
+    border: 1px solid #f0eaf4;
+}
+
+.profil-orangtua-page .profil-orangtua-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 10px;
+}
+
+.profil-orangtua-page .profil-orangtua-avatar {
+    width: 65px;
+    height: 65px;
+    min-width: 65px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f0e4f6;
+    font-size: 30px;
+}
+
+.profil-orangtua-page .profil-orangtua-header h3 {
+    color: #765c89;
+    font-size: 20px;
+    margin: 0 0 7px;
+}
+
+.profil-orangtua-page .profil-orangtua-header p {
+    color: #91849b;
+    font-size: 14px;
+    margin: 0;
+}
+
+.profil-orangtua-page .profil-status {
+    margin-left: auto;
+    padding: 8px 18px;
+    border-radius: 25px;
+    background: #e3f5e9;
+    color: #39865a;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.profil-orangtua-page .profil-divider {
+    height: 1px;
+    background: #eee6f2;
+    margin: 25px 0;
+}
+
+.profil-orangtua-page .profil-section-title {
+    color: #765c89;
+    font-size: 18px;
+    margin-bottom: 22px;
+}
+
+.profil-orangtua-page .profil-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.profil-orangtua-page .profil-form-grid .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.profil-orangtua-page .profil-form-grid .form-group label {
+    color: #71627d;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.profil-orangtua-page .profil-form-grid .form-group input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 45px;
+    padding: 12px 15px;
+    border: 1px solid #e9dfef;
+    border-radius: 12px;
+    background: #faf8fc;
+    color: #665477;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.profil-orangtua-page .profil-form-actions {
+    margin-top: 28px;
+}
+
+.profil-orangtua-page .profil-form-actions .btn-secondary {
+    display: inline-block;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #b982c9, #a77bc2);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 5px 12px rgba(169, 123, 194, 0.2);
+    transition: 0.3s;
+}
+
+.profil-orangtua-page .profil-form-actions .btn-secondary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 16px rgba(169, 123, 194, 0.3);
+}
+
+@media (max-width: 768px) {
+    .profil-orangtua-page .profil-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profil-orangtua-page .profil-orangtua-header {
+        flex-wrap: wrap;
+    }
+
+    .profil-orangtua-page .profil-status {
+        margin-left: 0;
+    }
+}
