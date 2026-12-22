@@ -52,6 +52,7 @@ $username = $profil['username'] ?? $namaSiswa;
         <p>Menu Utama</p>
 
         <a href="dashboard.php" class="active">🏠 Dashboard</a>
+        <a href="pendaftaran.php">📝 Pendaftaran Kursus</a>
         <a href="jadwal.php">📅 Jadwal Kursus</a>
         <a href="materi.php">📚 Materi Kursus</a>
         <a href="nilai.php">📊 Nilai</a>
@@ -93,6 +94,23 @@ $username = $profil['username'] ?? $namaSiswa;
         </section>
 
         <section class="card-container">
+
+            <div class="dashboard-card">
+
+                <div class="icon">📝</div>
+
+                <h3>Pendaftaran Kursus</h3>
+
+                <p>
+                    Temukan kursus yang tersedia dan daftarkan
+                    dirimu untuk mengikuti program pembelajaran.
+                </p>
+
+                <a href="pendaftaran.php" class="btn-dashboard">
+                    Daftar Kursus
+                </a>
+
+            </div>
 
             <div class="dashboard-card">
 
