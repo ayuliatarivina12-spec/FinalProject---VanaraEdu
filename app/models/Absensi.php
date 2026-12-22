@@ -80,6 +80,7 @@ class Absensi
         return $data ?: null;
     }
 
+
     public function getSiswaByJadwal($id_jadwal, $id_kursus)
     {
         $query = "SELECT
@@ -87,18 +88,25 @@ class Absensi
                     s.nama_lengkap,
                     a.status_kehadiran,
                     a.keterangan
-                  FROM pendaftaran p
-                  INNER JOIN siswa s ON p.id_siswa = s.id_siswa
-                  LEFT JOIN absensi a
+                FROM jadwal j
+                INNER JOIN pendaftaran p
+                    ON p.id_kursus = j.id_kursus
+                    AND p.id_kelas = j.id_kelas
+                INNER JOIN siswa s
+                    ON p.id_siswa = s.id_siswa
+                LEFT JOIN absensi a
                     ON a.id_siswa = s.id_siswa
-                    AND a.id_jadwal = :id_jadwal
-                  WHERE p.id_kursus = :id_kursus
-                  AND p.status_pendaftaran = 'Aktif'
-                  ORDER BY s.nama_lengkap ASC";
+                    AND a.id_jadwal = j.id_jadwal
+                WHERE j.id_jadwal = :id_jadwal
+                AND j.id_kursus = :id_kursus
+                AND p.status_pendaftaran = 'Aktif'
+                ORDER BY s.nama_lengkap ASC";
 
         $stmt = $this->conn->prepare($query);
+
         $stmt->bindValue(':id_jadwal', $id_jadwal, PDO::PARAM_INT);
         $stmt->bindValue(':id_kursus', $id_kursus, PDO::PARAM_INT);
+
         $stmt->execute();
 
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -183,5 +191,72 @@ class Absensi
 
             throw $e;
         }
+    }
+
+    // Memeriksa apakah siswa terdaftar pada jadwal
+    public function isSiswaTerdaftarPadaJadwal($id_siswa, $id_jadwal)
+    {
+        $query = "SELECT p.id_pendaftaran
+                  FROM pendaftaran p
+                  INNER JOIN jadwal j
+                    ON j.id_kursus = p.id_kursus
+                    AND j.id_kelas = p.id_kelas
+                  WHERE p.id_siswa = :id_siswa
+                    AND j.id_jadwal = :id_jadwal
+                    AND p.status_pendaftaran = 'Aktif'
+                  LIMIT 1";
+
+        $stmt = $this->conn->prepare($query);
+        $stmt->execute([
+            ':id_siswa' => (int) $id_siswa,
+            ':id_jadwal' => (int) $id_jadwal
+        ]);
+
+        return (bool) $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+
+    // Mengubah absensi siswa
+    public function updateAbsensi($id_siswa, $id_jadwal, $status, $keterangan)
+    {
+        $statusDiizinkan = ['Hadir', 'Izin', 'Sakit', 'Alfa'];
+
+        if (!in_array($status, $statusDiizinkan, true)) {
+            throw new Exception("Status kehadiran tidak valid.");
+        }
+
+        $query = "UPDATE absensi
+                  SET status_kehadiran = :status,
+                      keterangan = :keterangan,
+                      waktu_absen = NOW()
+                  WHERE id_siswa = :id_siswa
+                    AND id_jadwal = :id_jadwal";
+
+        $stmt = $this->conn->prepare($query);
+
+        $stmt->execute([
+            ':status' => $status,
+            ':keterangan' => trim($keterangan),
+            ':id_siswa' => (int) $id_siswa,
+            ':id_jadwal' => (int) $id_jadwal
+        ]);
+
+        return $stmt->rowCount() > 0;
+    }
+
+    // Menghapus absensi siswa
+    public function hapusAbsensi($id_siswa, $id_jadwal)
+    {
+        $query = "DELETE FROM absensi
+                  WHERE id_siswa = :id_siswa
+                    AND id_jadwal = :id_jadwal";
+
+        $stmt = $this->conn->prepare($query);
+
+        $stmt->execute([
+            ':id_siswa' => (int) $id_siswa,
+            ':id_jadwal' => (int) $id_jadwal
+        ]);
+
+        return $stmt->rowCount() > 0;
     }
 }

@@ -443,3 +443,68 @@
 .aksi-materi .btn-hapus-materi:hover {
     background: #d9c3e6;
 }
+
+
+/* AKSI CRUD ABSENSI */
+
+.btn-edit-absensi,
+.btn-hapus-absensi,
+.btn-batal-absensi {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 7px 13px;
+    border: none;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    line-height: 1.4;
+    margin: 2px;
+    transition: 0.3s ease;
+}
+
+/* TOMBOL EDIT - SAMA DENGAN TAMPILKAN SISWA */
+
+.tutor-table a.btn-edit-absensi {
+    background: #b982c9 !important;
+    color: #ffffff !important;
+    padding: 7px 13px !important;
+    border-radius: 7px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    width: auto !important;
+    height: auto !important;
+    min-width: 0 !important;
+    box-shadow: none !important;
+}
+
+.tutor-table a.btn-edit-absensi:hover {
+    background: #a66eb8 !important;
+    color: #ffffff !important;
+}
+
+/* TOMBOL HAPUS */
+
+.btn-hapus-absensi {
+    background: #fbe5e8;
+    color: #c05b6a;
+}
+
+.btn-hapus-absensi:hover {
+    background: #f4cfd5;
+}
+
+/* TOMBOL BATAL */
+
+.btn-batal-absensi {
+    background: #eeeeee;
+    color: #555555;
+}
+
+.btn-batal-absensi:hover {
+    background: #dddddd;
+}
