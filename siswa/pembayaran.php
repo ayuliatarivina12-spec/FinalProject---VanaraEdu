@@ -1,4 +1,3 @@
-
 <?php
 
 session_start();
@@ -28,6 +27,62 @@ if (!$siswa) {
     die("Data profil siswa tidak ditemukan.");
 }
 
+// Token keamanan form
+if (empty($_SESSION['csrf_pembayaran'])) {
+    $_SESSION['csrf_pembayaran'] = bin2hex(random_bytes(32));
+}
+
+// Proses upload bukti pembayaran
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+    $token = $_POST['csrf_token'] ?? '';
+
+    if (
+        !is_string($token) ||
+        !hash_equals($_SESSION['csrf_pembayaran'], $token)
+    ) {
+        $_SESSION['flash_pembayaran'] = [
+            'success' => false,
+            'message' => 'Permintaan tidak valid. Silakan coba kembali.'
+        ];
+    } else {
+
+        $id_pembayaran = filter_var(
+            $_POST['id_pembayaran'] ?? '',
+            FILTER_VALIDATE_INT
+        );
+
+        if (!$id_pembayaran || !isset($_FILES['bukti_pembayaran'])) {
+
+            $_SESSION['flash_pembayaran'] = [
+                'success' => false,
+                'message' => 'Data pembayaran atau file tidak valid.'
+            ];
+
+        } else {
+
+            $hasilUpload = $pembayaranController->uploadBuktiPembayaran(
+                $id_pembayaran,
+                $siswa['id_siswa'],
+                $_FILES['bukti_pembayaran']
+            );
+
+            $_SESSION['flash_pembayaran'] = $hasilUpload;
+        }
+    }
+
+    // Token baru setelah proses POST
+    $_SESSION['csrf_pembayaran'] = bin2hex(random_bytes(32));
+
+    header("Location: pembayaran.php");
+    exit;
+}
+
+// Ambil notifikasi
+$notifikasi = $_SESSION['flash_pembayaran'] ?? null;
+unset($_SESSION['flash_pembayaran']);
+
+// Ambil riwayat pembayaran
 $daftarPembayaran = $pembayaranController->getPembayaranSiswa(
     $siswa['id_siswa']
 );
@@ -39,11 +94,14 @@ $totalGagal = 0;
 $totalDibayar = 0;
 
 foreach ($daftarPembayaran as $pembayaran) {
+
     if ($pembayaran['status_pembayaran'] === 'Lunas') {
         $totalLunas++;
         $totalDibayar += (float) $pembayaran['jumlah_bayar'];
+
     } elseif ($pembayaran['status_pembayaran'] === 'Pending') {
         $totalPending++;
+
     } elseif ($pembayaran['status_pembayaran'] === 'Gagal') {
         $totalGagal++;
     }
@@ -62,6 +120,7 @@ function e($value)
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Pembayaran Siswa - VanaraEdu</title>
 
     <link rel="stylesheet" href="/vanaraedu/public/css/dashboard.css?v=7">
@@ -71,6 +130,7 @@ function e($value)
 <body>
 
     <aside class="sidebar">
+
         <div class="brand">VanaraEdu</div>
 
         <p>Menu Utama</p>
@@ -85,11 +145,13 @@ function e($value)
 
         <a href="profil.php">👤 Profil Saya</a>
         <a href="/vanaraedu/logout.php">🚪 Logout</a>
+
     </aside>
 
     <main class="main-content pembayaran-page">
 
         <header class="topbar">
+
             <div>
                 <h2>Pembayaran Saya</h2>
                 <p>Informasi dan riwayat transaksi kursus</p>
@@ -98,16 +160,32 @@ function e($value)
             <div class="profile">
                 👤 <?= e($siswa['nama_lengkap']); ?>
             </div>
+
         </header>
 
         <section class="welcome">
+
             <h1>Riwayat Pembayaran 💳</h1>
 
             <p>
                 Pantau transaksi pembayaran kursus dan status
                 pembayaran melalui halaman ini.
             </p>
+
         </section>
+
+        <?php if ($notifikasi): ?>
+
+            <div class="alert <?= $notifikasi['success'] ? 'alert-success' : 'alert-danger'; ?>"
+                 style="padding: 14px 18px; margin-bottom: 20px; border-radius: 10px;
+                 background: <?= $notifikasi['success'] ? '#e8f8ee' : '#fdecec'; ?>;
+                 color: <?= $notifikasi['success'] ? '#237442' : '#a83232'; ?>;">
+
+                <?= e($notifikasi['message']); ?>
+
+            </div>
+
+        <?php endif; ?>
 
         <section class="pembayaran-summary">
 
@@ -155,9 +233,41 @@ function e($value)
 
         </section>
 
+        <!-- Informasi pembayaran -->
+        <section class="content-box" style="margin-bottom: 25px;">
+
+            <div class="pembayaran-header">
+                <div>
+                    <h3>Informasi Pembayaran</h3>
+                    <p>Petunjuk pembayaran kursus VanaraEdu.</p>
+                </div>
+            </div>
+
+            <div style="padding: 18px; background: #f7f4ff; border-radius: 12px;">
+
+                <p>
+                    <strong>Metode pembayaran:</strong> Transfer Bank
+                </p>
+
+                <p>
+                    Silakan gunakan rekening resmi VanaraEdu yang
+                    diberikan oleh admin untuk melakukan pembayaran.
+                </p>
+
+                <p style="margin-bottom: 0;">
+                    Setelah melakukan transfer, unggah bukti pembayaran
+                    pada transaksi yang sesuai.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Daftar transaksi -->
         <section class="content-box">
 
             <div class="pembayaran-header">
+
                 <div>
                     <h3>Daftar Transaksi</h3>
                     <p>Informasi seluruh transaksi pembayaran kursus.</p>
@@ -166,6 +276,7 @@ function e($value)
                 <span class="pembayaran-total">
                     <?= $totalTransaksi; ?> Transaksi
                 </span>
+
             </div>
 
             <div class="table-responsive">
@@ -181,6 +292,7 @@ function e($value)
                             <th>Metode</th>
                             <th>Tanggal Bayar</th>
                             <th>Status</th>
+                            <th>Bukti Pembayaran</th>
                         </tr>
                     </thead>
 
@@ -190,12 +302,18 @@ function e($value)
 
                             <?php foreach ($daftarPembayaran as $index => $pembayaran): ?>
 
+                                <?php
+                                $status = $pembayaran['status_pembayaran'];
+                                $sudahUpload = !empty($pembayaran['bukti_pembayaran']);
+                                ?>
+
                                 <tr>
+
                                     <td><?= $index + 1; ?></td>
 
                                     <td>
                                         <span class="transaksi-id">
-                                            <?= e($pembayaran['order_id'] ?: '-'); ?>
+                                            <?= e($pembayaran['order_id'] ?: 'TRX-' . $pembayaran['id_pembayaran']); ?>
                                         </span>
                                     </td>
 
@@ -227,10 +345,94 @@ function e($value)
                                     </td>
 
                                     <td>
-                                        <span class="status-pembayaran status-<?= strtolower(e($pembayaran['status_pembayaran'])); ?>">
-                                            <?= e($pembayaran['status_pembayaran']); ?>
+                                        <span class="status-pembayaran status-<?= strtolower(e($status)); ?>">
+                                            <?= e($status); ?>
                                         </span>
+
+                                        <?php if (!empty($pembayaran['catatan_admin'])): ?>
+                                            <p style="font-size: 12px; color: #b83232; margin-top: 6px;">
+                                                Catatan: <?= e($pembayaran['catatan_admin']); ?>
+                                            </p>
+                                        <?php endif; ?>
                                     </td>
+
+                                    <td style="min-width: 220px;">
+
+                                        <?php if ($status === 'Lunas'): ?>
+
+                                            <span style="color: #23834c;">
+                                                ✅ Pembayaran terverifikasi
+                                            </span>
+
+                                        <?php else: ?>
+
+                                            <?php if ($sudahUpload && $status === 'Pending'): ?>
+
+                                                <p style="font-size: 13px; color: #9a751d;">
+                                                    ⏳ Bukti sudah diunggah.
+                                                    Menunggu verifikasi admin.
+                                                </p>
+
+                                            <?php endif; ?>
+
+                                            <?php if ($sudahUpload): ?>
+
+                                                <a
+                                                    href="/vanaraedu/uploads/<?= e($pembayaran['bukti_pembayaran']); ?>"
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                >
+                                                    Lihat bukti
+                                                </a>
+
+                                            <?php endif; ?>
+
+                                            <form
+                                                action="pembayaran.php"
+                                                method="POST"
+                                                enctype="multipart/form-data"
+                                                style="margin-top: 10px;"
+                                            >
+
+                                                <input
+                                                    type="hidden"
+                                                    name="csrf_token"
+                                                    value="<?= e($_SESSION['csrf_pembayaran']); ?>"
+                                                >
+
+                                                <input
+                                                    type="hidden"
+                                                    name="id_pembayaran"
+                                                    value="<?= (int) $pembayaran['id_pembayaran']; ?>"
+                                                >
+
+                                                <input
+                                                    type="file"
+                                                    name="bukti_pembayaran"
+                                                    accept=".jpg,.jpeg,.png,.webp"
+                                                    required
+                                                    style="width: 100%; font-size: 12px;"
+                                                >
+
+                                                <small>
+                                                    JPG, PNG, WEBP (maks. 5 MB)
+                                                </small>
+
+                                                <button
+                                                    type="submit"
+                                                    style="display: block; margin-top: 8px; padding: 8px 12px;
+                                                    border: none; border-radius: 7px; background: #8b70c9;
+                                                    color: white; cursor: pointer;"
+                                                >
+                                                    <?= $sudahUpload ? 'Upload Ulang' : 'Upload Bukti'; ?>
+                                                </button>
+
+                                            </form>
+
+                                        <?php endif; ?>
+
+                                    </td>
+
                                 </tr>
 
                             <?php endforeach; ?>
@@ -238,14 +440,20 @@ function e($value)
                         <?php else: ?>
 
                             <tr>
-                                <td colspan="7">
+                                <td colspan="8">
+
                                     <div class="pembayaran-empty">
+
                                         <div class="pembayaran-empty-icon">💳</div>
+
                                         <h3>Belum Ada Transaksi</h3>
+
                                         <p>
                                             Kamu belum memiliki riwayat pembayaran kursus.
                                         </p>
+
                                     </div>
+
                                 </td>
                             </tr>
 
@@ -258,9 +466,11 @@ function e($value)
             </div>
 
             <div class="pembayaran-footer">
+
                 <a href="dashboard.php" class="btn-dashboard">
                     Kembali ke Dashboard
                 </a>
+
             </div>
 
         </section>

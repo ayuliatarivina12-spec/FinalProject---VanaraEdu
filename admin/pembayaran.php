@@ -19,8 +19,96 @@ require_once __DIR__ . '/../app/controllers/PembayaranController.php';
 $database = new Database();
 $db = $database->getConnection();
 
+
 $controller = new PembayaranController($db);
 
+// Token keamanan untuk form admin
+if (empty($_SESSION['csrf_admin_pembayaran'])) {
+    $_SESSION['csrf_admin_pembayaran'] = bin2hex(random_bytes(32));
+}
+
+$pesan = '';
+$jenisPesan = '';
+
+// Proses persetujuan atau penolakan pembayaran
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+    $token = $_POST['csrf_token'] ?? '';
+
+    if (
+        !is_string($token) ||
+        !hash_equals($_SESSION['csrf_admin_pembayaran'], $token)
+    ) {
+        $pesan = 'Permintaan tidak valid. Silakan muat ulang halaman.';
+        $jenisPesan = 'error';
+
+    } else {
+
+        $idPembayaran = (int) ($_POST['id_pembayaran'] ?? 0);
+        $aksi = $_POST['aksi'] ?? '';
+
+        if ($aksi === 'terima') {
+
+            $berhasil = $controller->verifikasiPembayaran($idPembayaran);
+
+            if ($berhasil) {
+                $pesan = 'Pembayaran berhasil disetujui. Pendaftaran siswa telah diproses.';
+                $jenisPesan = 'success';
+            } else {
+                $pesan = 'Pembayaran gagal disetujui. Periksa bukti dan status pembayaran.';
+                $jenisPesan = 'error';
+            }
+
+        } elseif ($aksi === 'tolak') {
+
+            $catatan = trim($_POST['catatan_admin'] ?? '');
+
+            if ($catatan === '') {
+                $pesan = 'Alasan penolakan wajib diisi.';
+                $jenisPesan = 'error';
+            } else {
+                $berhasil = $controller->tolakPembayaran(
+                    $idPembayaran,
+                    $catatan
+                );
+
+                if ($berhasil) {
+                    $pesan = 'Pembayaran berhasil ditolak.';
+                    $jenisPesan = 'success';
+                } else {
+                    $pesan = 'Pembayaran gagal ditolak. Periksa status transaksi.';
+                    $jenisPesan = 'error';
+                }
+            }
+
+        } else {
+            $pesan = 'Aksi pembayaran tidak dikenal.';
+            $jenisPesan = 'error';
+        }
+    }
+
+    // Perbarui token setelah proses POST
+    $_SESSION['csrf_admin_pembayaran'] = bin2hex(random_bytes(32));
+
+    // Redirect agar form tidak terkirim ulang
+    $_SESSION['flash_pembayaran_admin'] = [
+        'pesan' => $pesan,
+        'jenis' => $jenisPesan
+    ];
+
+    header("Location: pembayaran.php");
+    exit;
+}
+
+// Ambil pesan setelah redirect
+if (isset($_SESSION['flash_pembayaran_admin'])) {
+    $pesan = $_SESSION['flash_pembayaran_admin']['pesan'];
+    $jenisPesan = $_SESSION['flash_pembayaran_admin']['jenis'];
+
+    unset($_SESSION['flash_pembayaran_admin']);
+}
+
+// Ambil data pembayaran
 $daftarPembayaran = $controller->getSemuaPembayaran();
 $statistik = $controller->getStatistikPembayaran();
 
@@ -134,6 +222,15 @@ function tanggalIndonesia($tanggal)
 
         <section class="jadwal-page">
 
+<?php if ($pesan !== ''): ?>
+    <div class="content-box">
+        <p style="color: <?= $jenisPesan === 'success' ? 'green' : 'red' ?>;">
+            <?= e($pesan) ?>
+        </p>
+    </div>
+<?php endif; ?>
+
+
             <div class="card-container">
 
                 <div class="dashboard-card">
@@ -215,6 +312,37 @@ function tanggalIndonesia($tanggal)
                             </tr>
 
                             <tr>
+                                <th>Bukti Transfer</th>
+                                <td>
+                                    <?php if (!empty($dataDetail['bukti_pembayaran'])): ?>
+                                        <a
+                                            href="/vanaraedu/uploads/<?= e($dataDetail['bukti_pembayaran']) ?>"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                        >
+                                            Lihat Bukti Transfer
+                                        </a>
+                                    <?php else: ?>
+                                        Belum ada bukti transfer.
+                                    <?php endif; ?>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <th>Tanggal Upload</th>
+                                <td>
+                                    <?= tanggalIndonesia($dataDetail['tanggal_upload'] ?? null) ?>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <th>Catatan Admin</th>
+                                <td>
+                                    <?= e($dataDetail['catatan_admin'] ?? '-') ?>
+                                </td>
+                            </tr>
+
+                            <tr>
                                 <th>Tipe Pembayaran</th>
                                 <td><?= e($dataDetail['payment_type'] ?? '-') ?></td>
                             </tr>
@@ -230,6 +358,97 @@ function tanggalIndonesia($tanggal)
                             </tr>
 
                         </table>
+
+<?php if (
+    $dataDetail['status_pembayaran'] === 'Pending' &&
+    !empty($dataDetail['bukti_pembayaran'])
+): ?>
+
+    <div class="content-box">
+
+        <h3>Verifikasi Pembayaran</h3>
+
+        <p>
+            Periksa bukti transfer terlebih dahulu sebelum menyetujui pembayaran.
+        </p>
+
+        <div class="form-actions">
+
+            <!-- Form menyetujui pembayaran -->
+            <form method="POST" action="pembayaran.php?detail=<?= (int) $dataDetail['id_pembayaran'] ?>">
+
+                <input
+                    type="hidden"
+                    name="csrf_token"
+                    value="<?= e($_SESSION['csrf_admin_pembayaran']) ?>"
+                >
+
+                <input
+                    type="hidden"
+                    name="id_pembayaran"
+                    value="<?= (int) $dataDetail['id_pembayaran'] ?>"
+                >
+
+                <input
+                    type="hidden"
+                    name="aksi"
+                    value="terima"
+                >
+
+                <button type="submit" class="btn-edit"
+                    onclick="return confirm('Yakin ingin menyetujui pembayaran ini?')">
+                    Terima Pembayaran
+                </button>
+
+            </form>
+
+            <!-- Form menolak pembayaran -->
+            <form method="POST" action="pembayaran.php?detail=<?= (int) $dataDetail['id_pembayaran'] ?>">
+
+                <input
+                    type="hidden"
+                    name="csrf_token"
+                    value="<?= e($_SESSION['csrf_admin_pembayaran']) ?>"
+                >
+
+                <input
+                    type="hidden"
+                    name="id_pembayaran"
+                    value="<?= (int) $dataDetail['id_pembayaran'] ?>"
+                >
+
+                <input
+                    type="hidden"
+                    name="aksi"
+                    value="tolak"
+                >
+
+                <label for="catatan_admin">
+                    Alasan Penolakan
+                </label>
+
+                <textarea
+                    name="catatan_admin"
+                    id="catatan_admin"
+                    rows="3"
+                    maxlength="1000"
+                    placeholder="Contoh: Bukti transfer tidak sesuai dengan jumlah tagihan."
+                    required
+                ></textarea>
+
+                <button type="submit" class="btn-secondary"
+                    onclick="return confirm('Yakin ingin menolak pembayaran ini?')">
+                    Tolak Pembayaran
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+<?php endif; ?>
+
 
                     <?php else: ?>
 

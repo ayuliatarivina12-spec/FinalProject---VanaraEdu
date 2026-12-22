@@ -145,23 +145,25 @@ class Pendaftaran
 
             $id_pendaftaran = (int) $this->conn->lastInsertId();
 
+            
             // Membuat transaksi pembayaran awal
             $queryPembayaran = "INSERT INTO pembayaran
-                                (
-                                    id_pendaftaran,
-                                    jumlah_bayar,
-                                    metode_pembayaran,
-                                    status_pembayaran,
-                                    tanggal_bayar
-                                )
-                                VALUES
-                                (
-                                    :id_pendaftaran,
-                                    :jumlah_bayar,
-                                    'Virtual Account',
-                                    'Pending',
-                                    NULL
-                                )";
+                    (
+                        id_pendaftaran,
+                        jumlah_bayar,
+                        metode_pembayaran,
+                        status_pembayaran,
+                        tanggal_bayar
+                    )
+                    VALUES
+                    (
+                        :id_pendaftaran,
+                        :jumlah_bayar,
+                        'Transfer Bank',
+                        'Pending',
+                        NULL
+                    )";
+
 
             $stmtPembayaran = $this->conn->prepare($queryPembayaran);
             $stmtPembayaran->execute([
