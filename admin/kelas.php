@@ -76,7 +76,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     : 'Kelas gagal dihapus.'
             ];
         }
-    } catch (PDOException $e) {
+    } catch (PDOException $error) {
         $_SESSION['flash'] = [
             'type' => 'error',
             'message' => 'Kelas tidak dapat diproses. Pastikan data tidak sedang digunakan oleh jadwal.'
@@ -97,6 +97,7 @@ if (isset($_GET['edit'])) {
 }
 
 $daftarKelas = $kelasController->getSemuaKelas();
+$daftarKursus = $kelasController->getDaftarKursus();
 
 ?>
 
@@ -106,8 +107,9 @@ $daftarKelas = $kelasController->getSemuaKelas();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kelola Kelas - VanaraEdu</title>
-    <link rel="stylesheet" href="/vanaraedu/public/css/dashboard.css">
-    <link rel="stylesheet" href="/vanaraedu/public/css/admin.css?v=1">
+
+    <link rel="stylesheet" href="/vanaraedu/public/css/dashboard.css?v=10">
+    <link rel="stylesheet" href="/vanaraedu/public/css/admin.css?v=10">
 </head>
 
 <body>
@@ -155,16 +157,16 @@ $daftarKelas = $kelasController->getSemuaKelas();
         </div>
 
         <form method="POST" class="form-kelas">
-            <input type="hidden" name="csrf_token" value="<?= e($_SESSION['csrf_token']) ?>">
 
-            <input
-                type="hidden"
-                name="action"
-                value="<?= $editKelas ? 'ubah' : 'tambah' ?>"
-            >
+            <input type="hidden" name="csrf_token"
+                   value="<?= e($_SESSION['csrf_token']) ?>">
+
+            <input type="hidden" name="action"
+                   value="<?= $editKelas ? 'ubah' : 'tambah' ?>">
 
             <?php if ($editKelas): ?>
-                <input type="hidden" name="id_kelas" value="<?= (int) $editKelas['id_kelas'] ?>">
+                <input type="hidden" name="id_kelas"
+                       value="<?= (int) $editKelas['id_kelas'] ?>">
             <?php endif; ?>
 
             <div class="form-group-kelas">
@@ -177,6 +179,24 @@ $daftarKelas = $kelasController->getSemuaKelas();
                     value="<?= e($editKelas['nama_kelas'] ?? '') ?>"
                     required
                 >
+            </div>
+
+            <div class="form-group-kelas">
+                <label>Pilih Kursus</label>
+                <select name="id_kursus" required>
+                    <option value="">-- Pilih Kursus --</option>
+
+                    <?php foreach ($daftarKursus as $kursus): ?>
+                        <option
+                            value="<?= (int) $kursus['id_kursus'] ?>"
+                            <?= (string) ($editKelas['id_kursus'] ?? '') ===
+                                (string) $kursus['id_kursus'] ? 'selected' : '' ?>
+                        >
+                            <?= e($kursus['nama_kursus']) ?>
+                        </option>
+                    <?php endforeach; ?>
+
+                </select>
             </div>
 
             <div class="form-group-kelas">
@@ -214,6 +234,7 @@ $daftarKelas = $kelasController->getSemuaKelas();
                     <a href="kelas.php" class="btn-secondary">Batal</a>
                 <?php endif; ?>
             </div>
+
         </form>
 
         <div class="tutor-page-heading">
@@ -233,6 +254,7 @@ $daftarKelas = $kelasController->getSemuaKelas();
                     <tr>
                         <th>No.</th>
                         <th>Nama Kelas</th>
+                        <th>Nama Kursus</th>
                         <th>Kapasitas</th>
                         <th>Status</th>
                         <th>Aksi</th>
@@ -247,14 +269,18 @@ $daftarKelas = $kelasController->getSemuaKelas();
                             <tr>
                                 <td><?= $no++ ?></td>
                                 <td><?= e($data['nama_kelas']) ?></td>
+                                <td><?= e($data['nama_kursus'] ?? 'Belum ditentukan') ?></td>
                                 <td><?= (int) $data['kapasitas'] ?> siswa</td>
+
                                 <td>
                                     <span class="status-badge <?= strtolower(e($data['status'])) ?>">
                                         <?= e($data['status']) ?>
                                     </span>
                                 </td>
+
                                 <td>
                                     <div class="aksi-kelas">
+
                                         <a
                                             href="kelas.php?edit=<?= (int) $data['id_kelas'] ?>"
                                             class="btn-edit-kelas"
@@ -262,13 +288,22 @@ $daftarKelas = $kelasController->getSemuaKelas();
                                             Edit
                                         </a>
 
-                                        <form method="POST" onsubmit="return confirm('Yakin ingin menghapus kelas ini?')">
-                                            <input type="hidden" name="csrf_token" value="<?= e($_SESSION['csrf_token']) ?>">
-                                            <input type="hidden" name="action" value="hapus">
-                                            <input type="hidden" name="id_kelas" value="<?= (int) $data['id_kelas'] ?>">
+                                        <form method="POST"
+                                              onsubmit="return confirm('Yakin ingin menghapus kelas ini?')">
+
+                                            <input type="hidden" name="csrf_token"
+                                                   value="<?= e($_SESSION['csrf_token']) ?>">
+
+                                            <input type="hidden" name="action"
+                                                   value="hapus">
+
+                                            <input type="hidden" name="id_kelas"
+                                                   value="<?= (int) $data['id_kelas'] ?>">
+
                                             <button type="submit" class="btn-delete-kelas">
                                                 Hapus
                                             </button>
+
                                         </form>
                                     </div>
                                 </td>
@@ -277,7 +312,7 @@ $daftarKelas = $kelasController->getSemuaKelas();
 
                     <?php else: ?>
                         <tr>
-                            <td colspan="5" class="empty-data">
+                            <td colspan="6" class="empty-data">
                                 Belum ada data kelas.
                             </td>
                         </tr>

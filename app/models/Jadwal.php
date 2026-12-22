@@ -246,6 +246,7 @@ class Jadwal
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 
+
 public function getBySiswaId($id_siswa)
 {
     $query = "
@@ -259,16 +260,23 @@ public function getBySiswaId($id_siswa)
             kl.nama_kelas,
             t.nama_lengkap AS nama_tutor
         FROM pendaftaran p
-        INNER JOIN jadwal j ON p.id_kursus = j.id_kursus
-        INNER JOIN kursus k ON j.id_kursus = k.id_kursus
-        INNER JOIN kelas kl ON j.id_kelas = kl.id_kelas
-        INNER JOIN tutor t ON j.id_tutor = t.id_tutor
+        INNER JOIN jadwal j
+            ON p.id_kursus = j.id_kursus
+            AND p.id_kelas = j.id_kelas
+        INNER JOIN kursus k
+            ON j.id_kursus = k.id_kursus
+        INNER JOIN kelas kl
+            ON j.id_kelas = kl.id_kelas
+        INNER JOIN tutor t
+            ON j.id_tutor = t.id_tutor
         WHERE p.id_siswa = :id_siswa
+          AND p.id_kelas IS NOT NULL
           AND p.status_pendaftaran IN ('Aktif', 'Selesai')
         ORDER BY j.tanggal ASC, j.jam_mulai ASC
     ";
 
     $stmt = $this->conn->prepare($query);
+
     $stmt->execute([
         ':id_siswa' => $id_siswa
     ]);

@@ -11,22 +11,52 @@ class Kelas
         $this->conn = $db;
     }
 
+    // Mengambil seluruh kelas beserta nama kursus
     public function getAll()
     {
-        $query = "SELECT * FROM {$this->table} ORDER BY id_kelas DESC";
+        $query = "SELECT
+                    k.*,
+                    kurs.nama_kursus
+                  FROM {$this->table} k
+                  LEFT JOIN kursus kurs
+                    ON k.id_kursus = kurs.id_kursus
+                  ORDER BY k.id_kelas DESC";
+
         $stmt = $this->conn->prepare($query);
         $stmt->execute();
 
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
+    // Mengambil satu kelas berdasarkan ID
     public function getById($id_kelas)
     {
-        $query = "SELECT * FROM {$this->table} WHERE id_kelas = :id_kelas";
+        $query = "SELECT
+                    k.*,
+                    kurs.nama_kursus
+                  FROM {$this->table} k
+                  LEFT JOIN kursus kurs
+                    ON k.id_kursus = kurs.id_kursus
+                  WHERE k.id_kelas = :id_kelas";
+
         $stmt = $this->conn->prepare($query);
         $stmt->execute(['id_kelas' => $id_kelas]);
 
         return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+
+    // Mengambil daftar kursus untuk pilihan form
+    public function getDaftarKursus()
+    {
+        $query = "SELECT id_kursus, nama_kursus
+                  FROM kursus
+                  WHERE status = 'Aktif'
+                  ORDER BY nama_kursus ASC";
+
+        $stmt = $this->conn->prepare($query);
+        $stmt->execute();
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
     public function getKelasByTutorUserId($id_user)
@@ -53,16 +83,17 @@ class Kelas
     public function create($data)
     {
         $query = "INSERT INTO {$this->table}
-                    (nama_kelas, kapasitas, status)
+                    (nama_kelas, kapasitas, status, id_kursus)
                   VALUES
-                    (:nama_kelas, :kapasitas, :status)";
+                    (:nama_kelas, :kapasitas, :status, :id_kursus)";
 
         $stmt = $this->conn->prepare($query);
 
         return $stmt->execute([
             'nama_kelas' => $data['nama_kelas'],
             'kapasitas' => $data['kapasitas'],
-            'status' => $data['status']
+            'status' => $data['status'],
+            'id_kursus' => $data['id_kursus']
         ]);
     }
 
@@ -71,7 +102,8 @@ class Kelas
         $query = "UPDATE {$this->table}
                   SET nama_kelas = :nama_kelas,
                       kapasitas = :kapasitas,
-                      status = :status
+                      status = :status,
+                      id_kursus = :id_kursus
                   WHERE id_kelas = :id_kelas";
 
         $stmt = $this->conn->prepare($query);
@@ -80,13 +112,16 @@ class Kelas
             'id_kelas' => $id_kelas,
             'nama_kelas' => $data['nama_kelas'],
             'kapasitas' => $data['kapasitas'],
-            'status' => $data['status']
+            'status' => $data['status'],
+            'id_kursus' => $data['id_kursus']
         ]);
     }
 
     public function delete($id_kelas)
     {
-        $query = "DELETE FROM {$this->table} WHERE id_kelas = :id_kelas";
+        $query = "DELETE FROM {$this->table}
+                  WHERE id_kelas = :id_kelas";
+
         $stmt = $this->conn->prepare($query);
 
         return $stmt->execute(['id_kelas' => $id_kelas]);

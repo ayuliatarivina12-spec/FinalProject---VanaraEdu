@@ -26,6 +26,11 @@ class KelasController
         return $this->kelas->getById((int) $id_kelas);
     }
 
+    public function getDaftarKursus()
+    {
+        return $this->kelas->getDaftarKursus();
+    }
+
     public function getKelasTutor($id_user)
     {
         if (empty($id_user)) {
@@ -41,7 +46,8 @@ class KelasController
             empty(trim($data['nama_kelas'] ?? '')) ||
             !isset($data['kapasitas']) ||
             !is_numeric($data['kapasitas']) ||
-            (int) $data['kapasitas'] < 1
+            (int) $data['kapasitas'] < 1 ||
+            empty($data['id_kursus'])
         ) {
             return false;
         }
@@ -53,7 +59,8 @@ class KelasController
         return $this->kelas->create([
             'nama_kelas' => trim($data['nama_kelas']),
             'kapasitas' => (int) $data['kapasitas'],
-            'status' => $data['status']
+            'status' => $data['status'],
+            'id_kursus' => (int) $data['id_kursus']
         ]);
     }
 
@@ -64,7 +71,8 @@ class KelasController
             empty(trim($data['nama_kelas'] ?? '')) ||
             !isset($data['kapasitas']) ||
             !is_numeric($data['kapasitas']) ||
-            (int) $data['kapasitas'] < 1
+            (int) $data['kapasitas'] < 1 ||
+            empty($data['id_kursus'])
         ) {
             return false;
         }
@@ -76,7 +84,8 @@ class KelasController
         return $this->kelas->update((int) $id_kelas, [
             'nama_kelas' => trim($data['nama_kelas']),
             'kapasitas' => (int) $data['kapasitas'],
-            'status' => $data['status']
+            'status' => $data['status'],
+            'id_kursus' => (int) $data['id_kursus']
         ]);
     }
 

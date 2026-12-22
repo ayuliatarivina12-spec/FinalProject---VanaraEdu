@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 
@@ -49,6 +50,10 @@
             📅 Data Jadwal
         </a>
 
+        <a href="penempatan_kelas.php">
+            🏷️ Penempatan Kelas
+        </a>
+
         <a href="pembayaran.php">
             💳 Data Pembayaran
         </a>
@@ -88,7 +93,6 @@
 
         </section>
 
-        
         <section class="card-container">
 
             <div class="dashboard-card">
@@ -164,7 +168,6 @@
             </div>
 
         </section>
-
 
         <section class="content-box">
 

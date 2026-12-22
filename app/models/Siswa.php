@@ -148,95 +148,103 @@ class Siswa
 
         return $stmt->execute();
     }
+
     public function getRingkasanDashboard($id_siswa)
-{
-    $query = "SELECT
-                (
-                    SELECT COUNT(*)
-                    FROM pendaftaran
-                    WHERE id_siswa = :id_siswa_kursus
-                    AND status_pendaftaran = 'Aktif'
-                ) AS total_kursus,
+    {
+        $query = "SELECT
+                    (
+                        SELECT COUNT(*)
+                        FROM pendaftaran
+                        WHERE id_siswa = :id_siswa_kursus
+                        AND status_pendaftaran = 'Aktif'
+                    ) AS total_kursus,
 
-                (
-                    SELECT COUNT(DISTINCT j.id_jadwal)
-                    FROM jadwal j
-                    INNER JOIN pendaftaran p ON p.id_kursus = j.id_kursus
-                    WHERE p.id_siswa = :id_siswa_jadwal
-                    AND p.status_pendaftaran = 'Aktif'
-                    AND j.status = 'Terjadwal'
-                    AND j.tanggal >= CURDATE()
-                ) AS total_jadwal,
+                    (
+                        SELECT COUNT(DISTINCT j.id_jadwal)
+                        FROM jadwal j
+                        INNER JOIN pendaftaran p
+                            ON p.id_kursus = j.id_kursus
+                            AND p.id_kelas = j.id_kelas
+                        WHERE p.id_siswa = :id_siswa_jadwal
+                        AND p.status_pendaftaran = 'Aktif'
+                        AND p.id_kelas IS NOT NULL
+                        AND j.status = 'Terjadwal'
+                        AND j.tanggal >= CURDATE()
+                    ) AS total_jadwal,
 
-                (
-                    SELECT COUNT(DISTINCT m.id_materi)
-                    FROM materi m
-                    INNER JOIN pendaftaran p ON p.id_kursus = m.id_kursus
-                    WHERE p.id_siswa = :id_siswa_materi
-                    AND p.status_pendaftaran = 'Aktif'
-                ) AS total_materi,
+                    (
+                        SELECT COUNT(DISTINCT m.id_materi)
+                        FROM materi m
+                        INNER JOIN pendaftaran p ON p.id_kursus = m.id_kursus
+                        WHERE p.id_siswa = :id_siswa_materi
+                        AND p.status_pendaftaran = 'Aktif'
+                    ) AS total_materi,
 
-                (
-                    SELECT COALESCE(AVG(n.nilai), 0)
-                    FROM nilai n
-                    INNER JOIN pendaftaran p ON p.id_pendaftaran = n.id_pendaftaran
-                    WHERE p.id_siswa = :id_siswa_nilai
-                ) AS rata_nilai,
+                    (
+                        SELECT COALESCE(AVG(n.nilai), 0)
+                        FROM nilai n
+                        INNER JOIN pendaftaran p ON p.id_pendaftaran = n.id_pendaftaran
+                        WHERE p.id_siswa = :id_siswa_nilai
+                    ) AS rata_nilai,
 
-                (
-                    SELECT COUNT(*)
-                    FROM absensi
-                    WHERE id_siswa = :id_siswa_absensi
-                    AND status_kehadiran = 'Hadir'
-                ) AS total_hadir,
+                    (
+                        SELECT COUNT(*)
+                        FROM absensi
+                        WHERE id_siswa = :id_siswa_absensi
+                        AND status_kehadiran = 'Hadir'
+                    ) AS total_hadir,
 
-                (
-                    SELECT COUNT(*)
-                    FROM pembayaran pb
-                    INNER JOIN pendaftaran p ON p.id_pendaftaran = pb.id_pendaftaran
-                    WHERE p.id_siswa = :id_siswa_pembayaran
-                    AND pb.status_pembayaran = 'Pending'
-                ) AS pembayaran_pending";
+                    (
+                        SELECT COUNT(*)
+                        FROM pembayaran pb
+                        INNER JOIN pendaftaran p ON p.id_pendaftaran = pb.id_pendaftaran
+                        WHERE p.id_siswa = :id_siswa_pembayaran
+                        AND pb.status_pembayaran = 'Pending'
+                    ) AS pembayaran_pending";
 
-    $stmt = $this->conn->prepare($query);
+        $stmt = $this->conn->prepare($query);
 
-    $stmt->execute([
-        ':id_siswa_kursus' => $id_siswa,
-        ':id_siswa_jadwal' => $id_siswa,
-        ':id_siswa_materi' => $id_siswa,
-        ':id_siswa_nilai' => $id_siswa,
-        ':id_siswa_absensi' => $id_siswa,
-        ':id_siswa_pembayaran' => $id_siswa
-    ]);
+        $stmt->execute([
+            ':id_siswa_kursus' => $id_siswa,
+            ':id_siswa_jadwal' => $id_siswa,
+            ':id_siswa_materi' => $id_siswa,
+            ':id_siswa_nilai' => $id_siswa,
+            ':id_siswa_absensi' => $id_siswa,
+            ':id_siswa_pembayaran' => $id_siswa
+        ]);
 
-    return $stmt->fetch(PDO::FETCH_ASSOC);
-}
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
 
-public function getJadwalTerdekat($id_siswa)
-{
-    $query = "SELECT
-                j.id_jadwal,
-                j.tanggal,
-                j.jam_mulai,
-                j.jam_selesai,
-                k.nama_kursus,
-                kl.nama_kelas
-              FROM jadwal j
-              INNER JOIN kursus k ON j.id_kursus = k.id_kursus
-              INNER JOIN kelas kl ON j.id_kelas = kl.id_kelas
-              INNER JOIN pendaftaran p ON p.id_kursus = j.id_kursus
-              WHERE p.id_siswa = :id_siswa
-              AND p.status_pendaftaran = 'Aktif'
-              AND j.status = 'Terjadwal'
-              AND j.tanggal >= CURDATE()
-              GROUP BY j.id_jadwal
-              ORDER BY j.tanggal ASC, j.jam_mulai ASC
-              LIMIT 5";
+    public function getJadwalTerdekat($id_siswa)
+    {
+        $query = "SELECT
+                    j.id_jadwal,
+                    j.tanggal,
+                    j.jam_mulai,
+                    j.jam_selesai,
+                    k.nama_kursus,
+                    kl.nama_kelas
+                  FROM jadwal j
+                  INNER JOIN kursus k
+                    ON j.id_kursus = k.id_kursus
+                  INNER JOIN kelas kl
+                    ON j.id_kelas = kl.id_kelas
+                  INNER JOIN pendaftaran p
+                    ON p.id_kursus = j.id_kursus
+                    AND p.id_kelas = j.id_kelas
+                  WHERE p.id_siswa = :id_siswa
+                  AND p.status_pendaftaran = 'Aktif'
+                  AND p.id_kelas IS NOT NULL
+                  AND j.status = 'Terjadwal'
+                  AND j.tanggal >= CURDATE()
+                  ORDER BY j.tanggal ASC, j.jam_mulai ASC
+                  LIMIT 5";
 
-    $stmt = $this->conn->prepare($query);
-    $stmt->bindValue(':id_siswa', $id_siswa, PDO::PARAM_INT);
-    $stmt->execute();
+        $stmt = $this->conn->prepare($query);
+        $stmt->bindValue(':id_siswa', $id_siswa, PDO::PARAM_INT);
+        $stmt->execute();
 
-    return $stmt->fetchAll(PDO::FETCH_ASSOC);
-}
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
 }

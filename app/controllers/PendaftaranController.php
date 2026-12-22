@@ -52,4 +52,53 @@ class PendaftaranController
             'message' => 'Pendaftaran kursus berhasil. Silakan lanjutkan ke pembayaran.'
         ];
     }
+
+    // Mengambil pendaftaran aktif yang sudah lunas
+    public function getPendaftaranAktifUntukKelas()
+    {
+        return $this->pendaftaran->getPendaftaranAktifUntukKelas();
+    }
+
+    // Mengambil kelas aktif berdasarkan kursus
+    public function getKelasByKursus($id_kursus)
+    {
+        $id_kursus = (int) $id_kursus;
+
+        if ($id_kursus <= 0) {
+            return [];
+        }
+
+        return $this->pendaftaran->getKelasByKursus($id_kursus);
+    }
+
+    // Menempatkan siswa ke kelas
+    public function tempatkanKeKelas($id_pendaftaran, $id_kelas)
+    {
+        $id_pendaftaran = (int) $id_pendaftaran;
+        $id_kelas = (int) $id_kelas;
+
+        if ($id_pendaftaran <= 0 || $id_kelas <= 0) {
+            return [
+                'success' => false,
+                'message' => 'Data penempatan kelas tidak valid.'
+            ];
+        }
+
+        $berhasil = $this->pendaftaran->tempatkanKeKelas(
+            $id_pendaftaran,
+            $id_kelas
+        );
+
+        if (!$berhasil) {
+            return [
+                'success' => false,
+                'message' => 'Penempatan kelas gagal. Periksa status pembayaran, kesesuaian kursus, status kelas, dan kapasitas kelas.'
+            ];
+        }
+
+        return [
+            'success' => true,
+            'message' => 'Siswa berhasil ditempatkan ke kelas.'
+        ];
+    }
 }
