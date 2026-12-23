@@ -25,10 +25,19 @@ if (empty($_SESSION['csrf_profil_tutor'])) {
     $_SESSION['csrf_profil_tutor'] = bin2hex(random_bytes(32));
 }
 
-$pesan = '';
-$jenisPesan = '';
+$pesan = $_SESSION['pesan_profil_tutor'] ?? '';
+$jenisPesan = $pesan !== '' ? 'success' : '';
+unset($_SESSION['pesan_profil_tutor']);
+
+$dataForm = [];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $dataForm = [
+        'nama_lengkap' => $_POST['nama_lengkap'] ?? '',
+        'no_telepon' => $_POST['no_telepon'] ?? '',
+        'keahlian' => $_POST['keahlian'] ?? ''
+    ];
+
     $hasil = $tutorController->prosesFormProfil(
         $idUser,
         $_POST,
@@ -36,24 +45,48 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $_POST['csrf_token'] ?? ''
     );
 
-    $pesan = $hasil['message'];
-    $jenisPesan = $hasil['success'] ? 'success' : 'error';
+    $pesan = $hasil['message'] ?? 'Terjadi kesalahan.';
+    $jenisPesan = !empty($hasil['success']) ? 'success' : 'error';
+
+    if (!empty($hasil['success'])) {
+        $_SESSION['pesan_profil_tutor'] = $pesan;
+
+        $_SESSION['csrf_profil_tutor'] = bin2hex(random_bytes(32));
+
+        header("Location: profil.php");
+        exit;
+    }
 }
 
 $profil = $tutorController->getProfil($idUser);
 
 if (!$profil) {
+    http_response_code(404);
     die("Data profil tutor tidak ditemukan.");
 }
 
-function e($value)
-{
-    return htmlspecialchars(
-        (string) ($value ?? '-'),
-        ENT_QUOTES,
-        'UTF-8'
-    );
+if (!function_exists('e')) {
+    function e($value)
+    {
+        return htmlspecialchars(
+            (string) ($value ?? '-'),
+            ENT_QUOTES,
+            'UTF-8'
+        );
+    }
 }
+
+$namaLengkap = array_key_exists('nama_lengkap', $dataForm)
+    ? $dataForm['nama_lengkap']
+    : $profil['nama_lengkap'];
+
+$noTelepon = array_key_exists('no_telepon', $dataForm)
+    ? $dataForm['no_telepon']
+    : $profil['no_telepon'];
+
+$keahlian = array_key_exists('keahlian', $dataForm)
+    ? $dataForm['keahlian']
+    : $profil['keahlian'];
 
 ?>
 
@@ -66,8 +99,7 @@ function e($value)
     <title>Profil Saya - Tutor VanaraEdu</title>
 
     <link rel="stylesheet" href="/vanaraedu/public/css/dashboard.css?v=5">
-    <link rel="stylesheet" href="/vanaraedu/public/css/tutor.css?v=5">
-
+    <link rel="stylesheet" href="/vanaraedu/public/css/tutor.css?v=7">
 </head>
 
 <body>
@@ -143,7 +175,7 @@ function e($value)
                         <input
                             type="text"
                             name="nama_lengkap"
-                            value="<?= e($profil['nama_lengkap']) ?>"
+                            value="<?= e($namaLengkap) ?>"
                             maxlength="50"
                             required
                         >
@@ -181,7 +213,7 @@ function e($value)
                         <input
                             type="text"
                             name="no_telepon"
-                            value="<?= e($profil['no_telepon']) ?>"
+                            value="<?= e($noTelepon) ?>"
                             maxlength="20"
                             required
                         >
@@ -192,7 +224,8 @@ function e($value)
                         <input
                             type="text"
                             name="keahlian"
-                            value="<?= e($profil['keahlian']) ?>"
+                            value="<?= e($keahlian) ?>"
+                            maxlength="20"
                             required
                         >
                     </div>

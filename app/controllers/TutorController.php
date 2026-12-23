@@ -121,65 +121,103 @@ class TutorController
         }
     }
 
-public function getProfil($id_user)
-{
-    if (empty($id_user)) {
-        return false;
+    public function getProfil($id_user)
+    {
+        if ((int) $id_user <= 0) {
+            return false;
+        }
+
+        return $this->tutor->getByUserId((int) $id_user);
     }
 
-    return $this->tutor->getByUserId((int) $id_user);
-}
-
-public function ubahProfil($id_user, $data)
-{
-    $profil = $this->tutor->getByUserId((int) $id_user);
-
-    if (!$profil) {
-        return [
-            'success' => false,
-            'message' => 'Data profil tutor tidak ditemukan.'
-        ];
+    private function panjangKarakter($teks)
+    {
+        return function_exists('mb_strlen')
+            ? mb_strlen($teks, 'UTF-8')
+            : strlen($teks);
     }
 
-    $nama = trim($data['nama_lengkap'] ?? '');
-    $telepon = trim($data['no_telepon'] ?? '');
-    $keahlian = trim($data['keahlian'] ?? '');
+    public function ubahProfil($id_user, $data)
+    {
+        $id_user = (int) $id_user;
 
-    if ($nama === '' || $telepon === '' || $keahlian === '') {
-        return [
-            'success' => false,
-            'message' => 'Semua data profil wajib diisi.'
-        ];
-    }
+        if ($id_user <= 0) {
+            return [
+                'success' => false,
+                'message' => 'Akun pengguna tidak valid.'
+            ];
+        }
 
-    try {
+        $profil = $this->tutor->getByUserId($id_user);
+
+        if (!$profil) {
+            return [
+                'success' => false,
+                'message' => 'Data profil tutor tidak ditemukan.'
+            ];
+        }
+
+        $nama = trim($data['nama_lengkap'] ?? '');
+        $telepon = trim($data['no_telepon'] ?? '');
+        $keahlian = trim($data['keahlian'] ?? '');
+
+        if ($nama === '' || $telepon === '' || $keahlian === '') {
+            return [
+                'success' => false,
+                'message' => 'Semua data profil wajib diisi.'
+            ];
+        }
+
+        if ($this->panjangKarakter($nama) > 50) {
+            return [
+                'success' => false,
+                'message' => 'Nama lengkap maksimal 50 karakter.'
+            ];
+        }
+
+        if ($this->panjangKarakter($telepon) > 20) {
+            return [
+                'success' => false,
+                'message' => 'Nomor telepon maksimal 20 karakter.'
+            ];
+        }
+
+        if (!preg_match('/^[0-9+\-\s()]+$/', $telepon) ||
+            !preg_match('/[0-9]/', $telepon)) {
+            return [
+                'success' => false,
+                'message' => 'Nomor telepon hanya boleh berisi angka dan tanda +, -, atau tanda kurung.'
+            ];
+        }
+
+        if ($this->panjangKarakter($keahlian) > 20) {
+            return [
+                'success' => false,
+                'message' => 'Keahlian maksimal 20 karakter.'
+            ];
+        }
+
         return $this->ubahTutor($profil['id_tutor'], [
             'nama_lengkap' => $nama,
             'no_telepon' => $telepon,
             'keahlian' => $keahlian
         ]);
-    } catch (PDOException $e) {
-        return [
-            'success' => false,
-            'message' => 'Terjadi kesalahan saat memperbarui profil.'
-        ];
-    }
-}
-
-public function prosesFormProfil($id_user, $data, $csrfSesi, $csrfForm)
-{
-    if (
-        !is_string($csrfSesi) ||
-        !is_string($csrfForm) ||
-        $csrfSesi === '' ||
-        !hash_equals($csrfSesi, $csrfForm)
-    ) {
-        return [
-            'success' => false,
-            'message' => 'Permintaan tidak valid. Silakan coba kembali.'
-        ];
     }
 
-    return $this->ubahProfil($id_user, $data);
-}
+    public function prosesFormProfil($id_user, $data, $csrfSesi, $csrfForm)
+    {
+        if (
+            !is_string($csrfSesi) ||
+            !is_string($csrfForm) ||
+            $csrfSesi === '' ||
+            !hash_equals($csrfSesi, $csrfForm)
+        ) {
+            return [
+                'success' => false,
+                'message' => 'Permintaan tidak valid. Silakan coba kembali.'
+            ];
+        }
+
+        return $this->ubahProfil($id_user, $data);
+    }
 }
