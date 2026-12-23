@@ -62,7 +62,7 @@ $daftarPengguna = $daftarPengguna ?? [];
         </a>
     </header>
 
-    <?php if ($pesan): ?>
+    <?php if (!empty($pesan)): ?>
         <div class="pesan-pengguna <?= e($pesan['jenis']) ?>">
             <?= e($pesan['pesan']) ?>
         </div>
@@ -78,7 +78,7 @@ $daftarPengguna = $daftarPengguna ?? [];
             <input
                 type="hidden"
                 name="csrf_token"
-                value="<?= e($_SESSION['csrf_token']) ?>"
+                value="<?= e($_SESSION['csrf_token'] ?? '') ?>"
             >
 
             <div class="form-group-pengguna">
@@ -222,11 +222,9 @@ $daftarPengguna = $daftarPengguna ?? [];
 
                     <?php if (count($daftarPengguna) > 0): ?>
 
-                        <?php $no = 1; ?>
-
                         <?php foreach ($daftarPengguna as $p): ?>
                             <tr>
-                                <td><?= $no++ ?></td>
+                                <td><?= (int) $p['id_user'] ?></td>
                                 <td><?= e($p['nama_lengkap']) ?></td>
                                 <td><?= e($p['username']) ?></td>
                                 <td><?= e($p['email']) ?></td>
