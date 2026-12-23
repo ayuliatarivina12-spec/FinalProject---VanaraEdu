@@ -91,10 +91,10 @@ class KelasController
 
     public function hapusKelas($id_kelas)
     {
-        if (empty($id_kelas)) {
-            return false;
-        }
+    if (empty($id_kelas) || !is_numeric($id_kelas)) {
+        return false;
+    }
 
-        return $this->kelas->delete((int) $id_kelas);
+    return $this->kelas->delete((int) $id_kelas);
     }
 }

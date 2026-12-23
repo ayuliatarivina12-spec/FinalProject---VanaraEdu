@@ -122,6 +122,20 @@ class Kelas
         ]);
     }
 
+    public function memilikiJadwal($id_kelas)
+    {
+    $query = "SELECT COUNT(*)
+              FROM jadwal
+              WHERE id_kelas = :id_kelas";
+
+    $stmt = $this->conn->prepare($query);
+    $stmt->execute([
+        'id_kelas' => (int) $id_kelas
+    ]);
+
+    return (int) $stmt->fetchColumn() > 0;
+    }
+
     public function delete($id_kelas)
     {
         $query = "DELETE FROM {$this->table}
