@@ -12,16 +12,18 @@ class AbsensiController
         $this->absensi = new Absensi($db);
     }
 
-    public function getProfilTutor($id_user)
+    public function getProfilTutor($id_user): ?array
     {
         if (empty($id_user)) {
             return null;
         }
 
-        return $this->absensi->getTutorByUserId((int) $id_user);
+        $tutor = $this->absensi->getTutorByUserId((int) $id_user);
+
+        return is_array($tutor) ? $tutor : null;
     }
 
-    public function getJadwalTutor($id_user)
+    public function getJadwalTutor($id_user): array
     {
         $tutor = $this->getProfilTutor($id_user);
 
@@ -31,10 +33,10 @@ class AbsensiController
 
         return $this->absensi->getJadwalTutor(
             (int) $tutor['id_tutor']
-        );
+        ) ?: [];
     }
 
-    public function getJadwalTerpilih($id_user, $id_jadwal)
+    public function getJadwalTerpilih($id_user, $id_jadwal): ?array
     {
         $tutor = $this->getProfilTutor($id_user);
 
@@ -42,31 +44,37 @@ class AbsensiController
             return null;
         }
 
-        return $this->absensi->getJadwalByIdTutor(
+        $jadwal = $this->absensi->getJadwalByIdTutor(
             (int) $id_jadwal,
             (int) $tutor['id_tutor']
         );
+
+        return is_array($jadwal) ? $jadwal : null;
     }
 
-    public function getDaftarSiswa($id_user, $id_jadwal)
+    public function getDaftarSiswa($id_user, $id_jadwal): array
     {
         $jadwal = $this->getJadwalTerpilih($id_user, $id_jadwal);
 
-        if (!$jadwal) {
+        if (!is_array($jadwal)) {
             return [];
         }
 
         return $this->absensi->getSiswaByJadwal(
             (int) $jadwal['id_jadwal'],
             (int) $jadwal['id_kursus']
-        );
+        ) ?: [];
     }
 
-    public function simpanAbsensiTutor($id_user, $id_jadwal, $statusData, $keteranganData)
-    {
+    public function simpanAbsensiTutor(
+        $id_user,
+        $id_jadwal,
+        $statusData,
+        $keteranganData
+    ) {
         $jadwal = $this->getJadwalTerpilih($id_user, $id_jadwal);
 
-        if (!$jadwal) {
+        if (!is_array($jadwal)) {
             throw new Exception("Jadwal tidak ditemukan atau bukan milik Anda.");
         }
 
@@ -80,7 +88,7 @@ class AbsensiController
         }
 
         return $this->absensi->simpanAbsensi(
-            (int) $id_jadwal,
+            (int) $jadwal['id_jadwal'],
             $daftarSiswa,
             $statusData,
             $keteranganData
@@ -97,7 +105,7 @@ class AbsensiController
         // Pastikan jadwal benar-benar milik tutor
         $jadwal = $this->getJadwalTerpilih($id_user, $id_jadwal);
 
-        if (!$jadwal) {
+        if (!is_array($jadwal)) {
             throw new Exception("Jadwal tidak ditemukan atau bukan milik Anda.");
         }
 
@@ -137,7 +145,7 @@ class AbsensiController
         // Pastikan jadwal benar-benar milik tutor
         $jadwal = $this->getJadwalTerpilih($id_user, $id_jadwal);
 
-        if (!$jadwal) {
+        if (!is_array($jadwal)) {
             throw new Exception("Jadwal tidak ditemukan atau bukan milik Anda.");
         }
 

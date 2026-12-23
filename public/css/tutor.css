@@ -508,3 +508,6 @@
 .btn-batal-absensi:hover {
     background: #dddddd;
 }
+.form-aksi-absensi {
+    display: inline;
+}

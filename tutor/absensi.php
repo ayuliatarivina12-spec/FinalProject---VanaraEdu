@@ -27,6 +27,7 @@ if (!$tutor) {
     die("Data profil tutor tidak ditemukan.");
 }
 
+// Membuat token CSRF
 if (empty($_SESSION['csrf_absensi'])) {
     $_SESSION['csrf_absensi'] = bin2hex(random_bytes(32));
 }
@@ -38,7 +39,11 @@ $idJadwal = (int) ($_POST['id_jadwal'] ?? $_GET['id_jadwal'] ?? 0);
 
 function e($value)
 {
-    return htmlspecialchars((string) ($value ?? ''), ENT_QUOTES, 'UTF-8');
+    return htmlspecialchars(
+        (string) ($value ?? ''),
+        ENT_QUOTES,
+        'UTF-8'
+    );
 }
 
 function kembaliKeAbsensi($idJadwal, $pesan)
@@ -50,12 +55,18 @@ function kembaliKeAbsensi($idJadwal, $pesan)
     exit;
 }
 
-// Proses POST
+// PROSES POST
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     try {
+
+        // Validasi CSRF
         if (
             !isset($_POST['csrf_token']) ||
-            !hash_equals($_SESSION['csrf_absensi'], $_POST['csrf_token'])
+            !is_string($_POST['csrf_token']) ||
+            !hash_equals(
+                $_SESSION['csrf_absensi'],
+                $_POST['csrf_token']
+            )
         ) {
             throw new Exception("Token keamanan tidak valid.");
         }
@@ -66,16 +77,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             throw new Exception("Jadwal tidak valid.");
         }
 
+        $idSiswa = filter_var(
+            $_POST['id_siswa'] ?? null,
+            FILTER_VALIDATE_INT
+        );
+
+        if (!$idSiswa || $idSiswa <= 0) {
+            throw new Exception("Data siswa tidak valid.");
+        }
+
         // SIMPAN ABSENSI BARU
         if ($aksi === 'simpan') {
-            $idSiswa = (int) ($_POST['id_siswa'] ?? 0);
+
+            $status = $_POST['status'] ?? '';
+            $keterangan = $_POST['keterangan'] ?? '';
+
+            if (!is_string($status) || !is_string($keterangan)) {
+                throw new Exception("Data absensi tidak valid.");
+            }
 
             $statusData = [
-                $idSiswa => $_POST['status'] ?? ''
+                $idSiswa => $status
             ];
 
             $keteranganData = [
-                $idSiswa => $_POST['keterangan'] ?? ''
+                $idSiswa => $keterangan
             ];
 
             $absensiController->simpanAbsensiTutor(
@@ -93,14 +119,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         // EDIT ABSENSI
         elseif ($aksi === 'edit') {
-            $idSiswa = (int) ($_POST['id_siswa'] ?? 0);
+
+            $status = $_POST['status'] ?? '';
+            $keterangan = $_POST['keterangan'] ?? '';
+
+            if (!is_string($status) || !is_string($keterangan)) {
+                throw new Exception("Data absensi tidak valid.");
+            }
 
             $berhasil = $absensiController->updateAbsensiTutor(
                 $idUser,
                 $idJadwal,
                 $idSiswa,
-                $_POST['status'] ?? '',
-                $_POST['keterangan'] ?? ''
+                $status,
+                $keterangan
             );
 
             kembaliKeAbsensi(
@@ -113,7 +145,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         // HAPUS ABSENSI
         elseif ($aksi === 'hapus') {
-            $idSiswa = (int) ($_POST['id_siswa'] ?? 0);
 
             $berhasil = $absensiController->hapusAbsensiTutor(
                 $idUser,
@@ -129,7 +160,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $idJadwal,
                 "Data absensi berhasil dihapus."
             );
-        } else {
+        }
+
+        else {
             throw new Exception("Aksi tidak dikenal.");
         }
 
@@ -138,20 +171,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-if (isset($_GET['pesan'])) {
+// Pesan notifikasi
+if (isset($_GET['pesan']) && is_string($_GET['pesan'])) {
     $pesan = $_GET['pesan'];
 }
 
+// Mengambil jadwal tutor
 $jadwalList = $absensiController->getJadwalTutor($idUser);
 
 $jadwalTerpilih = $idJadwal > 0
     ? $absensiController->getJadwalTerpilih($idUser, $idJadwal)
     : null;
 
+// Mengambil daftar siswa
 $daftarSiswa = $jadwalTerpilih
     ? $absensiController->getDaftarSiswa($idUser, $idJadwal)
     : [];
 
+// ID siswa yang sedang diedit
 $idEdit = (int) ($_GET['edit'] ?? 0);
 
 ?>
@@ -166,7 +203,7 @@ $idEdit = (int) ($_GET['edit'] ?? 0);
     <title>Kelola Absensi Tutor - VanaraEdu</title>
 
     <link rel="stylesheet" href="/vanaraedu/public/css/dashboard.css?v=5">
-    <link rel="stylesheet" href="/vanaraedu/public/css/tutor.css?v=6">
+    <link rel="stylesheet" href="/vanaraedu/public/css/tutor.css?v=7">
 </head>
 
 <body>
@@ -230,6 +267,7 @@ $idEdit = (int) ($_GET['edit'] ?? 0);
                 </div>
             <?php endif; ?>
 
+            <!-- PILIH JADWAL -->
             <form method="GET" action="absensi.php">
 
                 <div class="form-group">
@@ -316,84 +354,96 @@ $idEdit = (int) ($_GET['edit'] ?? 0);
                                     <?php
                                     $idSiswa = (int) $siswa['id_siswa'];
                                     $sudahAbsen = $siswa['status_kehadiran'] !== null;
-                                    $sedangEdit = $idEdit === $idSiswa;
+                                    $sedangEdit = $idEdit === $idSiswa && $sudahAbsen;
+
+                                    $formId = $sedangEdit
+                                        ? 'form-edit-' . $idSiswa
+                                        : 'form-simpan-' . $idSiswa;
                                     ?>
 
                                     <tr>
 
-                                        <td><?= $index + 1 ?></td>
+                                        <td>
+                                            <?= $index + 1 ?>
+                                        </td>
 
                                         <td>
                                             <?= e($siswa['nama_lengkap']) ?>
                                         </td>
 
-                                        <?php if ($sedangEdit && $sudahAbsen): ?>
+                                        <?php if ($sedangEdit): ?>
 
-                                            <form
-                                                method="POST"
-                                                action="absensi.php?id_jadwal=<?= $idJadwal ?>"
-                                            >
+                                            <!-- STATUS EDIT -->
+                                            <td>
 
-                                                <input
-                                                    type="hidden"
-                                                    name="csrf_token"
-                                                    value="<?= e($_SESSION['csrf_absensi']) ?>"
+                                                <select
+                                                    name="status"
+                                                    class="form-control"
+                                                    form="<?= e($formId) ?>"
+                                                    required
                                                 >
 
-                                                <input
-                                                    type="hidden"
-                                                    name="id_jadwal"
-                                                    value="<?= $idJadwal ?>"
-                                                >
+                                                    <?php foreach (['Hadir', 'Izin', 'Sakit', 'Alfa'] as $status): ?>
+
+                                                        <option
+                                                            value="<?= e($status) ?>"
+                                                            <?= $siswa['status_kehadiran'] === $status ? 'selected' : '' ?>
+                                                        >
+                                                            <?= e($status) ?>
+                                                        </option>
+
+                                                    <?php endforeach; ?>
+
+                                                </select>
+
+                                            </td>
+
+                                            <!-- KETERANGAN EDIT -->
+                                            <td>
 
                                                 <input
-                                                    type="hidden"
-                                                    name="id_siswa"
-                                                    value="<?= $idSiswa ?>"
+                                                    type="text"
+                                                    name="keterangan"
+                                                    class="form-control"
+                                                    form="<?= e($formId) ?>"
+                                                    value="<?= e($siswa['keterangan']) ?>"
+                                                    placeholder="Keterangan"
                                                 >
 
-                                                <input
-                                                    type="hidden"
-                                                    name="aksi"
-                                                    value="edit"
+                                            </td>
+
+                                            <!-- AKSI EDIT -->
+                                            <td>
+
+                                                <form
+                                                    id="<?= e($formId) ?>"
+                                                    method="POST"
+                                                    action="absensi.php?id_jadwal=<?= $idJadwal ?>"
                                                 >
-
-                                                <td>
-
-                                                    <select
-                                                        name="status"
-                                                        class="form-control"
-                                                        required
-                                                    >
-
-                                                        <?php foreach (['Hadir', 'Izin', 'Sakit', 'Alfa'] as $status): ?>
-
-                                                            <option
-                                                                value="<?= e($status) ?>"
-                                                                <?= $siswa['status_kehadiran'] === $status ? 'selected' : '' ?>
-                                                            >
-                                                                <?= e($status) ?>
-                                                            </option>
-
-                                                        <?php endforeach; ?>
-
-                                                    </select>
-
-                                                </td>
-
-                                                <td>
 
                                                     <input
-                                                        type="text"
-                                                        name="keterangan"
-                                                        class="form-control"
-                                                        value="<?= e($siswa['keterangan']) ?>"
-                                                        placeholder="Keterangan"
+                                                        type="hidden"
+                                                        name="csrf_token"
+                                                        value="<?= e($_SESSION['csrf_absensi']) ?>"
                                                     >
 
-                                                </td>
+                                                    <input
+                                                        type="hidden"
+                                                        name="id_jadwal"
+                                                        value="<?= $idJadwal ?>"
+                                                    >
 
-                                                <td>
+                                                    <input
+                                                        type="hidden"
+                                                        name="id_siswa"
+                                                        value="<?= $idSiswa ?>"
+                                                    >
+
+                                                    <input
+                                                        type="hidden"
+                                                        name="aksi"
+                                                        value="edit"
+                                                    >
 
                                                     <button
                                                         type="submit"
@@ -402,19 +452,20 @@ $idEdit = (int) ($_GET['edit'] ?? 0);
                                                         Simpan Perubahan
                                                     </button>
 
-                                                    <a
-                                                        href="absensi.php?id_jadwal=<?= $idJadwal ?>"
-                                                        class="btn-batal-absensi"
-                                                    >
-                                                        Batal
-                                                    </a>
+                                                </form>
 
-                                                </td>
+                                                <a
+                                                    href="absensi.php?id_jadwal=<?= $idJadwal ?>"
+                                                    class="btn-batal-absensi"
+                                                >
+                                                    Batal
+                                                </a>
 
-                                            </form>
+                                            </td>
 
                                         <?php elseif ($sudahAbsen): ?>
 
+                                            <!-- DATA ABSENSI -->
                                             <td>
                                                 <?= e($siswa['status_kehadiran']) ?>
                                             </td>
@@ -423,6 +474,7 @@ $idEdit = (int) ($_GET['edit'] ?? 0);
                                                 <?= e($siswa['keterangan'] ?: '-') ?>
                                             </td>
 
+                                            <!-- AKSI ABSENSI -->
                                             <td>
 
                                                 <a
@@ -435,7 +487,7 @@ $idEdit = (int) ($_GET['edit'] ?? 0);
                                                 <form
                                                     method="POST"
                                                     action="absensi.php?id_jadwal=<?= $idJadwal ?>"
-                                                    style="display:inline;"
+                                                    class="form-aksi-absensi"
                                                     onsubmit="return confirm('Yakin ingin menghapus absensi siswa ini?');"
                                                 >
 
@@ -476,67 +528,73 @@ $idEdit = (int) ($_GET['edit'] ?? 0);
 
                                         <?php else: ?>
 
-                                            <form
-                                                method="POST"
-                                                action="absensi.php?id_jadwal=<?= $idJadwal ?>"
-                                            >
+                                            <!-- STATUS ABSENSI BARU -->
+                                            <td>
 
-                                                <input
-                                                    type="hidden"
-                                                    name="csrf_token"
-                                                    value="<?= e($_SESSION['csrf_absensi']) ?>"
+                                                <select
+                                                    name="status"
+                                                    class="form-control"
+                                                    form="<?= e($formId) ?>"
+                                                    required
                                                 >
 
-                                                <input
-                                                    type="hidden"
-                                                    name="id_jadwal"
-                                                    value="<?= $idJadwal ?>"
-                                                >
+                                                    <?php foreach (['Hadir', 'Izin', 'Sakit', 'Alfa'] as $status): ?>
+
+                                                        <option value="<?= e($status) ?>">
+                                                            <?= e($status) ?>
+                                                        </option>
+
+                                                    <?php endforeach; ?>
+
+                                                </select>
+
+                                            </td>
+
+                                            <!-- KETERANGAN ABSENSI BARU -->
+                                            <td>
 
                                                 <input
-                                                    type="hidden"
-                                                    name="id_siswa"
-                                                    value="<?= $idSiswa ?>"
+                                                    type="text"
+                                                    name="keterangan"
+                                                    class="form-control"
+                                                    form="<?= e($formId) ?>"
+                                                    placeholder="Keterangan (opsional)"
                                                 >
 
-                                                <input
-                                                    type="hidden"
-                                                    name="aksi"
-                                                    value="simpan"
+                                            </td>
+
+                                            <!-- AKSI SIMPAN -->
+                                            <td>
+
+                                                <form
+                                                    id="<?= e($formId) ?>"
+                                                    method="POST"
+                                                    action="absensi.php?id_jadwal=<?= $idJadwal ?>"
                                                 >
-
-                                                <td>
-
-                                                    <select
-                                                        name="status"
-                                                        class="form-control"
-                                                        required
-                                                    >
-
-                                                        <?php foreach (['Hadir', 'Izin', 'Sakit', 'Alfa'] as $status): ?>
-
-                                                            <option value="<?= e($status) ?>">
-                                                                <?= e($status) ?>
-                                                            </option>
-
-                                                        <?php endforeach; ?>
-
-                                                    </select>
-
-                                                </td>
-
-                                                <td>
 
                                                     <input
-                                                        type="text"
-                                                        name="keterangan"
-                                                        class="form-control"
-                                                        placeholder="Keterangan (opsional)"
+                                                        type="hidden"
+                                                        name="csrf_token"
+                                                        value="<?= e($_SESSION['csrf_absensi']) ?>"
                                                     >
 
-                                                </td>
+                                                    <input
+                                                        type="hidden"
+                                                        name="id_jadwal"
+                                                        value="<?= $idJadwal ?>"
+                                                    >
 
-                                                <td>
+                                                    <input
+                                                        type="hidden"
+                                                        name="id_siswa"
+                                                        value="<?= $idSiswa ?>"
+                                                    >
+
+                                                    <input
+                                                        type="hidden"
+                                                        name="aksi"
+                                                        value="simpan"
+                                                    >
 
                                                     <button
                                                         type="submit"
@@ -545,9 +603,9 @@ $idEdit = (int) ($_GET['edit'] ?? 0);
                                                         Simpan
                                                     </button>
 
-                                                </td>
+                                                </form>
 
-                                            </form>
+                                            </td>
 
                                         <?php endif; ?>
 
