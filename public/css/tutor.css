@@ -388,9 +388,6 @@
 
 /* TOMBOL AKSI MATERI */
 
-
-/* TOMBOL AKSI MATERI */
-
 .tabel-materi {
     width: 100%;
     border-collapse: collapse;
@@ -399,7 +396,7 @@
 .tabel-materi th:last-child,
 .tabel-materi td:last-child {
     text-align: right;
-    min-width: 150px;
+    min-width: 250px;
 }
 
 .aksi-materi {
@@ -417,33 +414,83 @@
     padding: 0;
 }
 
+/* Semua tombol memiliki ukuran dan bentuk yang sama */
+
 .aksi-materi .btn-edit,
-.aksi-materi .btn-hapus-materi {
+.aksi-materi .btn-hapus-materi,
+.aksi-materi .btn-aktif-materi,
+.aksi-materi .btn-nonaktif-materi {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 65px;
+    box-sizing: border-box;
+
+    width: 90px;
     height: 34px;
     padding: 0;
-    box-sizing: border-box;
+
     border: none;
     border-radius: 7px;
+
     font-family: inherit;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 600;
+    line-height: 1;
+
     text-align: center;
     text-decoration: none;
+    white-space: nowrap;
+
     cursor: pointer;
-    line-height: 1;
+    transition: 0.3s ease;
+}
+
+/* EDIT DAN AKTIFKAN */
+
+.aksi-materi .btn-edit,
+.aksi-materi .btn-aktif-materi {
     background: #e8d8f0;
     color: #795488;
 }
 
 .aksi-materi .btn-edit:hover,
-.aksi-materi .btn-hapus-materi:hover {
+.aksi-materi .btn-aktif-materi:hover {
     background: #d9c3e6;
 }
 
+/* HAPUS DAN NONAKTIFKAN */
+
+.aksi-materi .btn-hapus-materi,
+.aksi-materi .btn-nonaktif-materi {
+    background: #e8d8f0;
+    color: #795488;
+}
+
+.aksi-materi .btn-hapus-materi:hover,
+.aksi-materi .btn-nonaktif-materi:hover {
+    background: #d9c3e6;
+}
+
+/* LABEL STATUS MATERI */
+
+.status-materi {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status-materi.aktif {
+    background: #e2f3e9;
+    color: #28734a;
+}
+
+.status-materi.nonaktif {
+    background: #fbe9ed;
+    color: #a33c55;
+}
 
 /* AKSI CRUD ABSENSI */
 

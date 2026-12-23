@@ -83,6 +83,9 @@ class Materi
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
+    /**
+     * Mengambil kursus yang diajar tutor.
+     */
     public function getKursusTutor($id_user)
     {
         $query = "
@@ -102,15 +105,22 @@ class Materi
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
+    /**
+     * Mengambil materi berdasarkan kursus yang diajar tutor.
+     */
     public function getMateriTutor($id_user)
     {
         $query = "
-            SELECT DISTINCT m.*, k.nama_kursus
+            SELECT m.*, k.nama_kursus
             FROM {$this->table} m
             JOIN kursus k ON m.id_kursus = k.id_kursus
-            JOIN jadwal j ON j.id_kursus = k.id_kursus
-            JOIN tutor t ON j.id_tutor = t.id_tutor
-            WHERE t.id_user = :id_user
+            WHERE EXISTS (
+                SELECT 1
+                FROM jadwal j
+                JOIN tutor t ON j.id_tutor = t.id_tutor
+                WHERE j.id_kursus = m.id_kursus
+                  AND t.id_user = :id_user
+            )
             ORDER BY m.tanggal_upload DESC
         ";
 
@@ -122,15 +132,22 @@ class Materi
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
+    /**
+     * Memastikan materi berada pada kursus yang diajar tutor.
+     */
     public function materiMilikTutor($id_materi, $id_user)
     {
         $query = "
             SELECT m.*
             FROM {$this->table} m
-            JOIN jadwal j ON j.id_kursus = m.id_kursus
-            JOIN tutor t ON j.id_tutor = t.id_tutor
             WHERE m.id_materi = :id_materi
-              AND t.id_user = :id_user
+              AND EXISTS (
+                  SELECT 1
+                  FROM jadwal j
+                  JOIN tutor t ON j.id_tutor = t.id_tutor
+                  WHERE j.id_kursus = m.id_kursus
+                    AND t.id_user = :id_user
+              )
             LIMIT 1
         ";
 
