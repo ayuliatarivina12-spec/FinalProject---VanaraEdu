@@ -1,4 +1,3 @@
-
 <?php
 
 session_start();
@@ -39,7 +38,7 @@ function e($value)
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Profil Saya - VanaraEdu</title>
     <link rel="stylesheet" href="/vanaraedu/public/css/dashboard.css?v=8">
-    <link rel="stylesheet" href="/vanaraedu/public/css/orangtua.css?v=17">
+    <link rel="stylesheet" href="/vanaraedu/public/css/orangtua.css?v=22">
 </head>
 
 <body>
@@ -94,23 +93,16 @@ function e($value)
         <section class="content-box profil-orangtua-box">
 
             <div class="profil-orangtua-header">
-                <div class="profil-orangtua-avatar">
-                    👤
-                </div>
-
                 <div>
                     <h3><?= e($profil['nama_lengkap']) ?></h3>
                     <p>Orang Tua Siswa VanaraEdu</p>
                 </div>
-
-                <span class="profil-status">
-                    <?= e($profil['status']) ?>
-                </span>
             </div>
 
             <div class="profil-divider"></div>
 
             <h3 class="profil-section-title">Informasi Pribadi</h3>
+
 
             <div class="form-grid profil-form-grid">
 
@@ -119,7 +111,7 @@ function e($value)
                     <input
                         type="text"
                         value="<?= e($profil['nama_lengkap']) ?>"
-                        readonly
+                        disabled
                     >
                 </div>
 
@@ -128,7 +120,7 @@ function e($value)
                     <input
                         type="text"
                         value="<?= e($profil['username']) ?>"
-                        readonly
+                        disabled
                     >
                 </div>
 
@@ -137,7 +129,7 @@ function e($value)
                     <input
                         type="email"
                         value="<?= e($profil['email']) ?>"
-                        readonly
+                        disabled
                     >
                 </div>
 
@@ -146,7 +138,7 @@ function e($value)
                     <input
                         type="text"
                         value="<?= e($profil['status']) ?>"
-                        readonly
+                        disabled
                     >
                 </div>
 
