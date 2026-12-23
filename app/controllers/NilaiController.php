@@ -73,7 +73,7 @@ class NilaiController
         );
     }
 
-    public function simpanNilaiTutor($id_tutor, $data)
+   public function simpanNilaiTutor($id_tutor, $data)
     {
         if (empty($id_tutor) || empty($data['id_pendaftaran'])) {
             throw new Exception("Data siswa belum dipilih.");
@@ -105,7 +105,7 @@ class NilaiController
             throw new Exception("Tanggal penilaian tidak valid.");
         }
 
-        return $this->nilai->create([
+        $berhasil = $this->nilai->create([
             'id_pendaftaran' => (int) $data['id_pendaftaran'],
             'id_tutor' => (int) $id_tutor,
             'jenis_nilai' => $data['jenis_nilai'],
@@ -113,10 +113,20 @@ class NilaiController
             'keterangan' => trim($data['keterangan'] ?? ''),
             'tanggal_nilai' => $tanggal
         ]);
+
+        if (!$berhasil) {
+            throw new Exception("Gagal menyimpan nilai siswa.");
+        }
+
+        return true;
     }
 
     public function ubahNilaiTutor($id_nilai, $id_tutor, $data)
     {
+        if (empty($id_nilai) || empty($id_tutor)) {
+            throw new Exception("Data nilai tidak valid.");
+        }
+
         $nilaiLama = $this->nilai->getDetailNilaiTutor(
             (int) $id_nilai,
             (int) $id_tutor
@@ -145,7 +155,7 @@ class NilaiController
             throw new Exception("Tanggal penilaian tidak valid.");
         }
 
-        return $this->nilai->update(
+        $berhasil = $this->nilai->update(
             (int) $id_nilai,
             (int) $id_tutor,
             [
@@ -155,5 +165,11 @@ class NilaiController
                 'tanggal_nilai' => $tanggal
             ]
         );
+
+        if (!$berhasil) {
+            throw new Exception("Gagal memperbarui nilai siswa.");
+        }
+
+        return true;
     }
 }

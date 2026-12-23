@@ -82,6 +82,7 @@ class Nilai
                   SELECT 1
                   FROM jadwal j
                   WHERE j.id_kursus = p.id_kursus
+                    AND j.id_kelas = p.id_kelas
                     AND j.id_tutor = :id_tutor
                     AND j.status != 'Dibatalkan'
               )
@@ -111,20 +112,12 @@ class Nilai
             INNER JOIN siswa s ON p.id_siswa = s.id_siswa
             INNER JOIN kursus k ON p.id_kursus = k.id_kursus
             WHERE n.id_tutor = :id_tutor
-              AND EXISTS (
-                  SELECT 1
-                  FROM jadwal j
-                  WHERE j.id_kursus = p.id_kursus
-                    AND j.id_tutor = :id_tutor_jadwal
-                    AND j.status != 'Dibatalkan'
-              )
             ORDER BY n.tanggal_nilai DESC, n.id_nilai DESC
         ";
 
         $stmt = $this->conn->prepare($query);
         $stmt->execute([
-            ':id_tutor' => $id_tutor,
-            ':id_tutor_jadwal' => $id_tutor
+            ':id_tutor' => $id_tutor
         ]);
 
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -136,27 +129,20 @@ class Nilai
             SELECT
                 n.*,
                 s.nama_lengkap,
-                p.id_kursus
+                p.id_kursus,
+                p.id_kelas
             FROM {$this->table} n
             INNER JOIN pendaftaran p ON n.id_pendaftaran = p.id_pendaftaran
             INNER JOIN siswa s ON p.id_siswa = s.id_siswa
             WHERE n.id_nilai = :id_nilai
-              AND n.id_tutor = :id_tutor
-              AND EXISTS (
-                  SELECT 1
-                  FROM jadwal j
-                  WHERE j.id_kursus = p.id_kursus
-                    AND j.id_tutor = :id_tutor_jadwal
-                    AND j.status != 'Dibatalkan'
-              )
+            AND n.id_tutor = :id_tutor
             LIMIT 1
         ";
 
         $stmt = $this->conn->prepare($query);
         $stmt->execute([
             ':id_nilai' => $id_nilai,
-            ':id_tutor' => $id_tutor,
-            ':id_tutor_jadwal' => $id_tutor
+            ':id_tutor' => $id_tutor
         ]);
 
         return $stmt->fetch(PDO::FETCH_ASSOC);
@@ -173,6 +159,7 @@ class Nilai
                   SELECT 1
                   FROM jadwal j
                   WHERE j.id_kursus = p.id_kursus
+                    AND j.id_kelas = p.id_kelas
                     AND j.id_tutor = :id_tutor
                     AND j.status != 'Dibatalkan'
               )
