@@ -1,0 +1,104 @@
+
+/* CSS halaman pembayaran orang tua */
+
+.pembayaran-content-box {
+    margin-top: 25px;
+    padding: 25px;
+}
+
+.pembayaran-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.pembayaran-section-header h3 {
+    color: #44334f;
+    font-size: 18px;
+    margin-bottom: 6px;
+}
+
+.pembayaran-section-header p {
+    color: #81758a;
+    font-size: 13px;
+    margin: 0;
+}
+
+.pembayaran-content-box .table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.pembayaran-content-box .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+.pembayaran-content-box .data-table th,
+.pembayaran-content-box .data-table td {
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid #eee8f1;
+    font-size: 13px;
+}
+
+.pembayaran-content-box .data-table th {
+    background: #f6f0fa;
+    color: #594568;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.pembayaran-content-box .data-table td {
+    color: #655b6c;
+    vertical-align: middle;
+}
+
+.pembayaran-content-box .data-table tbody tr:hover {
+    background: #faf7fc;
+}
+
+.pembayaran-status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.pembayaran-empty {
+    padding: 40px 20px;
+    text-align: center;
+    background: #faf7fc;
+    border-radius: 10px;
+}
+
+.pembayaran-empty-icon {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.pembayaran-empty h3 {
+    color: #594568;
+    margin-bottom: 8px;
+}
+
+.pembayaran-empty p {
+    color: #81758a;
+    font-size: 13px;
+    max-width: 450px;
+    margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+    .pembayaran-content-box {
+        padding: 18px;
+    }
+
+    .pembayaran-section-header {
+        align-items: flex-start;
+    }
+}
