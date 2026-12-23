@@ -59,25 +59,30 @@ class Kelas
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    public function getKelasByTutorUserId($id_user)
-    {
-        $query = "SELECT DISTINCT
-                    k.id_kelas,
-                    k.nama_kelas,
-                    k.kapasitas,
-                    k.status AS status_kelas,
-                    kurs.nama_kursus
-                  FROM kelas k
-                  INNER JOIN jadwal j ON k.id_kelas = j.id_kelas
-                  INNER JOIN tutor t ON j.id_tutor = t.id_tutor
-                  INNER JOIN kursus kurs ON j.id_kursus = kurs.id_kursus
-                  WHERE t.id_user = :id_user
-                  ORDER BY k.nama_kelas ASC";
+   public function getKelasByTutorUserId($id_user)
+{
+    $query = "SELECT DISTINCT
+                k.id_kelas,
+                k.nama_kelas,
+                k.kapasitas,
+                k.status AS status_kelas,
+                kurs.nama_kursus
+              FROM kelas k
+              INNER JOIN jadwal j
+                ON k.id_kelas = j.id_kelas
+              INNER JOIN tutor t
+                ON j.id_tutor = t.id_tutor
+              INNER JOIN kursus kurs
+                ON k.id_kursus = kurs.id_kursus
+              WHERE t.id_user = :id_user
+              ORDER BY k.nama_kelas ASC";
 
-        $stmt = $this->conn->prepare($query);
-        $stmt->execute(['id_user' => $id_user]);
+    $stmt = $this->conn->prepare($query);
+    $stmt->execute([
+        'id_user' => (int) $id_user
+    ]);
 
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
     public function create($data)
