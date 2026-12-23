@@ -19,6 +19,8 @@
     font-size: 19px;
 }
 
+/* Form jadwal */
+
 .jadwal-page .form-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -44,6 +46,7 @@
     border-radius: 7px;
     background: #fff;
     font-size: 14px;
+    box-sizing: border-box;
 }
 
 .jadwal-page .form-group input:focus,
@@ -57,6 +60,8 @@
     gap: 10px;
     margin-top: 22px;
 }
+
+/* Tombol jadwal */
 
 .jadwal-page .btn-primary,
 .jadwal-page .btn-secondary,
@@ -90,6 +95,8 @@
     background: #ffe8e8;
     color: #c0392b;
 }
+
+/* Tabel jadwal */
 
 .jadwal-page .table-responsive {
     width: 100%;
@@ -148,114 +155,9 @@
     color: #245b91;
 }
 
-@media (max-width: 768px) {
-    .jadwal-page .form-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .jadwal-page .content-box {
-        padding: 16px;
-    }
-
-    .jadwal-page .form-actions {
-        flex-wrap: wrap;
-    }
-}
-
-.form-kelas {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
-    margin: 20px 0 35px;
-}
-
-.form-group-kelas {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.form-group-kelas label {
-    font-weight: 600;
-    color: #26334d;
-}
-
-.form-group-kelas input,
-.form-group-kelas select {
-    width: 100%;
-    padding: 12px 14px;
-    border: 1px solid #dce2ec;
-    border-radius: 8px;
-    font-size: 14px;
-    box-sizing: border-box;
-}
-
-.form-group-kelas input:focus,
-.form-group-kelas select:focus {
-    outline: none;
-    border-color: #4169e1;
-}
-
-.form-kelas .form-actions {
-    grid-column: 1 / -1;
-    display: flex;
-    gap: 10px;
-}
-
-.alert-kelas {
-    padding: 13px 16px;
-    border-radius: 8px;
-    margin-bottom: 20px;
-}
-
-.alert-kelas.success {
-    background: #e6f7ed;
-    color: #176b3a;
-}
-
-.alert-kelas.error {
-    background: #fdeaea;
-    color: #a52a2a;
-}
-
-.aksi-kelas {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.aksi-kelas form {
-    margin: 0;
-}
-
-.btn-edit-kelas,
-.btn-delete-kelas {
-    display: inline-block;
-    border: none;
-    border-radius: 6px;
-    padding: 8px 12px;
-    text-decoration: none;
-    font-size: 13px;
-    cursor: pointer;
-}
-
-.btn-edit-kelas {
-    background: #e7efff;
-    color: #2454b8;
-}
-
-.btn-delete-kelas {
-    background: #fdeaea;
-    color: #b42323;
-}
-
-@media (max-width: 700px) {
-    .form-kelas {
-        grid-template-columns: 1fr;
-    }
-}
-
 /* HALAMAN KELOLA PENGGUNA */
+
+/* Halaman utama */
 
 .kelola-pengguna-page {
     min-height: 100vh;
@@ -263,6 +165,8 @@
     box-sizing: border-box;
     background: #f8f5fc;
 }
+
+/* Header pengguna */
 
 .kelola-pengguna-header {
     display: flex;
@@ -283,6 +187,8 @@
     font-size: 14px;
 }
 
+/* Tombol kembali */
+
 .btn-kembali-pengguna {
     display: inline-block;
     padding: 10px 17px;
@@ -298,6 +204,8 @@
 .btn-kembali-pengguna:hover {
     background: #d9c3e6;
 }
+
+/* Kotak konten pengguna */
 
 .pengguna-box {
     background: #ffffff;
@@ -324,6 +232,8 @@
     font-size: 14px;
     margin-bottom: 20px;
 }
+
+/* Form pengguna */
 
 .form-pengguna {
     display: flex;
@@ -376,6 +286,8 @@
     resize: vertical;
 }
 
+/* Garis pemisah form */
+
 .garis-pengguna {
     width: 100%;
     height: 1px;
@@ -391,6 +303,8 @@
     color: #a33c55;
     font-size: 12px;
 }
+
+/* Tombol simpan pengguna */
 
 .btn-simpan-pengguna {
     align-self: flex-start;
@@ -410,6 +324,8 @@
     background: #a66eb8;
 }
 
+/* Pesan notifikasi pengguna */
+
 .pesan-pengguna {
     padding: 13px 16px;
     margin-bottom: 20px;
@@ -426,6 +342,8 @@
     background: #fbe9ed;
     color: #a33c55;
 }
+
+/* Tabel pengguna */
 
 .tabel-pengguna-wrapper {
     width: 100%;
@@ -462,6 +380,8 @@
     background: #faf7fc;
 }
 
+/* Badge role dan status pengguna */
+
 .role-pengguna {
     display: inline-block;
     padding: 5px 10px;
@@ -496,7 +416,131 @@
     color: #8a7b94 !important;
 }
 
+
+/* HALAMAN KELOLA KURSUS */
+
+/* Deskripsi kursus pada tabel */
+
+.deskripsi-kursus {
+    min-width: 200px;
+    max-width: 350px;
+    white-space: normal;
+    overflow-wrap: break-word;
+    line-height: 1.6;
+}
+
+/* Form deskripsi kursus */
+
+.form-group-deskripsi-kursus textarea {
+    width: 100%;
+    min-height: 110px;
+    padding: 12px 14px;
+    border: 1px solid #ddd6f3;
+    border-radius: 10px;
+    background: #fff;
+    color: #333;
+    font-family: inherit;
+    font-size: 14px;
+    resize: vertical;
+    box-sizing: border-box;
+}
+
+.form-group-deskripsi-kursus textarea:focus {
+    outline: none;
+    border-color: #9b8ad6;
+    box-shadow: 0 0 0 3px rgba(155, 138, 214, 0.12);
+}
+
+/* Tombol aksi kursus */
+
+.aksi-kursus {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.aksi-kursus form {
+    margin: 0;
+}
+
+.btn-edit-kursus {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 13px;
+    border-radius: 7px;
+    background: #eee6f5;
+    color: #765486;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.btn-edit-kursus:hover {
+    background: #dfd0eb;
+    color: #604071;
+}
+
+.btn-status-kursus {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-status-kursus.nonaktifkan {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.btn-status-kursus.nonaktifkan:hover {
+    background: #fecaca;
+}
+
+.btn-status-kursus.aktifkan {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.btn-status-kursus.aktifkan:hover {
+    background: #bbf7d0;
+}
+
+
+/* RESPONSIVE TABLET DAN MOBILE */
+
 @media (max-width: 768px) {
+
+    /* Jadwal */
+
+    .jadwal-page .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .jadwal-page .content-box {
+        padding: 16px;
+    }
+
+    .jadwal-page .form-actions {
+        flex-wrap: wrap;
+    }
+
+    /* Kelas */
+
+    .kelas-page .form-kelas {
+        grid-template-columns: 1fr;
+    }
+
+    /* Pengguna */
+
     .kelola-pengguna-page {
         padding: 18px;
     }
@@ -516,5 +560,565 @@
 
     .btn-simpan-pengguna {
         width: 100%;
+    }
+
+    /* Kursus */
+
+    .deskripsi-kursus {
+        min-width: 160px;
+    }
+
+    .form-group-deskripsi-kursus {
+        grid-column: 1 / -1;
+    }
+
+    .aksi-kursus {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 700px) {
+
+    /* Form kelas */
+    .kelas-page .form-kelas {
+    grid-template-columns: 1fr;
+    }
+
+}
+
+/* Area utama halaman kelas */
+.kelas-page {
+    width: 100%;
+    padding: 25px;
+    box-sizing: border-box;
+}
+
+/* Jarak judul dan deskripsi */
+.kelas-page .tutor-page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 28px 0 18px;
+}
+
+.kelas-page .tutor-page-heading h3 {
+    margin-bottom: 8px;
+    color: #795488;
+    font-size: 19px;
+}
+
+.kelas-page .tutor-page-heading p {
+    margin-bottom: 0;
+    color: #83758e;
+    font-size: 14px;
+}
+
+/* Form kelas */
+.kelas-page .form-kelas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin: 25px 0 35px;
+}
+
+.kelas-page .form-group-kelas {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.kelas-page .form-group-kelas label {
+    color: #65576e;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.kelas-page .form-group-kelas input,
+.kelas-page .form-group-kelas select {
+    width: 100%;
+    min-height: 43px;
+    padding: 11px 14px;
+    border: 1px solid #ded3e8;
+    border-radius: 9px;
+    background: #fff;
+    color: #51465e;
+    font-family: inherit;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.kelas-page .form-group-kelas input:focus,
+.kelas-page .form-group-kelas select:focus {
+    outline: none;
+    border-color: #b982c9;
+    box-shadow: 0 0 0 3px rgba(185, 130, 201, 0.15);
+}
+
+/* Tombol form kelas */
+.kelas-page .form-kelas .form-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 5px;
+}
+
+/* Tombol utama warna ungu */
+.kelas-page .form-kelas .btn-primary {
+    padding: 11px 22px;
+    border: none;
+    border-radius: 9px;
+    background: #b982c9;
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.kelas-page .form-kelas .btn-primary:hover {
+    background: #a66eb8;
+}
+
+/* Tombol batal */
+.kelas-page .form-kelas .btn-secondary {
+    padding: 11px 20px;
+    border: none;
+    border-radius: 9px;
+    background: #eee5f3;
+    color: #795488;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.kelas-page .form-kelas .btn-secondary:hover {
+    background: #e2d2eb;
+}
+
+/* Jarak daftar kelas dari form */
+.kelas-page .tutor-page-heading + .tutor-table-wrapper {
+    margin-top: 18px;
+}
+
+/* Tabel kelas */
+.kelas-page .tutor-table-wrapper {
+    width: 100%;
+    margin-top: 15px;
+    overflow-x: auto;
+}
+
+.kelas-page .tutor-table {
+    width: 100%;
+    min-width: 600px;
+    border-collapse: collapse;
+}
+
+.kelas-page .tutor-table th,
+.kelas-page .tutor-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #eee7f2;
+    text-align: left;
+    font-size: 13px;
+}
+
+.kelas-page .tutor-table th {
+    background: #f0e5f5;
+    color: #795488;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.kelas-page .tutor-table td {
+    color: #62566c;
+}
+
+.kelas-page .tutor-table tbody tr:hover {
+    background: #faf7fc;
+}
+
+/* Tombol aksi kelas */
+.kelas-page .aksi-kelas {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.kelas-page .aksi-kelas form {
+    margin: 0;
+}
+
+/* Tombol edit */
+.kelas-page .btn-edit-kelas {
+    display: inline-block;
+    padding: 8px 13px;
+    border: none;
+    border-radius: 7px;
+    background: #eee5f7;
+    color: #79549a;
+    font-size: 12px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.kelas-page .btn-edit-kelas:hover {
+    background: #dfd0ed;
+}
+
+/* Tombol hapus */
+.kelas-page .btn-delete-kelas {
+    padding: 8px 13px;
+    border: none;
+    border-radius: 7px;
+    background: #fbe9ed;
+    color: #a33c55;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.kelas-page .btn-delete-kelas:hover {
+    background: #f5d5dd;
+}
+
+/* Notifikasi kelas */
+.kelas-page .alert-kelas {
+    padding: 13px 16px;
+    margin-bottom: 22px;
+    border-radius: 9px;
+    font-size: 14px;
+}
+
+.kelas-page .alert-kelas.success {
+    background: #e6f5ec;
+    color: #28734a;
+}
+
+.kelas-page .alert-kelas.error {
+    background: #fbe9ed;
+    color: #a33c55;
+}
+
+/* Tampilan responsif */
+@media (max-width: 768px) {
+
+    .kelas-page {
+        padding: 18px;
+    }
+
+    .kelas-page .form-kelas {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .kelas-page .form-kelas .form-actions {
+        flex-wrap: wrap;
+    }
+
+    .kelas-page .tutor-page-heading {
+        margin-top: 24px;
+    }
+
+    .kelas-page .aksi-kelas {
+        flex-wrap: wrap;
+    }
+}
+
+/* TOMBOL SIMPAN PENEMPATAN KELAS */
+
+.jadwal-page .btn-simpan-penempatan {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 7px;
+    background: #eee5f7;
+    color: #795488;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    white-space: nowrap;
+}
+
+.jadwal-page .btn-simpan-penempatan:hover {
+    background: #dfd0ed;
+    color: #604071;
+}
+
+/* =====================================
+   HALAMAN DATA SISWA
+===================================== */
+
+.siswa-page {
+    width: 100%;
+    padding: 25px;
+    box-sizing: border-box;
+}
+
+/* Judul bagian form dan tabel */
+.siswa-page .tutor-page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 28px 0 18px;
+}
+
+.siswa-page .tutor-page-heading h3 {
+    margin-bottom: 8px;
+    color: #795488;
+    font-size: 19px;
+}
+
+.siswa-page .tutor-page-heading p {
+    margin-bottom: 0;
+    color: #83758e;
+    font-size: 14px;
+}
+
+/* Form siswa */
+.siswa-page .form-siswa {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin: 25px 0 35px;
+}
+
+.siswa-page .form-group-siswa {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.siswa-page .form-group-siswa label {
+    color: #65576e;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.siswa-page .form-group-siswa input,
+.siswa-page .form-group-siswa select,
+.siswa-page .form-group-siswa textarea {
+    width: 100%;
+    min-height: 43px;
+    padding: 11px 14px;
+    border: 1px solid #ded3e8;
+    border-radius: 9px;
+    background: #fff;
+    color: #51465e;
+    font-family: inherit;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.siswa-page .form-group-siswa input:focus,
+.siswa-page .form-group-siswa select:focus,
+.siswa-page .form-group-siswa textarea:focus {
+    outline: none;
+    border-color: #b982c9;
+    box-shadow: 0 0 0 3px rgba(185, 130, 201, 0.15);
+}
+
+.siswa-page .form-group-siswa textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+.siswa-page .form-alamat-siswa {
+    grid-column: 1 / -1;
+}
+
+/* Tombol form siswa */
+.siswa-page .form-siswa .form-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 5px;
+}
+
+.siswa-page .form-siswa .btn-primary {
+    padding: 11px 22px;
+    border: none;
+    border-radius: 9px;
+    background: #b982c9;
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.siswa-page .form-siswa .btn-primary:hover {
+    background: #a66eb8;
+}
+
+.siswa-page .form-siswa .btn-secondary {
+    padding: 11px 20px;
+    border: none;
+    border-radius: 9px;
+    background: #eee5f3;
+    color: #795488;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.siswa-page .form-siswa .btn-secondary:hover {
+    background: #e2d2eb;
+}
+
+/* Jumlah siswa */
+.siswa-page .schedule-total {
+    color: #62566c;
+    font-size: 14px;
+}
+
+/* Tabel siswa */
+.siswa-page .tutor-table-wrapper {
+    width: 100%;
+    margin-top: 15px;
+    overflow-x: auto;
+}
+
+.siswa-page .siswa-table {
+    width: 100%;
+    min-width: 1050px;
+    border-collapse: collapse;
+}
+
+.siswa-page .siswa-table th,
+.siswa-page .siswa-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #eee7f2;
+    text-align: left;
+    font-size: 13px;
+}
+
+.siswa-page .siswa-table th {
+    background: #f0e5f5;
+    color: #795488;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.siswa-page .siswa-table td {
+    color: #62566c;
+}
+
+.siswa-page .siswa-table tbody tr:hover {
+    background: #faf7fc;
+}
+
+/* Status siswa */
+.siswa-page .status-siswa {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: #e6f5ec;
+    color: #28734a;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.siswa-page .status-siswa.nonaktif {
+    background: #fbe9ed;
+    color: #a33c55;
+}
+
+/* Tombol aksi siswa */
+.siswa-page .aksi-siswa {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.siswa-page .aksi-siswa form {
+    margin: 0;
+}
+
+.siswa-page .btn-edit-siswa {
+    display: inline-block;
+    padding: 8px 13px;
+    border: none;
+    border-radius: 7px;
+    background: #eee5f7;
+    color: #79549a;
+    font-size: 12px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.siswa-page .btn-edit-siswa:hover {
+    background: #dfd0ed;
+}
+
+.siswa-page .btn-delete-siswa {
+    padding: 8px 13px;
+    border: none;
+    border-radius: 7px;
+    background: #fbe9ed;
+    color: #a33c55;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.siswa-page .btn-delete-siswa:hover {
+    background: #f5d5dd;
+}
+
+/* Data kosong */
+.siswa-page .empty-data {
+    padding: 25px !important;
+    color: #8a7b94 !important;
+    text-align: center !important;
+}
+
+/* Notifikasi siswa */
+.siswa-page .alert-siswa {
+    padding: 13px 16px;
+    margin-bottom: 22px;
+    border-radius: 9px;
+    background: #e6f5ec;
+    color: #28734a;
+    font-size: 14px;
+}
+
+/* Tampilan responsif */
+@media (max-width: 768px) {
+    .siswa-page {
+        padding: 18px;
+    }
+
+    .siswa-page .form-siswa {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .siswa-page .form-alamat-siswa,
+    .siswa-page .form-siswa .form-actions {
+        grid-column: 1;
+    }
+
+    .siswa-page .form-siswa .form-actions {
+        flex-wrap: wrap;
+    }
+
+    .siswa-page .tutor-page-heading {
+        margin-top: 24px;
+    }
+
+    .siswa-page .aksi-siswa {
+        flex-wrap: wrap;
     }
 }
