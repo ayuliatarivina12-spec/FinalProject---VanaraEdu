@@ -852,10 +852,6 @@
     color: #604071;
 }
 
-/* =====================================
-   HALAMAN DATA SISWA
-===================================== */
-
 .siswa-page {
     width: 100%;
     padding: 25px;
@@ -1120,5 +1116,440 @@
 
     .siswa-page .aksi-siswa {
         flex-wrap: wrap;
+    }
+}
+
+.tutor-page {
+    width: 100%;
+    padding: 25px;
+    box-sizing: border-box;
+}
+
+/* Notifikasi */
+
+.alert-tutor {
+    padding: 13px 17px;
+    margin-bottom: 22px;
+    border-radius: 9px;
+    background: #f0e5f5;
+    border: 1px solid #dfcce9;
+    color: #694879;
+    font-size: 14px;
+}
+
+/* Heading */
+
+.tutor-page .tutor-page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 12px 0 18px;
+}
+
+.tutor-page .tutor-page-heading h3 {
+    margin: 0 0 8px;
+    color: #795488;
+    font-size: 19px;
+}
+
+.tutor-page .tutor-page-heading p {
+    margin: 0;
+    color: #83758e;
+    font-size: 14px;
+}
+
+.tutor-page .tutor-table-heading {
+    margin-top: 38px;
+}
+
+/* Form tutor */
+
+.tutor-page .form-tutor {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin: 25px 0 35px;
+    padding: 25px;
+    background: #fff;
+    border: 1px solid #eee5f2;
+    border-radius: 13px;
+    box-shadow: 0 3px 12px rgba(87, 61, 103, 0.05);
+    box-sizing: border-box;
+}
+
+.tutor-page .form-group-tutor {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.tutor-page .form-group-tutor label {
+    color: #65576e;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.tutor-page .form-group-tutor input {
+    width: 100%;
+    min-height: 43px;
+    padding: 11px 14px;
+    border: 1px solid #ded3e8;
+    border-radius: 9px;
+    background: #fff;
+    color: #51465e;
+    font-family: inherit;
+    font-size: 14px;
+    box-sizing: border-box;
+    transition: 0.2s;
+}
+
+.tutor-page .form-group-tutor input:focus {
+    outline: none;
+    border-color: #b982c9;
+    box-shadow: 0 0 0 3px rgba(185, 130, 201, 0.15);
+}
+
+.tutor-page .form-group-tutor input::placeholder {
+    color: #aaa0b1;
+}
+
+/* Tombol form */
+
+.tutor-page .form-actions-tutor {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 5px;
+}
+
+.tutor-page .btn-simpan-tutor,
+.tutor-page .btn-batal-tutor {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 41px;
+    padding: 10px 22px;
+    border: none;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.3s;
+    box-sizing: border-box;
+}
+
+.tutor-page .btn-simpan-tutor {
+    background: #b982c9;
+    color: #fff;
+}
+
+.tutor-page .btn-simpan-tutor:hover {
+    background: #a66eb8;
+}
+
+.tutor-page .btn-batal-tutor {
+    background: #eee7f2;
+    color: #765a83;
+}
+
+.tutor-page .btn-batal-tutor:hover {
+    background: #dfd0e8;
+}
+
+/* Tabel tutor */
+
+.tutor-page .tutor-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    background: #fff;
+    border: 1px solid #eee5f2;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(87, 61, 103, 0.05);
+}
+
+.tutor-page .tutor-table {
+    width: 100%;
+    min-width: 1050px;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.tutor-page .tutor-table thead {
+    background: #f0e5f5;
+}
+
+.tutor-page .tutor-table th {
+    padding: 15px 13px;
+    color: #694879;
+    font-weight: 700;
+    text-align: left;
+    white-space: nowrap;
+    border-bottom: 1px solid #e4d6eb;
+}
+
+.tutor-page .tutor-table td {
+    padding: 14px 13px;
+    color: #5f5667;
+    border-bottom: 1px solid #f0eaf3;
+    vertical-align: middle;
+}
+
+.tutor-page .tutor-table tbody tr:hover {
+    background: #fcf9fd;
+}
+
+.tutor-page .tutor-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Status tutor */
+
+.tutor-page .status-tutor {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    background: #eee5f4;
+    color: #765187;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Tombol aksi */
+
+.tutor-page .aksi-tutor {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.tutor-page .aksi-tutor form {
+    margin: 0;
+}
+
+.tutor-page .btn-edit-tutor,
+.tutor-page .btn-hapus-tutor {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 32px;
+    padding: 7px 12px;
+    border: none;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.tutor-page .btn-edit-tutor {
+    background: #eee5f4;
+    color: #765187;
+}
+
+.tutor-page .btn-edit-tutor:hover {
+    background: #dfd0eb;
+}
+
+.tutor-page .btn-hapus-tutor {
+    background: #fbe8e8;
+    color: #b44d4d;
+}
+
+.tutor-page .btn-hapus-tutor:hover {
+    background: #f5d5d5;
+}
+
+/* Data kosong */
+
+.tutor-page .empty-tutor {
+    padding: 30px 15px;
+    color: #91869a;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    .tutor-page {
+        padding: 15px;
+    }
+
+    .tutor-page .form-tutor {
+        grid-template-columns: 1fr;
+        padding: 18px;
+        gap: 17px;
+    }
+
+    .tutor-page .form-actions-tutor {
+        flex-wrap: wrap;
+    }
+
+    .tutor-page .btn-simpan-tutor,
+    .tutor-page .btn-batal-tutor {
+        flex: 1;
+    }
+
+    .tutor-page .tutor-page-heading h3 {
+        font-size: 17px;
+    }
+}
+
+.detail-pembayaran-box {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.detail-pembayaran-responsive {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    box-sizing: border-box;
+}
+
+.detail-pembayaran-table {
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+.detail-pembayaran-table th {
+    width: 35%;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.detail-pembayaran-table td {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    background-color: #f1eaff;
+    color: #3f315b;
+}
+
+.detail-pembayaran-table th,
+.detail-pembayaran-table td {
+    border-bottom: 1px solid #e5dcf5;
+}
+
+.detail-pembayaran-table a {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.verifikasi-pembayaran-box {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    margin-top: 20px;
+}
+
+.verifikasi-pembayaran-box form {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.verifikasi-pembayaran-box textarea {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.detail-pembayaran-box *,
+.verifikasi-pembayaran-box * {
+    box-sizing: border-box;
+}
+
+/* RESPONSIVE DETAIL PEMBAYARAN */
+@media screen and (max-width: 768px) {
+    .main-content {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        margin-left: 0 !important;
+        padding: 75px 14px 24px !important;
+        overflow-x: hidden !important;
+    }
+
+    .detail-pembayaran-box {
+        padding: 16px !important;
+        margin-left: 0 !important;
+    }
+
+    .detail-pembayaran-table {
+        font-size: 13px;
+    }
+
+    .detail-pembayaran-table th {
+        width: 38%;
+        padding: 10px 8px !important;
+    }
+
+    .detail-pembayaran-table td {
+        padding: 10px 8px !important;
+    }
+
+    .verifikasi-pembayaran-box {
+        padding: 14px !important;
+    }
+
+    .verifikasi-pembayaran-box .form-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        width: 100%;
+    }
+
+    .verifikasi-pembayaran-box form {
+        width: 100%;
+    }
+
+    .verifikasi-pembayaran-box button {
+        width: 100%;
+        max-width: 100%;
+        white-space: normal;
+    }
+
+    .detail-pembayaran-box > .form-actions {
+        display: flex;
+        flex-wrap: wrap;
+        width: 100%;
+    }
+}
+
+@media screen and (max-width: 380px) {
+    .main-content {
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+    }
+
+    .detail-pembayaran-box {
+        padding: 12px !important;
+    }
+
+    .detail-pembayaran-table {
+        font-size: 12px;
+    }
+
+    .detail-pembayaran-table th {
+        width: 40%;
     }
 }
