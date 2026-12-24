@@ -85,21 +85,26 @@ class Jadwal
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    // Mengambil daftar kelas aktif
-    public function getKelas()
-    {
-        $query = "
-            SELECT id_kelas, nama_kelas, kapasitas
-            FROM kelas
-            WHERE status = 'Aktif'
-            ORDER BY nama_kelas ASC
-        ";
 
-        $stmt = $this->conn->prepare($query);
-        $stmt->execute();
+// Mengambil daftar kelas aktif beserta ID kursusnya
+public function getKelas()
+{
+    $query = "
+        SELECT
+            id_kelas,
+            id_kursus,
+            nama_kelas,
+            kapasitas
+        FROM kelas
+        WHERE status = 'Aktif'
+        ORDER BY nama_kelas ASC
+    ";
 
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
-    }
+    $stmt = $this->conn->prepare($query);
+    $stmt->execute();
+
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
 
     // Memeriksa bentrok jadwal tutor atau kelas
     public function cekBentrok(

@@ -1,3 +1,4 @@
+
 .jadwal-page,
 .materi-page,
 .nilai-page,
@@ -40,6 +41,7 @@
     font-family: inherit;
     font-size: 14px;
     box-sizing: border-box;
+    transition: border-color .2s ease, box-shadow .2s ease;
 }
 
 .form-group input:focus,
@@ -64,6 +66,7 @@
     width: 100%;
     overflow-x: auto;
     border-radius: 12px;
+    -webkit-overflow-scrolling: touch;
 }
 
 .data-table {
@@ -101,9 +104,9 @@
 .nilai-empty,
 .pembayaran-empty,
 .materi-empty {
-    text-align: center;
     padding: 40px 20px;
     color: #91869a;
+    text-align: center;
 }
 
 .empty-data {
@@ -164,14 +167,13 @@
     color: #80568e;
 }
 
-/* Header dan Jumlah Data */
 .jadwal-header,
 .materi-header,
 .nilai-header,
 .pembayaran-header {
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
     gap: 15px;
     margin-bottom: 25px;
 }
@@ -180,8 +182,8 @@
 .materi-header h3,
 .nilai-header h3,
 .pembayaran-header h3 {
-    color: #795488;
     margin-bottom: 8px;
+    color: #795488;
 }
 
 .jadwal-header p,
@@ -198,15 +200,14 @@
 .pembayaran-total {
     display: inline-block;
     padding: 9px 16px;
+    border-radius: 20px;
     background: #f0e5f5;
     color: #795488;
-    border-radius: 20px;
     font-size: 13px;
     font-weight: 600;
     white-space: nowrap;
 }
 
-/* Halaman Jadwal */
 .jadwal-page .data-table {
     min-width: 750px;
 }
@@ -214,9 +215,9 @@
 .jadwal-page .status-jadwal {
     display: inline-block;
     padding: 7px 13px;
+    border-radius: 20px;
     background: #e8d8f0;
     color: #795488;
-    border-radius: 20px;
     font-size: 12px;
     font-weight: 600;
 }
@@ -228,7 +229,6 @@
     margin-top: 25px;
 }
 
-/* Halaman Materi */
 .materi-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -239,9 +239,9 @@
     display: flex;
     flex-direction: column;
     padding: 22px;
-    background: #fff;
     border: 1px solid #f0e8f3;
     border-radius: 16px;
+    background: #fff;
     box-shadow: 0 4px 14px rgba(101, 87, 110, .07);
     transition: .3s ease;
 }
@@ -259,9 +259,9 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #f0e5f5;
-    border-radius: 13px;
     flex-shrink: 0;
+    border-radius: 13px;
+    background: #f0e5f5;
 }
 
 .materi-card-icon {
@@ -276,9 +276,9 @@
     display: inline-block;
     width: fit-content;
     padding: 6px 12px;
+    border-radius: 20px;
     background: #e8d8f0;
     color: #795488;
-    border-radius: 20px;
     font-size: 11px;
     font-weight: 600;
 }
@@ -288,24 +288,24 @@
 }
 
 .materi-card h3 {
+    margin-bottom: 12px;
     color: #795488;
     font-size: 17px;
-    margin-bottom: 12px;
 }
 
 .materi-kursus,
 .materi-tanggal {
+    margin-bottom: 9px;
     color: #817687;
     font-size: 13px;
     line-height: 1.6;
-    margin-bottom: 9px;
 }
 
 .materi-deskripsi {
+    margin: 8px 0 15px;
     color: #65576e;
     font-size: 13px;
     line-height: 1.7;
-    margin: 8px 0 15px;
     overflow-wrap: anywhere;
 }
 
@@ -316,9 +316,9 @@
 
 .materi-teks {
     padding: 15px;
-    background: #faf7fc;
     border: 1px solid #f0e8f3;
     border-radius: 12px;
+    background: #faf7fc;
     color: #65576e;
     font-size: 13px;
     line-height: 1.8;
@@ -334,12 +334,12 @@
     align-items: center;
     justify-content: center;
     padding: 11px 18px;
+    border-radius: 9px;
     background: #b982c9;
     color: #fff;
-    border-radius: 9px;
-    text-decoration: none;
     font-size: 13px;
     font-weight: 600;
+    text-decoration: none;
     transition: .3s ease;
 }
 
@@ -348,20 +348,19 @@
 .materi-footer .btn-dashboard:hover,
 .nilai-footer .btn-dashboard:hover,
 .pembayaran-footer .btn-dashboard:hover {
+    transform: translateY(-2px);
     background: #9866aa;
     color: #fff;
-    transform: translateY(-2px);
 }
 
 .materi-kosong {
     padding: 12px;
-    background: #faf7fc;
     border-radius: 10px;
+    background: #faf7fc;
     color: #91869a;
     font-size: 12px;
 }
 
-/* Halanan Nilai */
 .nilai-summary,
 .pembayaran-summary {
     display: grid;
@@ -376,9 +375,9 @@
     align-items: center;
     gap: 16px;
     padding: 22px;
-    background: #fff;
     border: 1px solid #f0e8f3;
     border-radius: 16px;
+    background: #fff;
     box-shadow: 0 4px 14px rgba(101, 87, 110, .07);
 }
 
@@ -391,16 +390,16 @@
 
 .nilai-summary-card p,
 .pembayaran-summary-card p {
+    margin-bottom: 5px;
     color: #817687;
     font-size: 13px;
-    margin-bottom: 5px;
 }
 
 .nilai-summary-card h2,
 .pembayaran-summary-card h2 {
+    margin-bottom: 4px;
     color: #795488;
     font-size: 23px;
-    margin-bottom: 4px;
 }
 
 .nilai-summary-card span,
@@ -409,7 +408,8 @@
     font-size: 12px;
 }
 
-.nilai-page .data-table {
+.nilai-page .data-table,
+.pembayaran-page .data-table {
     min-width: 850px;
 }
 
@@ -417,16 +417,11 @@
     display: inline-block;
     min-width: 55px;
     padding: 7px 12px;
+    border-radius: 20px;
     background: #e4f2ec;
     color: #48856b;
-    border-radius: 20px;
     text-align: center;
     font-weight: 700;
-}
-
-/* Halaman Pembayaran */
-.pembayaran-page .data-table {
-    min-width: 850px;
 }
 
 .transaksi-id {
@@ -457,21 +452,21 @@
     background: #fbe5e8;
     color: #c05b6a;
 }
-/* Halaman Profil */
+
 .profil-alert {
     margin-bottom: 20px;
 }
 
 .profil-page .alert-success {
+    border: 1px solid #c8e6d8;
     background: #e4f2ec;
     color: #48856b;
-    border: 1px solid #c8e6d8;
 }
 
 .profil-page .alert-error {
+    border: 1px solid #f3cbd1;
     background: #fbe5e8;
     color: #c05b6a;
-    border: 1px solid #f3cbd1;
 }
 
 .profil-section {
@@ -492,8 +487,8 @@
 }
 
 .profil-section-header h3 {
-    color: #795488;
     margin-bottom: 5px;
+    color: #795488;
 }
 
 .profil-section-header p {
@@ -543,8 +538,504 @@
 .btn-kembali-profil:hover {
     background: #e2d2e9;
 }
-/* Responsive */
+
+.pendaftaran-page {
+    padding-bottom: 35px;
+}
+
+.pendaftaran-alert {
+    margin-bottom: 20px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-size: 14px;
+}
+
+.pendaftaran-alert.success {
+    border: 1px solid #c5e7d0;
+    background: #e5f5eb;
+    color: #34734c;
+}
+
+.pendaftaran-alert.error {
+    border: 1px solid #f3cbd0;
+    background: #fdebed;
+    color: #a34452;
+}
+
+.pendaftaran-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.pendaftaran-header h3 {
+    margin: 0 0 7px;
+    color: #655276;
+}
+
+.pendaftaran-header p {
+    margin: 0;
+    color: #91859b;
+    font-size: 14px;
+}
+
+.pendaftaran-total {
+    padding: 9px 15px;
+    border-radius: 20px;
+    background: #eee4f5;
+    color: #805e91;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.pendaftaran-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.pendaftaran-card {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 22px;
+    border: 1px solid #eee5f3;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(115, 87, 135, .07);
+}
+
+.pendaftaran-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: #f0e6f6;
+    font-size: 25px;
+}
+
+.pendaftaran-card-content h3 {
+    margin: 0 0 10px;
+    color: #655276;
+    font-size: 17px;
+}
+
+.pendaftaran-deskripsi {
+    min-height: 44px;
+    color: #8b8194;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.pendaftaran-harga {
+    margin: 15px 0;
+    color: #9b6bb0;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.btn-daftar-kursus,
+.btn-daftar-disabled {
+    width: 100%;
+    padding: 11px 15px;
+    border: none;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.btn-daftar-kursus {
+    background: #b982c9;
+    color: #fff;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.btn-daftar-kursus:hover {
+    background: #a66db8;
+}
+
+.btn-daftar-disabled {
+    background: #eeeaf1;
+    color: #968b9d;
+    cursor: not-allowed;
+}
+
+.pendaftaran-empty {
+    padding: 40px 20px;
+    color: #8b8194;
+    text-align: center;
+}
+
+.pendaftaran-empty div {
+    margin-bottom: 12px;
+    font-size: 42px;
+}
+
+.pendaftaran-empty h3 {
+    margin-bottom: 8px;
+    color: #655276;
+}
+
+.pendaftaran-empty p {
+    font-size: 14px;
+}
+
+.pendaftaran-riwayat {
+    margin-top: 25px;
+}
+
+.tabel-pendaftaran {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+}
+
+.tabel-pendaftaran th,
+.tabel-pendaftaran td {
+    padding: 14px 15px;
+    border-bottom: 1px solid #eee8f2;
+    text-align: left;
+    font-size: 13px;
+}
+
+.tabel-pendaftaran th {
+    background: #f8f3fa;
+    color: #725d80;
+}
+
+.tabel-pendaftaran td {
+    color: #71677b;
+}
+
+.status-pendaftaran {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-aktif {
+    background: #e3f5e9;
+    color: #398054;
+}
+
+.status-selesai {
+    background: #e5edfa;
+    color: #5473a3;
+}
+
+.status-batal {
+    background: #fbe7e9;
+    color: #b34e5b;
+}
+
+.pendaftaran-footer {
+    margin-top: 20px;
+}
+
+.absensi-page .data-table {
+    min-width: 950px;
+}
+
+.status-absensi {
+    display: inline-block;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status-hadir {
+    background: #e4f2ec;
+    color: #48856b;
+}
+
+.status-izin {
+    background: #fff1d9;
+    color: #b47a24;
+}
+
+.status-sakit {
+    background: #e5edfa;
+    color: #5473a3;
+}
+
+.status-alfa {
+    background: #fbe5e8;
+    color: #c05b6a;
+}
+
+.siswa-dashboard {
+    min-width: 0;
+}
+
+.siswa-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.siswa-summary-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-width: 0;
+    padding: 22px;
+    border: 1px solid #f0e8f3;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(101, 87, 110, .06);
+}
+
+.siswa-summary-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    background: #f2e8f6;
+    font-size: 22px;
+}
+
+.siswa-summary-card p {
+    margin-bottom: 5px;
+    color: #817687;
+    font-size: 13px;
+}
+
+.siswa-summary-card h3 {
+    margin-bottom: 4px;
+    color: #795488;
+    font-size: 24px;
+}
+
+.siswa-summary-card span {
+    color: #a49aa9;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.siswa-dashboard-box {
+    min-width: 0;
+    margin-bottom: 25px;
+}
+
+.siswa-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.siswa-section-header h3,
+.siswa-section-title h3 {
+    margin-bottom: 6px;
+    color: #795488;
+}
+
+.siswa-section-header p,
+.siswa-section-title p {
+    color: #91869a;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.siswa-dashboard-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.siswa-dashboard-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid #f0e8f3;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.siswa-item-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    background: #f2e8f6;
+    font-size: 20px;
+}
+
+.siswa-item-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.siswa-item-info h4 {
+    margin-bottom: 5px;
+    color: #795488;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.siswa-item-info p {
+    margin-bottom: 4px;
+    color: #65576e;
+    font-size: 12px;
+}
+
+.siswa-item-info span {
+    color: #91869a;
+    font-size: 12px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.siswa-item-status,
+.siswa-absensi-status {
+    display: inline-block;
+    flex-shrink: 0;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.siswa-item-status {
+    background: #e8d8f0;
+    color: #795488;
+}
+
+.siswa-absensi-status.hadir {
+    background: #e4f2ec;
+    color: #48856b;
+}
+
+.siswa-absensi-status.izin {
+    background: #fff1d9;
+    color: #b47a24;
+}
+
+.siswa-absensi-status.sakit {
+    background: #e5edfa;
+    color: #5473a3;
+}
+
+.siswa-absensi-status.alfa {
+    background: #fbe5e8;
+    color: #c05b6a;
+}
+
+.siswa-absensi-status.lainnya {
+    background: #eeeaf1;
+    color: #71677b;
+}
+
+.siswa-dashboard-empty {
+    padding: 35px 20px;
+    border-radius: 12px;
+    background: #faf7fc;
+    text-align: center;
+}
+
+.siswa-dashboard-empty div {
+    margin-bottom: 10px;
+    font-size: 35px;
+}
+
+.siswa-dashboard-empty h4 {
+    margin-bottom: 7px;
+    color: #795488;
+}
+
+.siswa-dashboard-empty p {
+    color: #91869a;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.siswa-menu-section {
+    margin-bottom: 30px;
+}
+
+.siswa-section-title {
+    margin-bottom: 18px;
+}
+
+.siswa-sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 18px;
+}
+
+.siswa-sidebar-header .brand {
+    margin: 0;
+    color: #70558a;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.siswa-menu-close {
+    display: none;
+    border: none;
+    background: transparent;
+    color: #70558a;
+    font-size: 32px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.siswa-menu-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #e5d5f0, #d5e9f2);
+    color: #70558a;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+.siswa-topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.siswa-menu-overlay {
+    display: none;
+}
+
+@media (max-width: 1024px) {
+    .siswa-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
 @media (max-width: 768px) {
+
+    /* Form */
     .form-grid,
     .profil-grid,
     .nilai-summary,
@@ -581,225 +1072,456 @@
     .content-box {
         padding: 18px;
     }
+
+    /* Dashboard */
+    .siswa-dashboard {
+        width: 100%;
+        min-width: 0;
+        margin-left: 0;
+        padding: 15px !important;
+        box-sizing: border-box;
+    }
+
+    .siswa-dashboard .topbar {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 10px;
+        width: 100%;
+        flex-direction: row !important;
+        flex-wrap: wrap;
+    }
+
+    .siswa-topbar-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+    }
+
+    .siswa-menu-toggle {
+        display: inline-flex !important;
+    }
+
+    .siswa-topbar-left h2 {
+        margin: 0;
+        font-size: 17px;
+    }
+
+    .siswa-topbar-left p {
+        margin: 4px 0 0;
+        font-size: 11px;
+    }
+
+    .siswa-dashboard .profile {
+        max-width: 100%;
+        flex-shrink: 0;
+        overflow-wrap: anywhere;
+        font-size: 12px;
+    }
+
+    .siswa-dashboard .welcome {
+        padding: 22px 18px;
+        box-sizing: border-box;
+    }
+
+    .siswa-dashboard .welcome h1 {
+        font-size: 24px;
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+    }
+
+    .siswa-dashboard .welcome p {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .siswa-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .siswa-summary-card {
+        gap: 10px;
+        min-width: 0;
+        padding: 15px 12px;
+        box-sizing: border-box;
+    }
+
+    .siswa-summary-icon {
+        width: 39px;
+        height: 39px;
+        font-size: 18px;
+    }
+
+    .siswa-summary-card h3 {
+        font-size: 21px;
+    }
+
+    .siswa-summary-card span {
+        font-size: 10px;
+    }
+
+    .siswa-dashboard-box {
+        padding: 16px;
+        box-sizing: border-box;
+    }
+
+    .siswa-section-header {
+        align-items: flex-start;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .siswa-section-header h3 {
+        font-size: 17px;
+    }
+
+    .siswa-section-header p {
+        font-size: 12px;
+    }
+
+    .siswa-section-header .btn-dashboard {
+        flex-shrink: 0;
+        padding: 9px 12px;
+        font-size: 11px;
+    }
+
+    .siswa-dashboard-item {
+        gap: 10px;
+        flex-wrap: wrap;
+        padding: 13px;
+    }
+
+    .siswa-item-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 17px;
+    }
+
+    .siswa-item-info {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .siswa-item-info h4 {
+        font-size: 14px;
+    }
+
+    .siswa-item-info p,
+    .siswa-item-info span {
+        font-size: 12px;
+    }
+
+    .siswa-item-status,
+    .siswa-absensi-status {
+        padding: 6px 8px;
+        font-size: 10px;
+    }
+
+    .siswa-menu-section .card-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .siswa-menu-section .dashboard-card {
+        min-width: 0;
+        padding: 15px 12px;
+        box-sizing: border-box;
+    }
+
+    .siswa-menu-section .dashboard-card h3 {
+        font-size: 15px;
+    }
+
+    .siswa-menu-section .dashboard-card p {
+        font-size: 12px;
+    }
+
+    /* Sidebar drawer mobile */
+    body .sidebar.siswa-sidebar {
+        position: fixed !important;
+        display: block !important;
+        top: 0 !important;
+        right: auto !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        width: min(82vw, 320px) !important;
+        max-width: 320px;
+        height: 100vh !important;
+        height: 100dvh !important;
+        margin: 0 !important;
+        padding: 0 0 25px !important;
+        z-index: 1201 !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        box-sizing: border-box;
+        border-radius: 0 !important;
+        background: linear-gradient(
+            160deg,
+            #ead9f0 0%,
+            #dce5f4 55%,
+            #d8f0ed 100%
+        ) !important;
+        box-shadow: 8px 0 30px rgba(39, 34, 62, .16);
+        transform: translateX(-105%) !important;
+        transition: transform .3s ease !important;
+        visibility: visible !important;
+    }
+
+    body .sidebar.siswa-sidebar.active,
+    body .sidebar.siswa-sidebar.mobile-nav-open {
+        transform: translateX(0) !important;
+    }
+
+    .siswa-sidebar-header {
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 80px;
+        padding: 22px 20px !important;
+        box-sizing: border-box;
+    }
+
+    .siswa-sidebar-header .brand {
+        color: #70558a !important;
+        font-size: 24px !important;
+    }
+
+    .siswa-menu-close {
+        display: block !important;
+        color: #70558a !important;
+    }
+
+    .siswa-nav {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 5px !important;
+        width: 100%;
+        padding: 10px 15px 25px !important;
+        overflow: visible !important;
+        box-sizing: border-box;
+    }
+
+    .siswa-nav p {
+        display: block !important;
+        margin: 15px 10px 8px !important;
+        color: #89799a !important;
+        font-size: 11px !important;
+        font-weight: 700;
+        letter-spacing: 1px;
+    }
+
+    .siswa-nav a {
+        display: flex !important;
+        align-items: center;
+        width: 100% !important;
+        min-height: 48px;
+        margin: 0;
+        padding: 12px 14px !important;
+        border-radius: 10px;
+        box-sizing: border-box;
+        color: #635477 !important;
+        font-size: 14px !important;
+        text-decoration: none;
+        white-space: normal !important;
+    }
+
+    .siswa-nav a.active {
+        background: linear-gradient(
+            110deg,
+            #d9c5ec,
+            #c9e8ee
+        ) !important;
+        color: #62477f !important;
+        font-weight: 700;
+        box-shadow: 0 3px 12px rgba(112, 85, 138, .12);
+    }
+
+    /* Overlay */
+    body .siswa-menu-overlay {
+        display: block !important;
+        position: fixed !important;
+        inset: 0 !important;
+        z-index: 1200 !important;
+        background: rgba(39, 34, 62, .48) !important;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity .3s ease, visibility .3s ease;
+    }
+
+    body .siswa-menu-overlay.active,
+    body .siswa-menu-overlay.mobile-nav-visible {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    body.siswa-menu-open,
+    body.mobile-nav-locked {
+        overflow: hidden !important;
+    }
 }
 
-.pendaftaran-page {
-    padding-bottom: 35px;
-}
+@media (max-width: 480px) {
 
-.pendaftaran-alert {
-    padding: 14px 18px;
-    border-radius: 12px;
-    margin-bottom: 20px;
-    font-size: 14px;
-}
+    .siswa-dashboard {
+        padding: 12px !important;
+    }
 
-.pendaftaran-alert.success {
-    background: #e5f5eb;
-    color: #34734c;
-    border: 1px solid #c5e7d0;
-}
+    .siswa-dashboard .welcome {
+        padding: 20px;
+    }
 
-.pendaftaran-alert.error {
-    background: #fdebed;
-    color: #a34452;
-    border: 1px solid #f3cbd0;
-}
+    .siswa-dashboard .welcome h1 {
+        font-size: 21px;
+    }
 
-.pendaftaran-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    margin-bottom: 22px;
-}
+    .siswa-dashboard .welcome p {
+        font-size: 13px;
+    }
 
-.pendaftaran-header h3 {
-    margin: 0 0 7px;
-    color: #655276;
-}
+    .siswa-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
 
-.pendaftaran-header p {
-    margin: 0;
-    color: #91859b;
-    font-size: 14px;
-}
+    .siswa-summary-card {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 12px 9px;
+    }
 
-.pendaftaran-total {
-    background: #eee4f5;
-    color: #805e91;
-    padding: 9px 15px;
-    border-radius: 20px;
-    font-size: 13px;
-    font-weight: 600;
-    white-space: nowrap;
-}
+    .siswa-summary-icon {
+        font-size: 20px;
+    }
 
-.pendaftaran-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 20px;
-}
+    .siswa-summary-card h3 {
+        font-size: 20px;
+    }
 
-.pendaftaran-card {
-    background: #fff;
-    border: 1px solid #eee5f3;
-    border-radius: 16px;
-    padding: 22px;
-    box-shadow: 0 4px 14px rgba(115, 87, 135, 0.07);
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
+    .siswa-summary-card span {
+        font-size: 10px;
+    }
 
-.pendaftaran-icon {
-    width: 52px;
-    height: 52px;
-    border-radius: 14px;
-    background: #f0e6f6;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 25px;
-}
+    .siswa-section-header {
+        flex-direction: column;
+    }
 
-.pendaftaran-card-content h3 {
-    color: #655276;
-    font-size: 17px;
-    margin: 0 0 10px;
-}
+    .siswa-section-header .btn-dashboard {
+        width: 100%;
+    }
 
-.pendaftaran-deskripsi {
-    color: #8b8194;
-    font-size: 13px;
-    line-height: 1.7;
-    min-height: 44px;
-}
+    .siswa-dashboard-item {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
 
-.pendaftaran-harga {
-    color: #9b6bb0;
-    font-size: 19px;
-    font-weight: 700;
-    margin: 15px 0;
-}
+    .siswa-item-info {
+        flex-basis: calc(100% - 55px);
+    }
 
-.btn-daftar-kursus,
-.btn-daftar-disabled {
-    width: 100%;
-    border: none;
-    border-radius: 9px;
-    padding: 11px 15px;
-    font-size: 13px;
-    font-weight: 600;
-}
+    .siswa-item-status,
+    .siswa-absensi-status {
+        margin-left: 40px;
+    }
 
-.btn-daftar-kursus {
-    background: #b982c9;
-    color: #fff;
-    cursor: pointer;
-    transition: 0.2s;
-}
+    .siswa-menu-section .card-container {
+        grid-template-columns: 1fr;
+    }
 
-.btn-daftar-kursus:hover {
-    background: #a66db8;
-}
+    .siswa-sidebar {
+        width: 85vw !important;
+    }
 
-.btn-daftar-disabled {
-    background: #eeeaf1;
-    color: #968b9d;
-    cursor: not-allowed;
-}
-
-.pendaftaran-empty {
-    text-align: center;
-    padding: 40px 20px;
-    color: #8b8194;
-}
-
-.pendaftaran-empty div {
-    font-size: 42px;
-    margin-bottom: 12px;
-}
-
-.pendaftaran-empty h3 {
-    color: #655276;
-    margin-bottom: 8px;
-}
-
-.pendaftaran-empty p {
-    font-size: 14px;
-}
-
-.pendaftaran-riwayat {
-    margin-top: 25px;
-}
-
-.table-responsive {
-    width: 100%;
-    overflow-x: auto;
-}
-
-.tabel-pendaftaran {
-    width: 100%;
-    border-collapse: collapse;
-    min-width: 650px;
-}
-
-.tabel-pendaftaran th,
-.tabel-pendaftaran td {
-    padding: 14px 15px;
-    text-align: left;
-    border-bottom: 1px solid #eee8f2;
-    font-size: 13px;
-}
-
-.tabel-pendaftaran th {
-    color: #725d80;
-    background: #f8f3fa;
-}
-
-.tabel-pendaftaran td {
-    color: #71677b;
-}
-
-.status-pendaftaran {
-    display: inline-block;
-    padding: 6px 11px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: 600;
-}
-
-.status-pending {
-    background: #fff1d9;
-    color: #a87524;
-}
-
-.status-aktif {
-    background: #e3f5e9;
-    color: #398054;
-}
-
-.status-selesai {
-    background: #e5edfa;
-    color: #5473a3;
-}
-
-.status-batal {
-    background: #fbe7e9;
-    color: #b34e5b;
-}
-
-.pendaftaran-footer {
-    margin-top: 20px;
-}
-
-@media (max-width: 600px) {
     .pendaftaran-header {
         align-items: flex-start;
+        flex-direction: column;
     }
 
     .pendaftaran-grid {
         grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .materi-card,
+    .btn-primary,
+    .btn-secondary,
+    .btn-materi,
+    .btn-dashboard,
+    .siswa-sidebar,
+    .siswa-menu-overlay {
+        transition: none !important;
+    }
+}
+
+/* Perbaikan responsivitas halaman siswa */
+@media (max-width: 768px) {
+
+    .jadwal-page,
+    .materi-page,
+    .nilai-page,
+    .pembayaran-page,
+    .profil-page,
+    .pendaftaran-page,
+    .absensi-page {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .table-responsive {
+        max-width: 100%;
+    }
+
+    .form-grid,
+    .profil-grid {
+        min-width: 0;
+    }
+
+    .form-group {
+        min-width: 0;
+    }
+
+    .data-table {
+        white-space: nowrap;
+    }
+
+    .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .form-actions button,
+    .form-actions a {
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .content-box {
+        padding: 14px;
+    }
+
+    .nilai-summary-card,
+    .pembayaran-summary-card {
+        padding: 16px;
+    }
+
+    .pendaftaran-card {
+        padding: 18px;
+    }
+
+    .pendaftaran-deskripsi {
+        min-height: 0;
+    }
+
+    .profil-section-header {
+        align-items: flex-start;
     }
 }

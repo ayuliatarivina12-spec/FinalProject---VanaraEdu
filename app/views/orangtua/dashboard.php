@@ -7,8 +7,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard Orang Tua - VanaraEdu</title>
 
-    <link rel="stylesheet" href="/vanaraedu/public/css/dashboard.css?v=8">
-    <link rel="stylesheet" href="/vanaraedu/public/css/orangtua.css?v=13">
+    <link rel="stylesheet" href="/vanaraedu/public/css/dashboard.css?v=9">
+    <link rel="stylesheet" href="/vanaraedu/public/css/orangtua.css?v=14">
+    <link rel="stylesheet" href="/vanaraedu/public/css/responsive-nav.css?v=1">
+    <script src="/vanaraedu/public/js/responsive-nav.js?v=1" defer></script>
 </head>
 
 <body>

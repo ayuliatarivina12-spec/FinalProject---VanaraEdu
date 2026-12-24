@@ -1007,3 +1007,418 @@
         min-width: 350px;
     }
 }
+
+.dashboard-orangtua-page {
+    width: calc(100% - 250px);
+    max-width: calc(100% - 250px);
+    min-width: 0;
+    margin-left: 250px;
+    padding: 30px;
+    overflow-x: hidden;
+}
+
+.dashboard-orangtua-page > * {
+    max-width: 100%;
+    min-width: 0;
+}
+
+/* Header dashboard */
+.dashboard-orangtua-page .topbar {
+    width: 100%;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.dashboard-orangtua-page .topbar > div:first-child {
+    min-width: 0;
+}
+
+.dashboard-orangtua-page .profile {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+/* Welcome */
+.dashboard-orangtua-page .dashboard-orangtua-welcome {
+    width: 100%;
+    padding: 30px;
+}
+
+/* Kartu menu */
+.dashboard-orangtua-page .dashboard-orangtua-card-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+}
+
+.dashboard-orangtua-page .dashboard-orangtua-card {
+    min-width: 0;
+    min-height: 210px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.dashboard-orangtua-page .dashboard-orangtua-card p {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+/* Ringkasan nilai */
+.dashboard-orangtua-page .dashboard-orangtua-nilai {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 25px;
+    box-sizing: border-box;
+}
+
+.dashboard-orangtua-page .nilai-table-wrapper {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.dashboard-orangtua-page .nilai-dashboard-table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+}
+
+.dashboard-orangtua-page .nilai-dashboard-table th,
+.dashboard-orangtua-page .nilai-dashboard-table td {
+    padding: 13px 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 1100px) {
+    .dashboard-orangtua-page .dashboard-orangtua-card-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-orangtua-page {
+        width: 100%;
+        max-width: 100%;
+        margin-left: 0;
+        padding: 18px;
+    }
+
+    .dashboard-orangtua-page .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .dashboard-orangtua-page .dashboard-orangtua-welcome {
+        padding: 22px;
+    }
+
+    .dashboard-orangtua-page .dashboard-orangtua-card-container {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .dashboard-orangtua-page .dashboard-orangtua-card {
+        min-height: 180px;
+    }
+
+    .dashboard-orangtua-page .dashboard-orangtua-nilai {
+        padding: 18px;
+    }
+
+    .dashboard-orangtua-page .nilai-dashboard-footer {
+        text-align: left;
+    }
+}
+
+/* ==========================================
+   HALAMAN MATERI KURSUS ORANG TUA
+========================================== */
+
+.main-content.materi-orangtua-page {
+    width: calc(100% - 250px);
+    max-width: calc(100% - 250px);
+    min-width: 0;
+    margin-left: 250px;
+    padding: 30px;
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+/* Semua elemen langsung mengikuti lebar konten */
+.main-content.materi-orangtua-page > * {
+    max-width: 100%;
+    min-width: 0;
+}
+
+/* Ringkasan materi dan anak */
+.materi-orangtua-page .materi-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin-bottom: 25px;
+}
+
+/* Panel putih daftar materi */
+.materi-orangtua-page .materi-content-box {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 25px;
+    margin-top: 24px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* Header panel */
+.materi-orangtua-page .materi-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    margin-bottom: 22px;
+}
+
+.materi-orangtua-page .materi-section-header h3 {
+    color: #594568;
+    font-size: 18px;
+    margin: 0 0 6px;
+}
+
+.materi-orangtua-page .materi-section-header p {
+    color: #8a7e91;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* Pembungkus tabel: scroll hanya di area ini */
+.materi-orangtua-page .materi-content-box .table-responsive {
+    display: block;
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    box-sizing: border-box;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 12px;
+}
+
+/* Tabel materi */
+.materi-orangtua-page .materi-data-table {
+    width: 100%;
+    min-width: 950px;
+    max-width: none;
+    table-layout: fixed;
+    border-collapse: collapse;
+    box-sizing: border-box;
+    margin: 0;
+}
+
+/* Header tabel */
+.materi-orangtua-page .materi-data-table thead th {
+    background: #f6f0fa;
+    color: #594568;
+    font-weight: 600;
+    font-size: 13px;
+    padding: 15px 14px;
+    text-align: left;
+    white-space: nowrap;
+    border-bottom: 1px solid #eee8f1;
+}
+
+/* Isi tabel */
+.materi-orangtua-page .materi-data-table tbody td {
+    color: #655b6c;
+    font-size: 13px;
+    padding: 15px 14px;
+    border-bottom: 1px solid #eee8f1;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+}
+
+.materi-orangtua-page .materi-data-table tbody tr:hover {
+    background: #faf7fc;
+}
+
+.materi-orangtua-page .materi-data-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.materi-orangtua-page .materi-data-table td strong {
+    color: #594568;
+}
+
+/* Jenis materi */
+.materi-orangtua-page .materi-jenis {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.materi-orangtua-page .materi-jenis-file {
+    background: #eaf2ff;
+    color: #3563a5;
+}
+
+.materi-orangtua-page .materi-jenis-link {
+    background: #e9f8ef;
+    color: #27834b;
+}
+
+.materi-orangtua-page .materi-jenis-teks {
+    background: #fff3df;
+    color: #a66a16;
+}
+
+.materi-orangtua-page .materi-jenis-lain {
+    background: #f1edf4;
+    color: #695b75;
+}
+
+/* Deskripsi materi */
+.materi-orangtua-page .materi-deskripsi-table {
+    min-width: 150px;
+    max-width: 240px;
+    line-height: 1.6;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+/* Tombol akses materi */
+.materi-orangtua-page .materi-action-button {
+    display: inline-block;
+    padding: 8px 12px;
+    border-radius: 7px;
+    background: #eee6f5;
+    color: #594568;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: 0.2s ease;
+}
+
+.materi-orangtua-page .materi-action-button:hover {
+    background: #dfd1ec;
+}
+
+.materi-orangtua-page .materi-tidak-tersedia {
+    color: #99909f;
+    font-size: 12px;
+    font-style: italic;
+}
+
+/* Detail isi materi */
+.materi-orangtua-page .materi-detail {
+    min-width: 145px;
+}
+
+.materi-orangtua-page .materi-detail summary {
+    cursor: pointer;
+    color: #594568;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 8px 10px;
+    background: #f6f0fa;
+    border-radius: 7px;
+    list-style-position: inside;
+}
+
+.materi-orangtua-page .materi-detail-content {
+    margin-top: 9px;
+    padding: 12px;
+    background: #faf7fc;
+    border: 1px solid #eee8f1;
+    border-radius: 7px;
+    color: #655b6c;
+    font-size: 12px;
+    line-height: 1.7;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    min-width: 180px;
+    max-width: 280px;
+}
+
+/* Data materi kosong */
+.materi-orangtua-page .materi-empty {
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+    padding: 45px 20px;
+}
+
+.materi-orangtua-page .materi-empty-icon {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.materi-orangtua-page .materi-empty h3 {
+    color: #594568;
+    margin-bottom: 8px;
+}
+
+.materi-orangtua-page .materi-empty p {
+    color: #8a7e91;
+    font-size: 13px;
+}
+
+/* Scrollbar tabel */
+.materi-orangtua-page .table-responsive::-webkit-scrollbar {
+    height: 8px;
+}
+
+.materi-orangtua-page .table-responsive::-webkit-scrollbar-track {
+    background: #f1edf7;
+    border-radius: 10px;
+}
+
+.materi-orangtua-page .table-responsive::-webkit-scrollbar-thumb {
+    background: #c7b5e8;
+    border-radius: 10px;
+}
+
+/* Tampilan tablet dan HP */
+@media (max-width: 768px) {
+    .main-content.materi-orangtua-page {
+        width: 100%;
+        max-width: 100%;
+        margin-left: 0;
+        padding: 18px;
+    }
+
+    .materi-orangtua-page .materi-summary {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .materi-orangtua-page .materi-content-box {
+        width: 100%;
+        max-width: 100%;
+        padding: 18px;
+    }
+
+    .materi-orangtua-page .materi-section-header {
+        align-items: flex-start;
+    }
+
+    .materi-orangtua-page .materi-data-table {
+        min-width: 950px;
+    }
+}

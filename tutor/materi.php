@@ -183,8 +183,10 @@ function e($value)
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kelola Materi - VanaraEdu</title>
 
-    <link rel="stylesheet" href="/vanaraedu/public/css/dashboard.css?v=5">
-    <link rel="stylesheet" href="/vanaraedu/public/css/tutor.css?v=7">
+    <link rel="stylesheet" href="/vanaraedu/public/css/dashboard.css?v=6">
+    <link rel="stylesheet" href="/vanaraedu/public/css/tutor.css?v=11">
+    <link rel="stylesheet" href="/vanaraedu/public/css/responsive-nav.css?v=2">
+    <script src="/vanaraedu/public/js/responsive-nav.js?v=1" defer></script>
 </head>
 
 <body>
@@ -334,7 +336,7 @@ function e($value)
             <h3>Daftar Materi Kursus</h3>
             <p>Daftar materi yang telah ditambahkan ke kursus yang kamu ajar.</p>
 
-            <div class="table-responsive">
+            <div class="tutor-table-wraper">
                 <table class="tabel-materi">
 
                     <thead>

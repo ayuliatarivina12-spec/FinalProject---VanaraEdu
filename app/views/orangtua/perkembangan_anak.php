@@ -9,6 +9,8 @@
 
     <link rel="stylesheet" href="/vanaraedu/public/css/dashboard.css?v=8">
     <link rel="stylesheet" href="/vanaraedu/public/css/orangtua.css?v=19">
+    <link rel="stylesheet" href="/vanaraedu/public/css/responsive-nav.css?v=1">
+    <script src="/vanaraedu/public/js/responsive-nav.js?v=1" defer></script>
 </head>
 
 <body>

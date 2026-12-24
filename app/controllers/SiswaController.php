@@ -219,4 +219,18 @@ public function getJadwalTerdekat($id_user)
         (int) $profil['id_siswa']
     );
 }
+
+public function getRiwayatAbsensi($id_user)
+{
+    $profil = $this->getProfil($id_user);
+
+    if (!$profil) {
+        return [];
+    }
+
+    return $this->siswa->getRiwayatAbsensi(
+        (int) $profil['id_siswa']
+    );
+}
+
 }

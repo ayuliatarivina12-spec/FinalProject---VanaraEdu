@@ -91,4 +91,18 @@ public function getAbsensiSemuaAnak($id_user)
         (int) $profil['id_orangtua']
     );
 }
+
+
+public function getJadwalSemuaAnak($id_user)
+{
+    $daftarAnak = $this->getDaftarAnak($id_user);
+
+    if (empty($daftarAnak)) {
+        return [];
+    }
+
+    $idAnak = array_column($daftarAnak, 'id_siswa');
+
+    return $this->orangtua->getJadwalAnak($idAnak);
+}
 }

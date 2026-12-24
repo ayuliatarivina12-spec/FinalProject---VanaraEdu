@@ -299,3 +299,89 @@ body {
 .dashboard-card .btn-dashboard:visited {
     color: #ffffff;
 }
+
+/* Area utama */
+.main-content.jadwal-orangtua-page {
+    width: calc(100% - 250px);
+    min-width: 0;
+    margin-left: 250px;
+    padding: 30px;
+}
+
+/* Kotak tabel */
+.main-content.jadwal-orangtua-page .jadwal-content-box {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    padding: 30px !important;
+    margin-bottom: 30px;
+    overflow: hidden;
+}
+
+/* Pembungkus tabel */
+.main-content.jadwal-orangtua-page .table-responsive {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto !important;
+    overflow-y: hidden;
+    margin-top: 25px;
+    padding-bottom: 12px;
+}
+
+/* Tabel */
+.main-content.jadwal-orangtua-page table.data-table {
+    width: 100%;
+    min-width: 1150px;
+    border-collapse: separate !important;
+    border-spacing: 0;
+    table-layout: auto;
+}
+
+/* Judul kolom */
+.main-content.jadwal-orangtua-page table.data-table thead th {
+    padding: 20px 25px !important;
+    text-align: left;
+    white-space: nowrap;
+    font-size: 14px;
+    line-height: 1.5;
+    background: #f3eafa;
+    color: #795488;
+}
+
+/* Isi kolom */
+.main-content.jadwal-orangtua-page table.data-table tbody td {
+    padding: 22px 25px !important;
+    text-align: left;
+    vertical-align: middle;
+    white-space: nowrap;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Jarak antarbaris */
+.main-content.jadwal-orangtua-page table.data-table tbody tr td {
+    border-bottom: 1px solid #eee8f3;
+}
+
+/* Efek hover */
+.main-content.jadwal-orangtua-page table.data-table tbody tr:hover {
+    background: #faf7fd;
+}
+
+/* Tampilan laptop kecil dan tablet */
+@media (max-width: 768px) {
+    .main-content.jadwal-orangtua-page {
+        width: 100%;
+        margin-left: 0;
+        padding: 18px;
+    }
+
+    .main-content.jadwal-orangtua-page .jadwal-content-box {
+        padding: 18px !important;
+    }
+
+    .main-content.jadwal-orangtua-page table.data-table {
+        min-width: 1100px;
+    }
+}

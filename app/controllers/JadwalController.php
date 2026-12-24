@@ -31,6 +31,12 @@ class JadwalController
     // Mengambil satu jadwal berdasarkan ID
     public function getJadwalById($id_jadwal)
     {
+        $id_jadwal = (int) $id_jadwal;
+
+        if ($id_jadwal <= 0) {
+            return null;
+        }
+
         return $this->jadwal->getById($id_jadwal);
     }
 
@@ -38,7 +44,10 @@ class JadwalController
     private function pilihanTersedia($daftar, $id, $kolom)
     {
         foreach ($daftar as $item) {
-            if ((int) $item[$kolom] === (int) $id) {
+            if (
+                isset($item[$kolom]) &&
+                (int) $item[$kolom] === (int) $id
+            ) {
                 return true;
             }
         }
@@ -46,12 +55,44 @@ class JadwalController
         return false;
     }
 
+    // Memeriksa apakah kelas termasuk kursus yang dipilih
+    private function kelasSesuaiKursus(
+        $daftarKelas,
+        $id_kelas,
+        $id_kursus
+    ) {
+        foreach ($daftarKelas as $kelas) {
+            if (
+                (int) $kelas['id_kelas'] === (int) $id_kelas &&
+                (int) $kelas['id_kursus'] === (int) $id_kursus
+            ) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    // Memvalidasi format jam
+    private function waktuValid($waktu)
+    {
+        if (
+            !is_string($waktu) ||
+            !preg_match('/^(?:[01]\d|2[0-3]):[0-5]\d$/', $waktu)
+        ) {
+            return false;
+        }
+
+        $waktuObj = DateTime::createFromFormat('!H:i', $waktu);
+
+        return $waktuObj &&
+            $waktuObj->format('H:i') === $waktu;
+    }
+
     // Menambah atau mengubah jadwal
     public function simpanJadwal($data)
     {
-        $id_jadwal = isset($data['id_jadwal'])
-            ? (int) $data['id_jadwal']
-            : 0;
+        $id_jadwal = (int) ($data['id_jadwal'] ?? 0);
 
         $id_tutor = (int) ($data['id_tutor'] ?? 0);
         $id_kursus = (int) ($data['id_kursus'] ?? 0);
@@ -61,6 +102,14 @@ class JadwalController
         $jam_mulai = trim($data['jam_mulai'] ?? '');
         $jam_selesai = trim($data['jam_selesai'] ?? '');
         $status = trim($data['status'] ?? 'Terjadwal');
+
+        // Validasi ID jadwal
+        if ($id_jadwal < 0) {
+            return [
+                'success' => false,
+                'message' => 'ID jadwal tidak valid.'
+            ];
+        }
 
         // Validasi data wajib
         if (
@@ -90,20 +139,34 @@ class JadwalController
             ];
         }
 
-        // Validasi waktu
+        // Validasi tanggal tidak boleh lampau
+        $tanggalHariIni = new DateTime('today');
+
+        if ($tanggalObj < $tanggalHariIni) {
+            return [
+                'success' => false,
+                'message' => 'Tanggal jadwal tidak boleh kurang dari tanggal hari ini.'
+            ];
+        }
+
+        // Validasi format dan urutan waktu
         if (
-            !preg_match('/^\d{2}:\d{2}$/', $jam_mulai) ||
-            !preg_match('/^\d{2}:\d{2}$/', $jam_selesai) ||
+            !$this->waktuValid($jam_mulai) ||
+            !$this->waktuValid($jam_selesai) ||
             $jam_mulai >= $jam_selesai
         ) {
             return [
                 'success' => false,
-                'message' => 'Jam selesai harus lebih besar dari jam mulai.'
+                'message' => 'Jam tidak valid. Jam selesai harus lebih besar dari jam mulai.'
             ];
         }
 
         // Validasi status
-        $statusValid = ['Terjadwal', 'Selesai', 'Dibatalkan'];
+        $statusValid = [
+            'Terjadwal',
+            'Selesai',
+            'Dibatalkan'
+        ];
 
         if (!in_array($status, $statusValid, true)) {
             return [
@@ -112,20 +175,39 @@ class JadwalController
             ];
         }
 
-        // Memastikan tutor, kursus, dan kelas tersedia
+        // Mengambil data pilihan dari database
         $dataForm = $this->getDataForm();
 
+        // Memastikan tutor tersedia
         if (
             !$this->pilihanTersedia(
                 $dataForm['tutor'],
                 $id_tutor,
                 'id_tutor'
-            ) ||
+            )
+        ) {
+            return [
+                'success' => false,
+                'message' => 'Tutor tidak ditemukan atau tidak tersedia.'
+            ];
+        }
+
+        // Memastikan kursus tersedia
+        if (
             !$this->pilihanTersedia(
                 $dataForm['kursus'],
                 $id_kursus,
                 'id_kursus'
-            ) ||
+            )
+        ) {
+            return [
+                'success' => false,
+                'message' => 'Kursus tidak ditemukan atau tidak aktif.'
+            ];
+        }
+
+        // Memastikan kelas tersedia
+        if (
             !$this->pilihanTersedia(
                 $dataForm['kelas'],
                 $id_kelas,
@@ -134,7 +216,21 @@ class JadwalController
         ) {
             return [
                 'success' => false,
-                'message' => 'Tutor, kursus, atau kelas tidak ditemukan.'
+                'message' => 'Kelas tidak ditemukan atau tidak aktif.'
+            ];
+        }
+
+        // Memastikan kelas sesuai dengan kursus
+        if (
+            !$this->kelasSesuaiKursus(
+                $dataForm['kelas'],
+                $id_kelas,
+                $id_kursus
+            )
+        ) {
+            return [
+                'success' => false,
+                'message' => 'Kelas yang dipilih tidak sesuai dengan kursus.'
             ];
         }
 
@@ -155,6 +251,7 @@ class JadwalController
             ];
         }
 
+        // Menyiapkan data jadwal
         $dataJadwal = [
             'id_tutor' => $id_tutor,
             'id_kursus' => $id_kursus,
@@ -167,6 +264,7 @@ class JadwalController
 
         // Jika ID tersedia, lakukan update
         if ($id_jadwal > 0) {
+
             if (!$this->jadwal->getById($id_jadwal)) {
                 return [
                     'success' => false,
@@ -226,25 +324,28 @@ class JadwalController
                 : 'Jadwal gagal dihapus.'
         ];
     }
+
+    // Mengambil jadwal berdasarkan akun tutor
     public function getJadwalTutor($id_user)
-{
-    $id_user = (int) $id_user;
+    {
+        $id_user = (int) $id_user;
 
-    if ($id_user <= 0) {
-        return [];
+        if ($id_user <= 0) {
+            return [];
+        }
+
+        return $this->jadwal->getByTutorUserId($id_user);
     }
 
-    return $this->jadwal->getByTutorUserId($id_user);
-}
+    // Mengambil jadwal berdasarkan siswa
+    public function getJadwalSiswa($id_siswa)
+    {
+        $id_siswa = (int) $id_siswa;
 
-public function getJadwalSiswa($id_siswa)
-{
-    $id_siswa = (int) $id_siswa;
+        if ($id_siswa <= 0) {
+            return [];
+        }
 
-    if ($id_siswa <= 0) {
-        return [];
+        return $this->jadwal->getBySiswaId($id_siswa);
     }
-
-    return $this->jadwal->getBySiswaId($id_siswa);
-}
 }

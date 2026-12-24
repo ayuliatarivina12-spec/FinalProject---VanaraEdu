@@ -1,3 +1,4 @@
+
 <?php
 
 class Pembayaran
@@ -10,7 +11,7 @@ class Pembayaran
         $this->conn = $db;
     }
 
-    // Mengambil seluruh pembayaran
+    /* Mengambil seluruh pembayaran */
     public function getAll()
     {
         $query = "SELECT
@@ -42,7 +43,7 @@ class Pembayaran
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    // Mengambil pembayaran berdasarkan ID
+    /* Mengambil pembayaran berdasarkan ID */
     public function getById($id_pembayaran)
     {
         $query = "SELECT
@@ -71,7 +72,7 @@ class Pembayaran
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
-    // Mengambil pembayaran milik siswa
+    /* Mengambil pembayaran milik siswa */
     public function getBySiswa($id_siswa)
     {
         $query = "
@@ -106,7 +107,7 @@ class Pembayaran
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    // Menyimpan bukti transfer milik siswa
+    /* Menyimpan bukti transfer milik siswa */
     public function uploadBukti($id_pembayaran, $id_siswa, $nama_file)
     {
         $query = "
@@ -135,22 +136,27 @@ class Pembayaran
         return $stmt->rowCount() > 0;
     }
 
-    // Menyetujui pembayaran siswa
+    /* Menyetujui pembayaran siswa */
     public function verifikasiPembayaran($id_pembayaran)
     {
         try {
             $this->conn->beginTransaction();
 
-            // Periksa pembayaran dan kunci baris selama transaksi
+            /* Periksa pembayaran dan kunci baris selama transaksi */
             $query = "
-                SELECT id_pendaftaran, bukti_pembayaran, status_pembayaran
+                SELECT
+                    id_pendaftaran,
+                    bukti_pembayaran,
+                    status_pembayaran
                 FROM {$this->table}
                 WHERE id_pembayaran = :id
                 FOR UPDATE
             ";
 
             $stmt = $this->conn->prepare($query);
-            $stmt->execute([':id' => $id_pembayaran]);
+            $stmt->execute([
+                ':id' => $id_pembayaran
+            ]);
 
             $data = $stmt->fetch(PDO::FETCH_ASSOC);
 
@@ -163,7 +169,7 @@ class Pembayaran
                 return false;
             }
 
-            // Ubah status pembayaran menjadi Lunas
+            /* Ubah status pembayaran menjadi Lunas */
             $query = "
                 UPDATE {$this->table}
                 SET
@@ -175,14 +181,17 @@ class Pembayaran
             ";
 
             $stmt = $this->conn->prepare($query);
-            $stmt->execute([':id' => $id_pembayaran]);
+
+            $stmt->execute([
+                ':id' => $id_pembayaran
+            ]);
 
             if ($stmt->rowCount() !== 1) {
                 $this->conn->rollBack();
                 return false;
             }
 
-            // Aktifkan pendaftaran siswa
+            /* Aktifkan pendaftaran siswa */
             $query = "
                 UPDATE pendaftaran
                 SET status_pendaftaran = 'Aktif'
@@ -191,26 +200,37 @@ class Pembayaran
             ";
 
             $stmt = $this->conn->prepare($query);
+
             $stmt->execute([
                 ':id_pendaftaran' => $data['id_pendaftaran']
             ]);
 
+            /* Pastikan pendaftaran berhasil diaktifkan */
+            if ($stmt->rowCount() !== 1) {
+                $this->conn->rollBack();
+                return false;
+            }
+
+            /* Simpan seluruh perubahan */
             $this->conn->commit();
 
             return true;
 
         } catch (PDOException $e) {
+
             if ($this->conn->inTransaction()) {
                 $this->conn->rollBack();
             }
 
-            error_log("Gagal memverifikasi pembayaran: " . $e->getMessage());
+            error_log(
+                "Gagal memverifikasi pembayaran: " . $e->getMessage()
+            );
 
             return false;
         }
     }
 
-    // Menolak pembayaran siswa
+    /* Menolak pembayaran siswa */
     public function tolakPembayaran($id_pembayaran, $catatan)
     {
         try {
@@ -236,13 +256,16 @@ class Pembayaran
             return $stmt->rowCount() === 1;
 
         } catch (PDOException $e) {
-            error_log("Gagal menolak pembayaran: " . $e->getMessage());
+
+            error_log(
+                "Gagal menolak pembayaran: " . $e->getMessage()
+            );
 
             return false;
         }
     }
-    
-    // Mengambil statistik pembayaran
+
+    /* Mengambil statistik pembayaran */
     public function getStatistik()
     {
         $query = "SELECT

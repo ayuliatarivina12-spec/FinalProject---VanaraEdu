@@ -31,7 +31,10 @@ $hasil = null;
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $token = $_POST['csrf_token'] ?? '';
 
-    if (!is_string($token) || !hash_equals($_SESSION['csrf_token'], $token)) {
+    if (
+        !is_string($token) ||
+        !hash_equals($_SESSION['csrf_token'], $token)
+    ) {
         http_response_code(403);
         exit('Permintaan tidak valid. Silakan muat ulang halaman.');
     }
@@ -91,15 +94,19 @@ function e($value)
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Data Tutor - VanaraEdu</title>
 
     <link rel="stylesheet" href="/vanaraedu/public/css/dashboard.css">
     <link rel="stylesheet" href="/vanaraedu/public/css/admin.css">
+    <link rel="stylesheet" href="/vanaraedu/public/css/responsive-nav.css?v=1">
+
+    <script src="/vanaraedu/public/js/responsive-nav.js?v=1" defer></script>
 </head>
 
 <body>
 
-    <aside class="sidebar">
+    <aside class="sidebar" id="adminSidebar">
 
         <div class="brand">
             VanaraEdu
@@ -151,7 +158,7 @@ function e($value)
 
             <div>
                 <h2>Data Tutor</h2>
-                <p>Pengelolaan informasi tutor VanaraEdu</p>
+                <p>Pengelolaan informasi tutor VanaraEdu.</p>
             </div>
 
             <div class="profile">
@@ -160,204 +167,249 @@ function e($value)
 
         </header>
 
-        <section class="jadwal-page">
+        <section class="tutor-page">
 
             <?php if ($pesan): ?>
-                <div class="alert">
+                <div class="alert-tutor">
                     <?= e($pesan) ?>
                 </div>
             <?php endif; ?>
 
-            <div class="content-box">
+            <!-- FORM DATA TUTOR -->
+            <div class="tutor-page-heading">
+                <div>
+                    <h3>
+                        <?= $dataEdit ? 'Edit Data Tutor' : 'Tambah Data Tutor' ?>
+                    </h3>
 
-                <h3><?= $dataEdit ? 'Edit Data Tutor' : 'Tambah Data Tutor' ?></h3>
-
-                <form method="POST" action="tutor.php">
-
-                    <input type="hidden" name="csrf_token" value="<?= e($_SESSION['csrf_token']) ?>">
-
-                    <input
-                        type="hidden"
-                        name="aksi"
-                        value="<?= $dataEdit ? 'edit' : 'tambah' ?>"
-                    >
-
-                    <?php if ($dataEdit): ?>
-                        <input
-                            type="hidden"
-                            name="id_tutor"
-                            value="<?= e($dataEdit['id_tutor']) ?>"
-                        >
-                    <?php endif; ?>
-
-                    <div class="form-grid">
-
-                        <?php if (!$dataEdit): ?>
-                            <div class="form-group">
-                                <label>ID User</label>
-                                <input
-                                    type="number"
-                                    name="id_user"
-                                    min="1"
-                                    placeholder="Masukkan ID akun user"
-                                    required
-                                >
-                            </div>
-                        <?php endif; ?>
-
-                        <div class="form-group">
-                            <label>Nama Lengkap Tutor</label>
-                            <input
-                                type="text"
-                                name="nama_lengkap"
-                                value="<?= e($dataEdit['nama_lengkap'] ?? '') ?>"
-                                placeholder="Masukkan nama lengkap tutor"
-                                required
-                            >
-                        </div>
-
-                        <div class="form-group">
-                            <label>Nomor Telepon</label>
-                            <input
-                                type="text"
-                                name="no_telepon"
-                                value="<?= e($dataEdit['no_telepon'] ?? '') ?>"
-                                placeholder="Masukkan nomor telepon"
-                                required
-                            >
-                        </div>
-
-                        <div class="form-group">
-                            <label>Keahlian</label>
-                            <input
-                                type="text"
-                                name="keahlian"
-                                value="<?= e($dataEdit['keahlian'] ?? '') ?>"
-                                placeholder="Contoh: Matematika"
-                                required
-                            >
-                        </div>
-
-                    </div>
-
-                    <div class="form-actions">
-
-                        <button type="submit" class="btn-primary">
-                            <?= $dataEdit ? 'Simpan Perubahan' : 'Tambah Tutor' ?>
-                        </button>
-
-                        <?php if ($dataEdit): ?>
-                            <a href="tutor.php" class="btn-secondary">
-                                Batal
-                            </a>
-                        <?php endif; ?>
-
-                    </div>
-
-                </form>
-
+                    <p>
+                        <?= $dataEdit
+                            ? 'Perbarui informasi tutor yang dipilih.'
+                            : 'Masukkan informasi akun dan data tutor baru.' ?>
+                    </p>
+                </div>
             </div>
 
-            <div class="content-box">
+            <form
+                method="POST"
+                action="tutor.php"
+                class="form-tutor"
+            >
 
-                <h3>Daftar Tutor</h3>
+                <input
+                    type="hidden"
+                    name="csrf_token"
+                    value="<?= e($_SESSION['csrf_token']) ?>"
+                >
 
-                <div class="table-responsive">
+                <input
+                    type="hidden"
+                    name="aksi"
+                    value="<?= $dataEdit ? 'edit' : 'tambah' ?>"
+                >
 
-                    <table class="data-table">
+                <?php if ($dataEdit): ?>
+                    <input
+                        type="hidden"
+                        name="id_tutor"
+                        value="<?= (int) $dataEdit['id_tutor'] ?>"
+                    >
+                <?php endif; ?>
 
-                        <thead>
-                            <tr>
-                                <th>No</th>
-                                <th>Nama Tutor</th>
-                                <th>Username</th>
-                                <th>Email</th>
-                                <th>No. Telepon</th>
-                                <th>Keahlian</th>
-                                <th>Status</th>
-                                <th>Aksi</th>
-                            </tr>
-                        </thead>
+                <?php if (!$dataEdit): ?>
+                    <div class="form-group-tutor">
+                        <label for="id_user">ID User</label>
 
-                        <tbody>
+                        <input
+                            type="number"
+                            id="id_user"
+                            name="id_user"
+                            min="1"
+                            placeholder="Masukkan ID akun user"
+                            required
+                        >
+                    </div>
+                <?php endif; ?>
 
-                            <?php if (!empty($daftarTutor)): ?>
+                <div class="form-group-tutor">
+                    <label for="nama_lengkap">Nama Lengkap Tutor</label>
 
-                                <?php $no = 1; ?>
+                    <input
+                        type="text"
+                        id="nama_lengkap"
+                        name="nama_lengkap"
+                        value="<?= e($dataEdit['nama_lengkap'] ?? '') ?>"
+                        placeholder="Masukkan nama lengkap tutor"
+                        required
+                    >
+                </div>
 
-                                <?php foreach ($daftarTutor as $tutor): ?>
+                <div class="form-group-tutor">
+                    <label for="no_telepon">Nomor Telepon</label>
 
-                                    <tr>
-                                        <td><?= $no++ ?></td>
-                                        <td><?= e($tutor['nama_lengkap']) ?></td>
-                                        <td><?= e($tutor['username']) ?></td>
-                                        <td><?= e($tutor['email']) ?></td>
-                                        <td><?= e($tutor['no_telepon']) ?></td>
-                                        <td><?= e($tutor['keahlian']) ?></td>
-                                        <td>
-                                            <span class="status-jadwal">
-                                                <?= e($tutor['status']) ?>
-                                            </span>
-                                        </td>
-                                        <td>
-                                            <div class="action-buttons">
+                    <input
+                        type="text"
+                        id="no_telepon"
+                        name="no_telepon"
+                        value="<?= e($dataEdit['no_telepon'] ?? '') ?>"
+                        placeholder="Masukkan nomor telepon"
+                        required
+                    >
+                </div>
 
-                                                <a
-                                                    href="tutor.php?edit=<?= e($tutor['id_tutor']) ?>"
-                                                    class="btn-edit"
-                                                >
-                                                    Edit
-                                                </a>
+                <div class="form-group-tutor">
+                    <label for="keahlian">Keahlian</label>
 
-                                                <form
-                                                    method="POST"
-                                                    action="tutor.php"
-                                                    onsubmit="return confirm('Yakin ingin menghapus data tutor ini?')"
-                                                >
-                                                    <input
-                                                        type="hidden"
-                                                        name="csrf_token"
-                                                        value="<?= e($_SESSION['csrf_token']) ?>"
-                                                    >
+                    <input
+                        type="text"
+                        id="keahlian"
+                        name="keahlian"
+                        value="<?= e($dataEdit['keahlian'] ?? '') ?>"
+                        placeholder="Contoh: Matematika"
+                        required
+                    >
+                </div>
 
-                                                    <input
-                                                        type="hidden"
-                                                        name="aksi"
-                                                        value="hapus"
-                                                    >
+                <div class="form-actions-tutor">
 
-                                                    <input
-                                                        type="hidden"
-                                                        name="id_tutor"
-                                                        value="<?= e($tutor['id_tutor']) ?>"
-                                                    >
+                    <button type="submit" class="btn-simpan-tutor">
+                        <?= $dataEdit ? 'Simpan Perubahan' : 'Tambah Tutor' ?>
+                    </button>
 
-                                                    <button type="submit" class="btn-delete">
-                                                        Hapus
-                                                    </button>
-                                                </form>
+                    <?php if ($dataEdit): ?>
+                        <a href="tutor.php" class="btn-batal-tutor">
+                            Batal
+                        </a>
+                    <?php endif; ?>
 
-                                            </div>
-                                        </td>
-                                    </tr>
+                </div>
 
-                                <?php endforeach; ?>
+            </form>
 
-                            <?php else: ?>
+            <!-- TABEL DATA TUTOR -->
+            <div class="tutor-page-heading tutor-table-heading">
+                <div>
+                    <h3>Daftar Tutor</h3>
+                    <p>Informasi seluruh tutor yang terdaftar di VanaraEdu.</p>
+                </div>
+            </div>
+
+            <div class="tutor-table-wrapper">
+
+                <table class="tutor-table">
+
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Nama Tutor</th>
+                            <th>Username</th>
+                            <th>Email</th>
+                            <th>No. Telepon</th>
+                            <th>Keahlian</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <?php if (!empty($daftarTutor)): ?>
+
+                            <?php $no = 1; ?>
+
+                            <?php foreach ($daftarTutor as $tutor): ?>
 
                                 <tr>
-                                    <td colspan="8" class="empty-data">
-                                        Belum ada data tutor.
+                                    <td><?= $no++ ?></td>
+
+                                    <td>
+                                        <?= e($tutor['nama_lengkap']) ?>
+                                    </td>
+
+                                    <td>
+                                        <?= e($tutor['username']) ?>
+                                    </td>
+
+                                    <td>
+                                        <?= e($tutor['email']) ?>
+                                    </td>
+
+                                    <td>
+                                        <?= e($tutor['no_telepon']) ?>
+                                    </td>
+
+                                    <td>
+                                        <?= e($tutor['keahlian']) ?>
+                                    </td>
+
+                                    <td>
+                                        <span class="status-tutor">
+                                            <?= e($tutor['status']) ?>
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <div class="aksi-tutor">
+
+                                            <a
+                                                href="tutor.php?edit=<?= (int) $tutor['id_tutor'] ?>"
+                                                class="btn-edit-tutor"
+                                            >
+                                                Edit
+                                            </a>
+
+                                            <form
+                                                method="POST"
+                                                action="tutor.php"
+                                                onsubmit="return confirm('Yakin ingin menghapus data tutor ini?')"
+                                            >
+
+                                                <input
+                                                    type="hidden"
+                                                    name="csrf_token"
+                                                    value="<?= e($_SESSION['csrf_token']) ?>"
+                                                >
+
+                                                <input
+                                                    type="hidden"
+                                                    name="aksi"
+                                                    value="hapus"
+                                                >
+
+                                                <input
+                                                    type="hidden"
+                                                    name="id_tutor"
+                                                    value="<?= (int) $tutor['id_tutor'] ?>"
+                                                >
+
+                                                <button
+                                                    type="submit"
+                                                    class="btn-hapus-tutor"
+                                                >
+                                                    Hapus
+                                                </button>
+
+                                            </form>
+
+                                        </div>
                                     </td>
                                 </tr>
 
-                            <?php endif; ?>
+                            <?php endforeach; ?>
 
-                        </tbody>
+                        <?php else: ?>
 
-                    </table>
+                            <tr>
+                                <td colspan="8" class="empty-tutor">
+                                    Belum ada data tutor.
+                                </td>
+                            </tr>
 
-                </div>
+                        <?php endif; ?>
+
+                    </tbody>
+
+                </table>
 
             </div>
 

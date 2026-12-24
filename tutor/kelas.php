@@ -45,6 +45,8 @@ function e($value)
     <link rel="stylesheet" href="/vanaraedu/public/css/dashboard.css?v=5">
     <link rel="stylesheet" href="/vanaraedu/public/css/tutor.css?v=5">
 
+    <link rel="stylesheet" href="/vanaraedu/public/css/responsive-nav.css?v=1">
+    <script src="/vanaraedu/public/js/responsive-nav.js?v=1" defer></script>
 </head>
 
 <body>

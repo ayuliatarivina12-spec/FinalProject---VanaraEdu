@@ -558,3 +558,290 @@
 .form-aksi-absensi {
     display: inline;
 }
+
+/* Responsif halaman materi tutor */
+.materi-page {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    margin-bottom: 25px;
+}
+
+/* FORM TAMBAH MATERI */
+.materi-page .form-materi {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.materi-page .form-materi input,
+.materi-page .form-materi select,
+.materi-page .form-materi textarea {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+/* BUBBLE PUTIH DAFTAR MATERI */
+.materi-page .tutor-table-wrapper {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin-top: 20px;
+    padding: 14px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-sizing: border-box;
+    overflow-x: auto;
+    overflow-y: visible;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* TABEL LAPTOP */
+.materi-page .tabel-materi {
+    width: 100%;
+    min-width: 950px;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: auto;
+    background: #ffffff;
+}
+
+.materi-page .tabel-materi th,
+.materi-page .tabel-materi td {
+    padding: 13px 12px;
+    border-bottom: 1px solid #eee7f2;
+    text-align: left;
+    vertical-align: middle;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.materi-page .tabel-materi th {
+    background: #f0e5f5;
+    color: #795488;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.materi-page .tabel-materi td {
+    color: #62566c;
+}
+
+.materi-page .tabel-materi tbody tr:hover {
+    background: #faf7fc;
+}
+
+.materi-page .tabel-materi th:last-child,
+.materi-page .tabel-materi td:last-child {
+    min-width: 300px;
+    white-space: nowrap;
+    text-align: left;
+}
+
+/* TOMBOL AKSI LAPTOP */
+.materi-page .aksi-materi {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.materi-page .aksi-materi form {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+}
+
+.materi-page .aksi-materi .btn-edit,
+.materi-page .aksi-materi .btn-hapus-materi,
+.materi-page .aksi-materi .btn-aktif-materi,
+.materi-page .aksi-materi .btn-nonaktif-materi {
+    display: inline-flex;
+    flex: 0 0 85px;
+    width: 85px;
+    height: 35px;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 0;
+    font-size: 11px;
+}
+
+/* tampilan tablet dan hp */
+@media (max-width: 768px) {
+
+    main.main-content {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        margin-left: 0;
+        padding: 14px;
+        box-sizing: border-box;
+    }
+
+    /* BUBBLE UTAMA */
+    .materi-page {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        padding: 16px !important;
+        margin: 0 0 18px;
+        box-sizing: border-box;
+        overflow: visible;
+    }
+
+    .materi-page h3 {
+        font-size: 17px;
+    }
+
+    .materi-page > p {
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    /* BUBBLE PUTIH MEMBUNGKUS SELURUH TABEL */
+    .materi-page .tutor-table-wrapper {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        margin-top: 15px;
+        padding: 8px;
+        background: #ffffff;
+        border-radius: 12px;
+        box-sizing: border-box;
+        overflow: hidden;
+    }
+
+    /* TABEL BERUBAH MENJADI KARTU */
+    .materi-page .tabel-materi,
+    .materi-page .tabel-materi tbody {
+        display: block;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .materi-page .tabel-materi thead {
+        display: none;
+    }
+
+    .materi-page .tabel-materi tbody tr {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        margin: 0 0 10px;
+        padding: 10px 12px;
+        background: #ffffff;
+        border: 1px solid #eee7f2;
+        border-radius: 10px;
+        box-sizing: border-box;
+    }
+
+    .materi-page .tabel-materi tbody tr:last-child {
+        margin-bottom: 0;
+    }
+
+    .materi-page .tabel-materi td {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 8px;
+        width: 100%;
+        min-width: 0 !important;
+        padding: 9px 0;
+        border-bottom: 1px solid #f1edf3;
+        text-align: right;
+        white-space: normal !important;
+        overflow-wrap: anywhere;
+        box-sizing: border-box;
+        font-size: 12px;
+    }
+
+    .materi-page .tabel-materi td:last-child {
+        display: block;
+        min-width: 0 !important;
+        padding-top: 12px;
+        border-bottom: none;
+        white-space: normal !important;
+    }
+
+    /* LABEL KOLOM */
+    .materi-page .tabel-materi td:nth-child(1)::before {
+        content: "No.";
+    }
+
+    .materi-page .tabel-materi td:nth-child(2)::before {
+        content: "Nama Kursus";
+    }
+
+    .materi-page .tabel-materi td:nth-child(3)::before {
+        content: "Judul Materi";
+    }
+
+    .materi-page .tabel-materi td:nth-child(4)::before {
+        content: "Jenis Materi";
+    }
+
+    .materi-page .tabel-materi td:nth-child(5)::before {
+        content: "Tanggal Upload";
+    }
+
+    .materi-page .tabel-materi td:nth-child(6)::before {
+        content: "Status";
+    }
+
+    .materi-page .tabel-materi td::before {
+        flex: 0 0 95px;
+        color: #795488;
+        font-weight: 600;
+        text-align: left;
+    }
+
+    /* LABEL AKSI */
+    .materi-page .tabel-materi td:last-child::before {
+        display: block;
+        margin-bottom: 9px;
+        content: "Aksi";
+    }
+
+    /* TOMBOL AKSI HP */
+    .materi-page .aksi-materi {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 7px;
+        width: 100%;
+        white-space: normal;
+    }
+
+    .materi-page .aksi-materi form {
+        display: flex;
+        flex: 1 1 75px;
+        min-width: 0;
+        margin: 0;
+    }
+
+    .materi-page .aksi-materi .btn-edit,
+    .materi-page .aksi-materi .btn-hapus-materi,
+    .materi-page .aksi-materi .btn-aktif-materi,
+    .materi-page .aksi-materi .btn-nonaktif-materi {
+        width: 100%;
+        min-width: 0;
+        height: 34px;
+        flex: 1 1 75px;
+        padding: 0 5px;
+        font-size: 10px;
+        white-space: normal;
+    }
+}

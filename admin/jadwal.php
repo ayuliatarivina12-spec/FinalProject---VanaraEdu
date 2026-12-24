@@ -32,6 +32,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (
         !is_string($token) ||
+        !isset($_SESSION['csrf_token']) ||
+        !is_string($_SESSION['csrf_token']) ||
         !hash_equals($_SESSION['csrf_token'], $token)
     ) {
         http_response_code(403);
