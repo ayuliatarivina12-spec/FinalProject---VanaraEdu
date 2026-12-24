@@ -1553,3 +1553,63 @@
         width: 40%;
     }
 }
+
+/* aksi kelola pengguna */
+.aksi-pengguna {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-width: 150px;
+}
+
+.form-status-pengguna {
+    margin: 0;
+    padding: 0;
+}
+
+/* Samakan tombol Edit dan Status dengan Simpan Pengguna */
+.aksi-pengguna .btn-simpan-pengguna {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: auto;
+    min-height: 38px;
+    padding: 11px 22px;
+    margin: 0;
+    border: none;
+    border-radius: 9px;
+    background: #b982c9;
+    color: #ffffff !important;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none !important;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.aksi-pengguna .btn-simpan-pengguna:hover {
+    background: #a66eb8;
+    color: #ffffff !important;
+}
+
+.teks-akun-sendiri {
+    color: #888;
+    font-size: 11px;
+}
+
+@media (max-width: 768px) {
+    .aksi-pengguna {
+        min-width: 110px;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .aksi-pengguna .btn-simpan-pengguna {
+        width: 100%;
+        text-align: center;
+    }
+}
