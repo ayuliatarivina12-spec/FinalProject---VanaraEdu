@@ -46,10 +46,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <div class="auth-container">
 
         <div class="auth-brand">
-            <img src="/vanaraedu/public/images/logo-vanaraedu.png"
+            <img
+                src="/vanaraedu/public/images/logo-vanaraedu.png"
                 alt="Logo VanaraEdu"
-                class="auth-logo">
-
+                class="auth-logo"
+                style="width: 120px; height: 120px; border-radius: 50%; object-fit: contain; background: white;"
+            >
             <h1>VanaraEdu</h1>
 
             <p>
