@@ -178,13 +178,11 @@ if (!function_exists('urlMateri')) {
 
                                     <?php elseif ($materi['jenis_materi'] === 'File'): ?>
 
-                                        <?php $fileUrl = urlMateri($materi['file_materi'] ?? ''); ?>
+                                        <?php $idMateri = (int) ($materi['id_materi'] ?? 0); ?>
 
-                                        <?php if ($fileUrl !== ''): ?>
+                                        <?php if ($idMateri > 0 && !empty($materi['file_materi'])): ?>
                                             <a
-                                                href="<?= e($fileUrl); ?>"
-                                                target="_blank"
-                                                rel="noopener noreferrer"
+                                                href="/vanaraedu/siswa/download-materi.php?id=<?= $idMateri; ?>"
                                                 class="btn-materi"
                                             >
                                                 📥 Lihat / Unduh Materi
