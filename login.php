@@ -46,8 +46,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <div class="auth-container">
 
         <div class="auth-brand">
-            <img src="public/images/logo-vanaraedu.png" alt="Logo VanaraEdu" class="auth-logo">
+            <img src="/vanaraedu/public/images/logo-vanaraedu.png"
+                alt="Logo VanaraEdu"
+                class="auth-logo">
+
             <h1>VanaraEdu</h1>
+
             <p>
                 Selamat datang kembali di VanaraEdu.
                 Lanjutkan perjalanan belajar dan raih prestasimu bersama kami.

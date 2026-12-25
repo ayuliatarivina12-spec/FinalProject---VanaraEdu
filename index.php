@@ -43,13 +43,18 @@ function rupiah($angka)
     <title>VanaraEdu - Tempat Belajar dan Berkembang</title>
 
     <link rel="stylesheet" href="/vanaraedu/public/css/dashboard.css?v=8">
-    <link rel="stylesheet" href="/vanaraedu/public/css/tamu.css?v=1">
+    <link rel="stylesheet" href="/vanaraedu/public/css/tamu.css?v=2">
 </head>
 
 <body>
 
     <nav class="navbar-tamu">
-        <div class="navbar-brand">VanaraEdu</div>
+       <a href="#beranda" class="navbar-brand" aria-label="VanaraEdu">
+            <img
+                src="/vanaraedu/public/images/logo-vanaraedu.png"
+                alt="Logo VanaraEdu"
+            >
+        </a>
 
         <div class="navbar-menu">
             <a href="#beranda">Beranda</a>

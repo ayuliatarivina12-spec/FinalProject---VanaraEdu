@@ -33,6 +33,20 @@ body {
     color: #9162a5;
 }
 
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.navbar-brand img {
+    display: block;
+    height: 48px;
+    width: auto;
+    max-width: 180px;
+    object-fit: contain;
+}
+
 .navbar-menu {
     display: flex;
     gap: 30px;
@@ -331,4 +345,18 @@ body {
     .hero-actions {
         flex-direction: column;
     }
+}
+/* Logo VanaraEdu pada navbar */
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.navbar-brand img {
+    display: block;
+    height: 48px;
+    width: auto;
+    max-width: 180px;
+    object-fit: contain;
 }
