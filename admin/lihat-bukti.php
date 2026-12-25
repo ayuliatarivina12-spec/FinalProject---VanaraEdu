@@ -1,5 +1,7 @@
 <?php
 
+ob_start();
+
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
@@ -76,6 +78,10 @@ try {
     if (!in_array($mime, $mimeDiizinkan, true)) {
         http_response_code(415);
         exit('Format bukti pembayaran tidak valid.');
+    }
+
+    while (ob_get_level() > 0) {
+        ob_end_clean();
     }
 
     header('Content-Type: ' . $mime);
