@@ -210,8 +210,8 @@ if (!function_exists('tanggalIndonesia')) {
                                     <td>
                                         <?php if (!empty($dataDetail['bukti_pembayaran'])): ?>
 
-                                            <a
-                                                href="/vanaraedu/uploads/<?= e($dataDetail['bukti_pembayaran']) ?>"
+                                           <a
+                                                href="/vanaraedu/admin/lihat-bukti.php?id=<?= (int) $dataDetail['id_pembayaran']; ?>"
                                                 target="_blank"
                                                 rel="noopener noreferrer"
                                             >
