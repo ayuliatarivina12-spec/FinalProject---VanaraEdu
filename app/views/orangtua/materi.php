@@ -213,26 +213,24 @@ function kelasJenisMateri($jenis)
 
                                         <?php elseif (($materi['jenis_materi'] ?? '') === 'File'): ?>
 
-                                            <?php $url = urlMateri($materi['file_materi'] ?? ''); ?>
+                                        <?php $idMateri = (int) ($materi['id_materi'] ?? 0); ?>
 
-                                            <?php if ($url !== ''): ?>
+                                        <?php if ($idMateri > 0 && !empty($materi['file_materi'])): ?>
 
-                                                <a
-                                                    href="<?= e($url) ?>"
-                                                    class="materi-action-button"
-                                                    target="_blank"
-                                                    rel="noopener noreferrer"
-                                                >
-                                                    📥 Lihat / Unduh
-                                                </a>
+                                            <a
+                                                href="/vanaraedu/orangtua/download-materi.php?id=<?= $idMateri; ?>"
+                                                class="materi-action-button"
+                                            >
+                                                📥 Lihat / Unduh
+                                            </a>
 
-                                            <?php else: ?>
+                                        <?php else: ?>
 
-                                                <span class="materi-tidak-tersedia">
-                                                    File belum tersedia
-                                                </span>
+                                            <span class="materi-tidak-tersedia">
+                                                File belum tersedia
+                                            </span>
 
-                                            <?php endif; ?>
+                                        <?php endif; ?>
 
                                         <?php elseif (($materi['jenis_materi'] ?? '') === 'Link'): ?>
 
