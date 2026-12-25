@@ -64,8 +64,8 @@ try {
         exit('File bukti pembayaran tidak ditemukan.');
     }
 
-    $finfo = new finfo(FILEINFO_MIME_TYPE);
-    $mime = $finfo->file($lokasiFile);
+    $infoGambar = @getimagesize($lokasiFile);
+    $mime = $infoGambar['mime'] ?? '';
 
     $mimeDiizinkan = [
         'image/jpeg',
