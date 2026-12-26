@@ -7,13 +7,19 @@
 
 html {
     scroll-behavior: smooth;
+    overflow-x: hidden;
 }
 
 body {
     background: #f8f5fc;
     color: #51465e;
     font-family: Arial, sans-serif;
+    overflow-x: hidden;
 }
+
+/* =========================
+   NAVBAR
+========================= */
 
 .navbar-tamu {
     display: flex;
@@ -25,12 +31,6 @@ body {
     position: sticky;
     top: 0;
     z-index: 100;
-}
-
-.navbar-brand {
-    font-size: 25px;
-    font-weight: bold;
-    color: #9162a5;
 }
 
 .navbar-brand {
@@ -88,6 +88,10 @@ body {
     color: #fff;
 }
 
+/* =========================
+   HERO SECTION
+========================= */
+
 .hero-tamu {
     display: flex;
     align-items: center;
@@ -95,10 +99,14 @@ body {
     gap: 40px;
     padding: 90px 10%;
     background: linear-gradient(120deg, #ead8f0, #dceef1);
+    width: 100%;
+    min-width: 0;
 }
 
 .hero-content {
     max-width: 600px;
+    flex: 1;
+    min-width: 0;
 }
 
 .hero-label,
@@ -140,9 +148,15 @@ body {
     color: #9565a8;
 }
 
+/* =========================
+   HERO DECORATION / LOGO
+========================= */
+
 .hero-decoration {
     width: 300px;
     height: 300px;
+    flex: 0 0 300px;
+    max-width: 100%;
     border-radius: 40px;
     background: rgba(255, 255, 255, 0.7);
     display: flex;
@@ -151,6 +165,16 @@ body {
     justify-content: center;
     position: relative;
     box-shadow: 0 12px 30px rgba(90, 70, 110, 0.1);
+    padding: 25px;
+}
+
+.hero-logo {
+    display: block;
+    width: 110px;
+    height: 110px;
+    max-width: 100%;
+    object-fit: contain;
+    margin-bottom: 15px;
 }
 
 .hero-icon {
@@ -180,6 +204,10 @@ body {
     color: #74677d;
     font-size: 13px;
 }
+
+/* =========================
+   TENTANG VANARAEDU
+========================= */
 
 .tentang-tamu,
 .kursus-tamu {
@@ -231,6 +259,10 @@ body {
     line-height: 1.7;
 }
 
+/* =========================
+   KARTU KURSUS
+========================= */
+
 .kursus-card {
     display: flex;
     flex-direction: column;
@@ -268,6 +300,10 @@ body {
     margin: 12px 0;
 }
 
+/* =========================
+   CALL TO ACTION
+========================= */
+
 .cta-tamu {
     text-align: center;
     padding: 65px 20px;
@@ -281,6 +317,10 @@ body {
 .cta-tamu p {
     margin-bottom: 25px;
 }
+
+/* =========================
+   FOOTER
+========================= */
 
 .footer-tamu {
     text-align: center;
@@ -298,10 +338,25 @@ body {
     font-size: 13px;
 }
 
+/* =========================
+   RESPONSIVE TABLET
+========================= */
+
 @media (max-width: 900px) {
     .hero-tamu {
         flex-direction: column;
         text-align: center;
+        padding: 70px 8%;
+    }
+
+    .hero-content {
+        width: 100%;
+    }
+
+    .hero-decoration {
+        flex: 0 0 260px;
+        width: 260px;
+        height: 260px;
     }
 
     .fitur-tamu,
@@ -314,6 +369,10 @@ body {
         gap: 18px;
     }
 }
+
+/* =========================
+   RESPONSIVE MOBILE
+========================= */
 
 @media (max-width: 600px) {
     .navbar-tamu {
@@ -328,13 +387,29 @@ body {
         flex-wrap: wrap;
     }
 
+    .hero-tamu {
+        padding: 55px 6%;
+        gap: 35px;
+    }
+
     .hero-content h1 {
         font-size: 32px;
     }
 
     .hero-decoration {
+        flex: 0 0 240px;
         width: 240px;
         height: 240px;
+        border-radius: 30px;
+    }
+
+    .hero-logo {
+        width: 95px;
+        height: 95px;
+    }
+
+    .hero-actions {
+        flex-direction: column;
     }
 
     .fitur-tamu,
@@ -342,27 +417,8 @@ body {
         grid-template-columns: 1fr;
     }
 
-    .hero-actions {
-        flex-direction: column;
+    .tentang-tamu,
+    .kursus-tamu {
+        padding: 55px 6%;
     }
-}
-/* Logo VanaraEdu pada navbar */
-.navbar-brand {
-    display: flex;
-    align-items: center;
-    text-decoration: none;
-}
-
-.navbar-brand img {
-    display: block;
-    height: 48px;
-    width: auto;
-    max-width: 180px;
-    object-fit: contain;
-}
-.hero-logo {
-    width: 110px;
-    height: 110px;
-    object-fit: contain;
-    margin-bottom: 15px;
 }
