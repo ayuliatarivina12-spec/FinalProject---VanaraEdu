@@ -97,8 +97,14 @@ function rupiah($angka)
             </div>
 
             <div class="hero-decoration">
-                <div class="hero-icon">📚</div>
+                <img
+                    src="/vanaraedu/public/images/logo-vanaraedu.png"
+                    alt="Logo VanaraEdu"
+                    class="hero-logo"
+                >
+
                 <div class="hero-small-icon">✨</div>
+
                 <div class="hero-caption">
                     <strong>Learn and Grow</strong>
                     <span>Mulai perjalanan belajarmu</span>
