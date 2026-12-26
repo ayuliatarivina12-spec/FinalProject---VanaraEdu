@@ -4,11 +4,13 @@ deployment:
   tasks:
     - export DEPLOYPATH=/home/vanaraed/vanaraedu_app
     - /bin/mkdir -p "$DEPLOYPATH/admin" "$DEPLOYPATH/app" "$DEPLOYPATH/config" "$DEPLOYPATH/orangtua" "$DEPLOYPATH/public" "$DEPLOYPATH/siswa" "$DEPLOYPATH/tutor"
+    - /bin/mkdir -p /home/vanaraed/public_html/vanaraedu/public
     - /bin/cp -R admin/. "$DEPLOYPATH/admin/"
     - /bin/cp -R app/. "$DEPLOYPATH/app/"
     - /bin/cp -R config/. "$DEPLOYPATH/config/"
     - /bin/cp -R orangtua/. "$DEPLOYPATH/orangtua/"
     - /bin/cp -R public/. "$DEPLOYPATH/public/"
+    - /bin/cp -R public/. /home/vanaraed/public_html/vanaraedu/public/
     - /bin/cp -R siswa/. "$DEPLOYPATH/siswa/"
     - /bin/cp -R tutor/. "$DEPLOYPATH/tutor/"
     - /bin/cp index.php login.php logout.php register.php "$DEPLOYPATH/"
